@@ -8,11 +8,7 @@ import Services from "./pages/Services";
 import Contact from "./pages/Contact";
 import Careers from "./pages/Careers";
 import Blog from "./pages/Blog";
-import CustomSoftware from "./pages/CustomSoftware";
-import DigitalMarketing from "./pages/DigitalMarketing";
-import ProjectManagement from "./pages/ProjectManagement";
-import HostingMaintenance from "./pages/HostingMaintenance";
-import TrainingConsultancy from "./pages/TrainingConsultancy";
+// Removed unused service page imports
 
 import Privacy from "./pages/Privacy";
 import Terms from "./pages/Terms";
@@ -28,12 +24,7 @@ function App() {
         <Route path="/contact" element={<Contact />} />
         <Route path="/careers" element={<Careers />} />
         <Route path="/blog" element={<Blog />} />
-        {/* Service Detail Pages */}
-        <Route path="/custom-software" element={<CustomSoftware />} />
-        <Route path="/digital-marketing" element={<DigitalMarketing />} />
-        <Route path="/project-management" element={<ProjectManagement />} />
-        <Route path="/hosting-maintenance" element={<HostingMaintenance />} />
-        <Route path="/training-consultancy" element={<TrainingConsultancy />} />
+  {/* Only main services remain. Removed unused service detail routes. */}
         <Route path="/privacy" element={<Privacy />} />
         <Route path="/terms" element={<Terms />} />
       </Routes>

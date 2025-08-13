@@ -17,238 +17,69 @@ export default function Services() {
   return (
     <main>
       {/* Hero Section */}
-      <section
-        className="hero"
-        style={{
-          background: "linear-gradient(135deg, var(--primary-color) 60%, var(--accent-color))",
+      {/* Professional Hero Section using Material UI */}
+      <section className="hero" style={{ padding: 0, margin: 0 }}>
+        <div style={{
+          background: "radial-gradient(ellipse at 60% 40%, #1976d2 0%, #232526 100%)",
           color: "#fff",
-          padding: "4rem 0 3rem 0",
+          padding: "4.5rem 0 3.5rem 0",
           textAlign: "center",
           position: "relative",
-          overflow: "hidden",
-        }}
-      >
-        <div className="container hero-content" style={{ maxWidth: 900, margin: "0 auto", zIndex: 1 }}>
-          <h1
-            style={{
-              fontSize: "3rem",
-              fontWeight: 700,
-              textTransform: "uppercase",
-              letterSpacing: 2,
-              marginBottom: 16,
-            }}
-          >
-            Our <span style={{ color: "var(--secondary-color)" }}>Global Services</span>
-          </h1>
-          <h2 style={{ fontSize: "1.7rem", fontWeight: 400, marginBottom: 24 }}>
-            Delivering cutting-edge solutions across industries worldwide, with a focus on security, innovation, and growth.
-          </h2>
-          <p
-            style={{ color: "#fff", fontSize: "1.1rem", lineHeight: 1.7, maxWidth: 700, margin: "0 auto 0" }}
-          >
-            With a presence spanning multiple continents, CODE-SNIPPET LIMITED provides tailored services to help businesses thrive in an ever-evolving digital landscape.
-          </p>
+          overflow: "hidden"
+        }}>
+          <div style={{ position: "absolute", top: -80, left: -120, width: 400, height: 400, background: "linear-gradient(135deg, #43a047 0%, #1976d2 100%)", opacity: 0.13, borderRadius: "50%", zIndex: 0, filter: "blur(8px)" }} />
+          <div style={{ position: "absolute", bottom: -100, right: -100, width: 320, height: 320, background: "linear-gradient(135deg, #1976d2 0%, #43a047 100%)", opacity: 0.10, borderRadius: "50%", zIndex: 0, filter: "blur(8px)" }} />
+          <div style={{ maxWidth: 900, margin: "0 auto", zIndex: 2, position: "relative" }}>
+            <h1 style={{ fontSize: "2.7rem", fontWeight: 800, letterSpacing: 1.5, marginBottom: 18, textShadow: "0 2px 16px rgba(25,118,210,0.10)", lineHeight: 1.1 }}>
+              Our Core Services
+            </h1>
+            <h2 style={{ fontSize: "1.4rem", fontWeight: 500, marginBottom: 28, color: "#e3f2fd", letterSpacing: 0.5 }}>
+              Software Development, Web Design And Intranet Development
+            </h2>
+            <p style={{ color: "#e3f2fd", fontSize: "1.15rem", lineHeight: 1.7, maxWidth: 700, margin: "0 auto 36px", fontWeight: 400 }}>
+              We deliver robust software, beautiful and functional websites, and secure intranet solutions to help your business thrive in the digital age. Our team combines technical expertise with creative design and a focus on your business goals.
+            </p>
+          </div>
         </div>
-        <div
-          style={{
-            position: "absolute",
-            top: 0,
-            left: 0,
-            width: "100%",
-            height: "100%",
-            background: "rgba(41,40,63,0.3)",
-            zIndex: 0,
-          }}
-        />
       </section>
 
       {/* Services Cards Section */}
       <section className="services section" style={{ padding: "3rem 0", background: "#f5f5f5" }}>
         <div className="container" style={{ maxWidth: 1200, margin: "0 auto" }}>
           <div className="row" style={{ display: "flex", flexWrap: "wrap", gap: 32, justifyContent: "center" }}>
-            {/* Service Card 1 */}
-            <div className="col" style={{ flex: "1 1 260px", minWidth: 260, maxWidth: 340 }}>
-              <Card
-                className="hoverable"
-                style={{
-                  height: "100%",
-                  display: "flex",
-                  flexDirection: "column",
-                  justifyContent: "space-between",
-                  boxShadow: "0 4px 12px rgba(66,128,236,0.08)",
-                }}
-              >
+            {/* Software Development */}
+            <div className="col" style={{ flex: "1 1 300px", minWidth: 300, maxWidth: 380 }}>
+              <Card className="hoverable" style={{ height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", boxShadow: "0 4px 12px rgba(66,128,236,0.08)" }}>
                 <div className="card-content">
-                  <span
-                    className="material-icons"
-                    style={{ fontSize: 36, color: "var(--primary-color)", marginBottom: 8 }}
-                  >
-                    developer_mode
-                  </span>
+                  <span className="material-icons" style={{ fontSize: 36, color: "var(--primary-color)", marginBottom: 8 }}>developer_mode</span>
                   <span className="card-title">Software Development</span>
                   <p>
-                    We design and develop custom software solutions tailored to your business needs. From enterprise-grade applications to modular platforms, we ensure scalability, reliability, and innovation.
+                    We build robust, scalable, and secure software solutions tailored to your business needs. Our expertise covers web and desktop applications, enterprise systems, automation tools, and custom platforms. We use modern technologies and best practices to deliver reliable, high-performance software that drives your business forward.
                   </p>
-                </div>
-                <div className="card-action">
-                  <Link to="/custom-software" style={serviceLinkStyle}>
-                    Learn More <i className="material-icons right" style={{ fontSize: 18 }}>arrow_forward</i>
-                  </Link>
                 </div>
               </Card>
             </div>
-            {/* Service Card 2 */}
-            <div className="col" style={{ flex: "1 1 260px", minWidth: 260, maxWidth: 340 }}>
-              <Card
-                className="hoverable"
-                style={{
-                  height: "100%",
-                  display: "flex",
-                  flexDirection: "column",
-                  justifyContent: "space-between",
-                  boxShadow: "0 4px 12px rgba(66,128,236,0.08)",
-                }}
-              >
+            {/* Web Design */}
+            <div className="col" style={{ flex: "1 1 300px", minWidth: 300, maxWidth: 380 }}>
+              <Card className="hoverable" style={{ height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", boxShadow: "0 4px 12px rgba(66,128,236,0.08)" }}>
                 <div className="card-content">
-                  <span
-                    className="material-icons"
-                    style={{ fontSize: 36, color: "var(--primary-color)", marginBottom: 8 }}
-                  >
-                    smart_toy
-                  </span>
-                  <span className="card-title">AI-Powered Automation</span>
+                  <span className="material-icons" style={{ fontSize: 36, color: "var(--primary-color)", marginBottom: 8 }}>web</span>
+                  <span className="card-title">Web Design</span>
                   <p>
-                    Leverage the power of artificial intelligence to automate repetitive tasks, optimize workflows, and enhance decision-making. Our AI solutions drive efficiency and innovation across industries.
+                    We create visually stunning, user-friendly, and responsive websites that reflect your brand and engage your audience. Our web design services include UI/UX design, landing pages, corporate sites, e-commerce, and web portals. We focus on accessibility, performance, and seamless user experience across all devices.
                   </p>
-                </div>
-                <div className="card-action">
-                  <Link to="/digital-marketing" style={serviceLinkStyle}>
-                    Learn More <i className="material-icons right" style={{ fontSize: 18 }}>arrow_forward</i>
-                  </Link>
                 </div>
               </Card>
             </div>
-            {/* Service Card 3 */}
-            <div className="col" style={{ flex: "1 1 260px", minWidth: 260, maxWidth: 340 }}>
-              <Card
-                className="hoverable"
-                style={{
-                  height: "100%",
-                  display: "flex",
-                  flexDirection: "column",
-                  justifyContent: "space-between",
-                  boxShadow: "0 4px 12px rgba(66,128,236,0.08)",
-                }}
-              >
+            {/* Intranet Development */}
+            <div className="col" style={{ flex: "1 1 300px", minWidth: 300, maxWidth: 380 }}>
+              <Card className="hoverable" style={{ height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", boxShadow: "0 4px 12px rgba(66,128,236,0.08)" }}>
                 <div className="card-content">
-                  <span
-                    className="material-icons"
-                    style={{ fontSize: 36, color: "var(--primary-color)", marginBottom: 8 }}
-                  >
-                    cloud_queue
-                  </span>
-                  <span className="card-title">SaaS & Open-Source Solutions</span>
+                  <span className="material-icons" style={{ fontSize: 36, color: "var(--primary-color)", marginBottom: 8 }}>lan</span>
+                  <span className="card-title">Intranet Development</span>
                   <p>
-                    We build scalable Software-as-a-Service (SaaS) platforms and open-source solutions that empower businesses to innovate, collaborate, and grow in a cost-effective manner.
+                    We design and implement secure, efficient intranet solutions to streamline your internal communications and workflows. Our intranet development covers document management, employee portals, collaboration tools, and custom integrations—empowering your team to work smarter and stay connected.
                   </p>
-                </div>
-                <div className="card-action">
-                  <Link to="/project-management" style={serviceLinkStyle}>
-                    Learn More <i className="material-icons right" style={{ fontSize: 18 }}>arrow_forward</i>
-                  </Link>
-                </div>
-              </Card>
-            </div>
-            {/* Service Card 4 */}
-            <div className="col" style={{ flex: "1 1 260px", minWidth: 260, maxWidth: 340 }}>
-              <Card
-                className="hoverable"
-                style={{
-                  height: "100%",
-                  display: "flex",
-                  flexDirection: "column",
-                  justifyContent: "space-between",
-                  boxShadow: "0 4px 12px rgba(66,128,236,0.08)",
-                }}
-              >
-                <div className="card-content">
-                  <span
-                    className="material-icons"
-                    style={{ fontSize: 36, color: "var(--primary-color)", marginBottom: 8 }}
-                  >
-                    cloud_done
-                  </span>
-                  <span className="card-title">DevOps & Cloud Engineering</span>
-                  <p>
-                    Streamline your development and operations with our DevOps expertise. We provide end-to-end cloud engineering solutions, ensuring seamless deployment, scalability, and security.
-                  </p>
-                </div>
-                <div className="card-action">
-                  <Link to="/hosting-maintenance" style={serviceLinkStyle}>
-                    Learn More <i className="material-icons right" style={{ fontSize: 18 }}>arrow_forward</i>
-                  </Link>
-                </div>
-              </Card>
-            </div>
-            {/* Service Card 5 */}
-            <div className="col" style={{ flex: "1 1 260px", minWidth: 260, maxWidth: 340 }}>
-              <Card
-                className="hoverable"
-                style={{
-                  height: "100%",
-                  display: "flex",
-                  flexDirection: "column",
-                  justifyContent: "space-between",
-                  boxShadow: "0 4px 12px rgba(66,128,236,0.08)",
-                }}
-              >
-                <div className="card-content">
-                  <span
-                    className="material-icons"
-                    style={{ fontSize: 36, color: "var(--primary-color)", marginBottom: 8 }}
-                  >
-                    security
-                  </span>
-                  <span className="card-title">Cybersecurity</span>
-                  <p>
-                    Protect your digital assets with our comprehensive cybersecurity services. We offer risk assessments, penetration testing, and ongoing monitoring to keep your business secure.
-                  </p>
-                </div>
-                <div className="card-action">
-                  <Link to="/cybersecurity" style={serviceLinkStyle}>
-                    Learn More <i className="material-icons right" style={{ fontSize: 18 }}>arrow_forward</i>
-                  </Link>
-                </div>
-              </Card>
-            </div>
-            {/* Service Card 6 */}
-            <div className="col" style={{ flex: "1 1 260px", minWidth: 260, maxWidth: 340 }}>
-              <Card
-                className="hoverable"
-                style={{
-                  height: "100%",
-                  display: "flex",
-                  flexDirection: "column",
-                  justifyContent: "space-between",
-                  boxShadow: "0 4px 12px rgba(66,128,236,0.08)",
-                }}
-              >
-                <div className="card-content">
-                  <span
-                    className="material-icons"
-                    style={{ fontSize: 36, color: "var(--primary-color)", marginBottom: 8 }}
-                  >
-                    school
-                  </span>
-                  <span className="card-title">Training & Consultancy</span>
-                  <p>
-                    Empower your team with expert-led training and consultancy services. We provide hands-on workshops and strategic guidance to help you stay ahead in the digital era.
-                  </p>
-                </div>
-                <div className="card-action">
-                  <Link to="/training-consultancy" style={serviceLinkStyle}>
-                    Learn More <i className="material-icons right" style={{ fontSize: 18 }}>arrow_forward</i>
-                  </Link>
                 </div>
               </Card>
             </div>

@@ -26,7 +26,8 @@ export default function Header() {
     return (
         <header>
             <nav className="nav-wrapper" style={{
-                background: "#fff",
+                background: "linear-gradient(120deg, #232526 0%, #414345 100%)",
+                color: "#fff",
                 boxShadow: "0 2px 8px rgba(66,128,236,0.10)",
                 position: "sticky",
                 top: 0,
@@ -37,56 +38,60 @@ export default function Header() {
                 borderBottom: "2px solid var(--primary-color)",
                 padding: "0 0.5rem"
             }}>
-                <div className="container" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 56, width: "100%" }}>
-                    <Link to="/" className="brand-logo" style={{ display: "flex", alignItems: "center", gap: 12, marginRight: 56, textDecoration: "none" }}>
-                        <img src={logo} alt="CODE-SNIPPET Logo" style={{ height: 48, width: "auto", borderRadius: 8, boxShadow: "0 1px 4px rgba(66,128,236,0.10)" }} />
-                        <span style={{ color: "var(--primary-color)", fontWeight: 800, fontSize: 22, letterSpacing: 1.5, textTransform: "uppercase", fontFamily: "Poppins, Roboto, Arial, sans-serif" }}>CODE-SNIPPET</span>
-                    </Link>
-                    {/* Desktop Navigation */}
-                    <ul className="nav-links" style={{ display: "flex", gap: 32, alignItems: "center", listStyle: "none", margin: 0 }}>
-                        {navLinks.map(link => (
-                            <li key={link.to}>
-                                <NavLink
-                                    to={link.to}
-                                    className="nav-link"
-                                    style={({ isActive }) => ({
-                                        color: isActive ? "var(--primary-color)" : "#29283f",
-                                        fontWeight: 600,
-                                        fontSize: 16,
-                                        textTransform: "uppercase",
-                                        letterSpacing: 0.7,
-                                        padding: "10px 18px",
-                                        borderRadius: 8,
-                                        background: isActive ? "rgba(66,128,236,0.10)" : "none",
-                                        boxShadow: isActive ? "0 2px 8px rgba(66,128,236,0.08)" : "none",
-                                        transition: "background 0.2s, color 0.2s, box-shadow 0.2s",
-                                        position: "relative",
-                                        outline: isActive ? "2px solid var(--primary-color)" : "none"
-                                    })}
-                                    tabIndex={0}
-                                >
-                                    {link.label}
-                                </NavLink>
-                            </li>
-                        ))}
-                    </ul>
-                    {/* Hamburger Menu for Mobile */}
-                    <button
-                        className="sidenav-trigger"
-                        aria-label="Open navigation menu"
-                        style={{
-                            background: "none",
-                            border: "none",
-                            color: "var(--primary-color)",
-                            fontSize: 32,
-                            display: "block",
-                            cursor: "pointer",
-                            marginLeft: 24
-                        }}
-                        onClick={() => setMobileOpen(true)}
-                    >
-                        <span className="material-icons">menu</span>
-                    </button>
+                <div className="container" style={{ display: "flex", alignItems: "center", width: "100%", padding: 0 }}>
+                    {/* Logo aligned far left */}
+                    <div style={{ flex: "0 0 auto", display: "flex", alignItems: "center" }}>
+                        <Link to="/" className="brand-logo" style={{ display: "flex", alignItems: "center", gap: 12, textDecoration: "none" }}>
+                            <img src={logo} alt="CODE-SNIPPET Logo" style={{ height: 48, width: "auto", borderRadius: 8, boxShadow: "0 1px 4px rgba(66,128,236,0.10)" }} />
+                        </Link>
+                    </div>
+                    {/* Nav links centered/right with space */}
+                    <div style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "flex-end" }}>
+                        <ul className="nav-links" style={{ display: "flex", gap: 32, alignItems: "center", listStyle: "none", margin: 0 }}>
+                            {navLinks.map(link => (
+                                <li key={link.to}>
+                                    <NavLink
+                                        to={link.to}
+                                        className="nav-link"
+                                        style={({ isActive }) => ({
+                                            color: isActive ? "#fff" : "#fff",
+                                            fontWeight: 600,
+                                            fontSize: 16,
+                                            textTransform: "uppercase",
+                                            letterSpacing: 0.7,
+                                            padding: "10px 18px",
+                                            borderRadius: 8,
+                                            background: isActive ? "rgba(66,128,236,0.18)" : "none",
+                                            boxShadow: isActive ? "0 2px 8px rgba(66,128,236,0.08)" : "none",
+                                            transition: "background 0.2s, color 0.2s, box-shadow 0.2s",
+                                            position: "relative",
+                                            outline: isActive ? "2px solid var(--primary-color)" : "none"
+                                        })}
+                                        tabIndex={0}
+                                    >
+                                        {link.label}
+                                    </NavLink>
+                                </li>
+                            ))}
+                        </ul>
+                        {/* Hamburger Menu for Mobile */}
+                        <button
+                            className="sidenav-trigger"
+                            aria-label="Open navigation menu"
+                            style={{
+                                background: "none",
+                                border: "none",
+                                color: "var(--primary-color)",
+                                fontSize: 32,
+                                display: "block",
+                                cursor: "pointer",
+                                marginLeft: 24
+                            }}
+                            onClick={() => setMobileOpen(true)}
+                        >
+                            <span className="material-icons">menu</span>
+                        </button>
+                    </div>
                 </div>
                 {/* Mobile Sidenav Overlay */}
                 {mobileOpen && (

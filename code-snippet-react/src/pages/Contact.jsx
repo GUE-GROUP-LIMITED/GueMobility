@@ -1,153 +1,119 @@
-import { Link } from "react-router-dom";
+import React, { useState } from "react";
+import { Box, Typography, Container, TextField, Button, Grid, Paper, List, ListItem, ListItemIcon, ListItemText } from "@mui/material";
+import EmailIcon from "@mui/icons-material/Email";
+import LocationOnIcon from "@mui/icons-material/LocationOn";
+import PublicIcon from "@mui/icons-material/Public";
+import SendIcon from "@mui/icons-material/Send";
+import FAQ from "../components/FAQ";
 
 export default function Contact() {
+    const [form, setForm] = useState({ name: "", email: "", message: "" });
+    const [submitted, setSubmitted] = useState(false);
+
+    const handleChange = (e) => {
+        setForm({ ...form, [e.target.name]: e.target.value });
+    };
+
+    const handleSubmit = (e) => {
+        e.preventDefault();
+        setSubmitted(true);
+        // Here you would handle sending the form data
+    };
+
     return (
         <main>
             {/* Hero Section */}
-            <section className="hero" style={{ background: "#f6f8fa", padding: "3rem 0" }}>
-                <div className="container">
-                    <h1>Contact CODE-SNIPPET LIMITED</h1>
-                    <h2>Innovating with Code, Securing with Intelligence</h2>
-                    <p>
-                        As a trusted provider of <strong>AI-powered automation, software development, SaaS solutions, and cybersecurity expertise</strong>, we are here to help you achieve your goals. Whether you have a question, need a consultation, or want to start a project, our team is ready to assist.
-                    </p>
-                    <p>
-                        <i>Reach out to us today and let’s build something extraordinary together.</i>
-                    </p>
-                </div>
-            </section>
+            <Box sx={{ background: 'radial-gradient(ellipse at 60% 40%, #1976d2 0%, #232526 100%)', color: '#fff', py: 8, textAlign: 'center' }}>
+                <Container maxWidth="md">
+                    <Typography variant="h2" fontWeight={800} letterSpacing={2} mb={2} sx={{ fontSize: { xs: '2.2rem', md: '3rem' } }}>
+                        Contact Us
+                    </Typography>
+                    <Typography variant="h6" sx={{ maxWidth: 600, mx: 'auto', mb: 2 }}>
+                        Ready to start your next project or have questions about our services? Fill out the form below or reach out to us directly. Our team is here to help you achieve your business goals with innovative software solutions.
+                    </Typography>
+                </Container>
+            </Box>
 
-            {/* Contact Form Section */}
-            <section id="contact-section" className="contact section" style={{ padding: "2rem 0" }}>
-                <div className="container">
-                    <h2 className="center-align">Send Us a Message</h2>
-                    <p className="flow-text center-align">
-                        Have a question or need assistance? Fill out the form below, and one of our representatives will get back to you within 24 hours.
-                    </p>
-                    <form
-                        action="https://formspree.io/f/mqaaaerp"
-                        method="POST"
-                        className="contact-form"
-                        style={{ maxWidth: 600, margin: "0 auto" }}
-                    >
-                        <div className="form-group">
-                            <label htmlFor="name">Full Name</label>
-                            <div className="input-group">
-                                <span className="input-group-icon material-icons">person</span>
-                                <input type="text" id="name" name="name" className="form-control" placeholder="Your Full Name" required />
-                            </div>
-                        </div>
-                        <div className="form-group">
-                            <label htmlFor="email">Email Address</label>
-                            <div className="input-group">
-                                <span className="input-group-icon material-icons">email</span>
-                                <input type="email" id="email" name="email" className="form-control" placeholder="Your Email Address" required />
-                            </div>
-                        </div>
-                        <div className="form-group">
-                            <label htmlFor="subject">Subject</label>
-                            <div className="input-group">
-                                <span className="input-group-icon material-icons">subject</span>
-                                <input type="text" id="subject" name="subject" className="form-control" placeholder="Subject of Your Message" required />
-                            </div>
-                        </div>
-                        <div className="form-group">
-                            <label htmlFor="message">Message</label>
-                            <div className="input-group">
-                                <span className="input-group-icon material-icons">message</span>
-                                <textarea id="message" name="message" className="form-control" rows={5} placeholder="Your Message" required />
-                            </div>
-                        </div>
-                        <div className="form-group text-center">
-                            <button type="submit" className="btn btn-large send-btn" aria-label="Send Message">
-                                <span className="material-icons" style={{ verticalAlign: "middle" }}>send</span> Send Message
-                            </button>
-                        </div>
-                    </form>
-                </div>
-            </section>
+            {/* Contact Form & Details Section */}
+            <Container maxWidth="lg" sx={{ py: 6 }}>
+                <Grid container spacing={4}>
+                    <Grid item xs={12} md={6}>
+                        <Paper elevation={3} sx={{ p: 4 }}>
+                            <Typography variant="h5" fontWeight={700} mb={2}>
+                                Send Us a Message
+                            </Typography>
+                            {submitted ? (
+                                <Typography color="success.main" variant="body1">Thank you for reaching out! We'll get back to you soon.</Typography>
+                            ) : (
+                                <form onSubmit={handleSubmit}>
+                                    <TextField
+                                        label="Name"
+                                        name="name"
+                                        value={form.name}
+                                        onChange={handleChange}
+                                        fullWidth
+                                        required
+                                        margin="normal"
+                                    />
+                                    <TextField
+                                        label="Email"
+                                        name="email"
+                                        type="email"
+                                        value={form.email}
+                                        onChange={handleChange}
+                                        fullWidth
+                                        required
+                                        margin="normal"
+                                    />
+                                    <TextField
+                                        label="Message"
+                                        name="message"
+                                        value={form.message}
+                                        onChange={handleChange}
+                                        fullWidth
+                                        required
+                                        margin="normal"
+                                        multiline
+                                        rows={5}
+                                    />
+                                    <Box textAlign="center" mt={2}>
+                                        <Button
+                                            type="submit"
+                                            variant="contained"
+                                            size="large"
+                                            endIcon={<SendIcon />}
+                                        >
+                                            Send Message
+                                        </Button>
+                                    </Box>
+                                </form>
+                            )}
+                        </Paper>
+                    </Grid>
+                    <Grid item xs={12} md={6}>
+                        <Paper elevation={3} sx={{ p: 4, height: '100%' }}>
+                            <Typography variant="h5" fontWeight={700} mb={2}>
+                                Our Global Contact Details
+                            </Typography>
+                            <Typography variant="body1" mb={2}>
+                                Founded in 2020, CODE-SNIPPET LIMITED has evolved into a remote-first, globally distributed company. Our team operates across multiple time zones, ensuring seamless support and collaboration for clients worldwide. Reach out to us through the following channels:
+                            </Typography>
+                                            <List>
+                                                <ListItem>
+                                                    <ListItemIcon><EmailIcon color="primary" /></ListItemIcon>
+                                                    <ListItemText primary="Email" secondary={<a href="mailto:info@codesnippet.com">info@codesnippet.com</a>} />
+                                                </ListItem>
+                                            </List>
+                        </Paper>
+                    </Grid>
+                </Grid>
+            </Container>
 
-            {/* Contact Details Section */}
-            <section className="contact-details section" style={{ padding: "2rem 0" }}>
-                <div className="container">
-                    <h2>Our Global Contact Details</h2>
-                    <p>
-                        Founded in 2020 in Abuja, Nigeria, CODE-SNIPPET LIMITED has evolved into a remote-first, globally distributed company. Our team operates across multiple time zones, ensuring seamless support and collaboration for clients worldwide. Reach out to us through the following channels:
-                    </p>
-                    <ul className="contact-list">
-                        <li>
-                            <span className="icon"><i className="material-icons">email</i></span>
-                            <span className="text">Email: <a href="mailto:info@codesnippet.com">info@codesnippet.com</a></span>
-                        </li>
-                        <li>
-                            <span className="icon"><i className="material-icons">location_on</i></span>
-                            <span className="text">Global Headquarters: Plot 502, Dalaba Street, Off Michael Okpara Way, Wuse Zone 5, Abuja, Nigeria</span>
-                        </li>
-                        <li>
-                            <span className="icon"><i className="material-icons">public</i></span>
-                            <span className="text">Regional Presence: Our teams are ready to work with clients in Europe, North America, and Africa, we provide localized support tailored to your time zone and needs.</span>
-                        </li>
-                    </ul>
-                </div>
-            </section>
-
-            {/* Company Location Section */}
-            <section className="company-location section" style={{ padding: "2rem 0" }}>
-                <div className="container">
-                    <h2>Find Us Globally</h2>
-                    <p>
-                        Founded in 2020 in Abuja, Nigeria, CODE-SNIPPET LIMITED has grown into a remote-first, globally distributed company. With teams strategically trained to work with clients across Europe, North America, and Africa, we ensure seamless collaboration and support for our clients worldwide. While our headquarters remains in Abuja, Nigeria, our regional representatives are ready to assist you with personalized, localized solutions.
-                    </p>
-                    <div id="map" style={{ margin: "2rem 0" }}>
-                        <iframe
-                            src="https://www.google.com/maps/embed?pb=..."
-                            width="100%"
-                            height="450"
-                            style={{ border: 0 }}
-                            allowFullScreen=""
-                            loading="lazy"
-                            title="CODE-SNIPPET LIMITED Headquarters Location"
-                        ></iframe>
-                    </div>
-                </div>
-            </section>
 
             {/* FAQ Section */}
-            <section className="faq section" style={{ padding: "2rem 0" }}>
-                <div className="container">
-                    <h2>Frequently Asked Questions</h2>
-                    <div className="faq-item">
-                        <h4>What services does CODE-SNIPPET LIMITED offer?</h4>
-                        <p>
-                            CODE-SNIPPET LIMITED specializes in <strong>AI-powered automation, software development, SaaS and open-source solutions, DevOps and cloud engineering, and IT training</strong>. We provide tailored solutions to help businesses innovate, optimize operations, and secure their digital infrastructure.
-                        </p>
-                    </div>
-                    <div className="faq-item">
-                        <h4>How can I request a consultation or project quote?</h4>
-                        <p>
-                            To request a consultation or a personalized project quote, simply fill out our <a href="#contact-section">contact form</a> or email us at <a href="mailto:info@codesnippet.com">info@codesnippet.com</a>. Our team will get back to you within 24 hours to discuss your requirements.
-                        </p>
-                    </div>
-                    <div className="faq-item">
-                        <h4>Does CODE-SNIPPET LIMITED offer training programs?</h4>
-                        <p>
-                            Yes, we offer comprehensive <strong>IT training programs</strong> designed to upskill your team in areas such as cybersecurity, DevOps, cloud engineering, and AI-powered automation. Our training programs are tailored to meet the specific needs of your organization.
-                        </p>
-                    </div>
-                    <div className="faq-item">
-                        <h4>Is CODE-SNIPPET LIMITED a remote-first company?</h4>
-                        <p>
-                            Yes, we are a <strong>remote-first, globally distributed company</strong>. Our team operates across multiple time zones, ensuring seamless collaboration and support for clients worldwide.
-                        </p>
-                    </div>
-                    <div className="faq-item">
-                        <h4>How does CODE-SNIPPET LIMITED ensure data security?</h4>
-                        <p>
-                            We prioritize data security by implementing <strong>industry-leading practices</strong>, including encryption, secure access controls, and regular security audits. Our solutions are designed to protect your digital assets and ensure compliance with global standards.
-                        </p>
-                    </div>
-                </div>
-            </section>
+            <Container maxWidth="md" sx={{ py: 6 }}>
+                <FAQ />
+            </Container>
         </main>
     );
 }

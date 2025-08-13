@@ -3,8 +3,8 @@ import { Link } from "react-router-dom";
 export default function Footer() {
     return (
         <footer style={{
-            background: "var(--background-color)",
-            color: "var(--secondary-color)",
+            background: "linear-gradient(120deg, #232526 0%, #414345 100%)",
+            color: "#fff",
             padding: "48px 0 0 0",
             borderTop: "4px solid var(--primary-color)",
             marginTop: 48
@@ -15,7 +15,7 @@ export default function Footer() {
                     <div className="col" style={{ flex: "1 1 30%", minWidth: 220, marginBottom: 24 }}>
                         <h5 style={{ color: "var(--accent-color)", fontWeight: 700, fontSize: 20, textTransform: "uppercase", marginBottom: 16 }}>CODE-SNIPPET LIMITED</h5>
                         <p style={{ color: "var(--secondary-color)", fontSize: 15, marginBottom: 0 }}>
-                            Innovating the future of coding and cybersecurity solutions globally.
+                            Software Development, Web Design And Intranet Development.
                         </p>
                     </div>
                     {/* Quick Links */}
@@ -54,7 +54,7 @@ export default function Footer() {
                     </div>
                 </div>
             </div>
-            <div style={{ background: "var(--background-color)", color: "var(--secondary-color)", padding: "15px 0", fontSize: 14, textAlign: "center", borderTop: "1px solid rgba(255,255,255,0.1)", marginTop: 24 }}>
+            <div style={{ background: "rgba(33,33,33,0.98)", color: "#b0bec5", padding: "15px 0", fontSize: 14, textAlign: "center", borderTop: "1px solid rgba(255,255,255,0.08)", marginTop: 24 }}>
                 &copy; {new Date().getFullYear()} CODE-SNIPPET LIMITED | RC Number: 8342226 | All Rights Reserved
             </div>
         </footer>
