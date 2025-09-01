@@ -1,4 +1,4 @@
-import { Typography, Card, CardContent, Grid, Box, Button, Container } from "@mui/material";
+import { Typography, Card, CardContent, Grid, Box, Button, Container, Chip } from "@mui/material";
 import { Link } from "react-router-dom";
 
 export default function Home() {
@@ -169,6 +169,196 @@ export default function Home() {
                             </Grid>
                         ))}
                     </Grid>
+                </Container>
+            </Box>
+
+            {/* Client Portfolio Section */}
+            <Box sx={{ py: 8, background: 'linear-gradient(120deg, #232526 0%, #414345 100%)' }}>
+                <Container maxWidth="lg">
+                    <Typography variant="h2" sx={{
+                        textAlign: "center",
+                        fontWeight: 800,
+                        color: "#fff",
+                        mb: 2,
+                        fontSize: { xs: "2rem", md: "2.5rem" }
+                    }}>
+                        Our Global Clients
+                    </Typography>
+                    <Typography variant="body1" sx={{
+                        textAlign: "center",
+                        color: "#b0bec5",
+                        fontSize: "1.2rem",
+                        mb: 6,
+                        maxWidth: 600,
+                        mx: "auto"
+                    }}>
+                        Trusted by leading organizations worldwide to deliver exceptional digital solutions
+                    </Typography>
+
+                    <Grid container spacing={3}>
+                        {[
+                            {
+                                name: "Eloheem Suites",
+                                url: "https://eloheemsuites.com",
+                                status: "ACTIVE",
+                                description: "Luxury hotel in Kwali, Abuja. Experience comfort, creativity, and perfection.",
+                                industry: "Hospitality"
+                            },
+                            {
+                                name: "Eloheem Suites Jalingo",
+                                url: "https://eloheemsuites.com.ng",
+                                status: "ACTIVE",
+                                description: "Sister hotel to Eloheem Suites Abuja, located in Jalingo. Same brand, same excellence.",
+                                industry: "Hospitality"
+                            },
+                            {
+                                name: "Aloter",
+                                url: "https://aloter.com.ng/",
+                                status: "ACTIVE",
+                                description: "Modern e-commerce platform for a seamless online shopping experience.",
+                                industry: "E-commerce"
+                            },
+                            {
+                                name: "THE B-I-G Spa",
+                                url: "https://thebig.com.ng",
+                                status: "ACTIVE",
+                                description: "Abuja's premier spa for massages, facials, and holistic wellness.",
+                                industry: "Wellness"
+                            },
+                            {
+                                name: "PBC Youth Transformation Foundation",
+                                url: "https://youthtransformation.org",
+                                status: "ACTIVE",
+                                description: "Empowering youth in Nigeria through education, skills, and community projects.",
+                                industry: "Non-profit"
+                            },
+                            {
+                                name: "Brains Estate Agency",
+                                url: "https://brainsestate.com",
+                                status: "ACTIVE",
+                                description: "Nigeria's trusted real estate partner for affordable housing and secure investments.",
+                                industry: "Real Estate"
+                            },
+                            {
+                                name: "Eyah Hotel & Suites Makurdi",
+                                url: "https://eyahshotel.com/",
+                                status: "ACTIVE",
+                                description: "Makurdi's top hotel for luxury rooms, event halls, gym, and fine dining.",
+                                industry: "Hospitality"
+                            }
+                        ].map((client, index) => (
+                            <Grid item xs={12} sm={6} lg={4} key={index}>
+                                <Card sx={{
+                                    height: '100%',
+                                    background: 'rgba(255,255,255,0.05)',
+                                    backdropFilter: 'blur(10px)',
+                                    border: '1px solid rgba(255,255,255,0.1)',
+                                    borderRadius: 3,
+                                    transition: 'all 0.3s ease',
+                                    '&:hover': {
+                                        transform: 'translateY(-4px)',
+                                        background: 'rgba(255,255,255,0.08)',
+                                        borderColor: 'rgba(25,118,210,0.3)',
+                                        boxShadow: '0 8px 32px rgba(25,118,210,0.15)'
+                                    }
+                                }}>
+                                    <CardContent sx={{ p: 3, height: '100%', display: 'flex', flexDirection: 'column' }}>
+                                        <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', mb: 2 }}>
+                                            <Typography variant="h6" fontWeight={700} sx={{ color: '#fff', flex: 1, fontSize: '1.1rem' }}>
+                                                {client.name}
+                                            </Typography>
+                                            <Chip
+                                                label={client.status}
+                                                size="small"
+                                                sx={{
+                                                    bgcolor: client.status === "ACTIVE" ? '#1b5e20' : '#424242',
+                                                    color: client.status === "ACTIVE" ? '#4caf50' : '#bdbdbd',
+                                                    fontWeight: 600,
+                                                    fontSize: '0.75rem'
+                                                }}
+                                            />
+                                        </Box>
+
+                                        <Chip
+                                            label={client.industry}
+                                            size="small"
+                                            sx={{
+                                                alignSelf: 'flex-start',
+                                                bgcolor: 'rgba(25,118,210,0.2)',
+                                                color: '#90caf9',
+                                                fontWeight: 500,
+                                                mb: 2,
+                                                fontSize: '0.8rem'
+                                            }}
+                                        />
+
+                                        <Typography variant="body2" sx={{
+                                            color: '#e0e0e0',
+                                            lineHeight: 1.6,
+                                            mb: 3,
+                                            flex: 1,
+                                            fontSize: '0.95rem'
+                                        }}>
+                                            {client.description}
+                                        </Typography>
+
+                                        <Button
+                                            href={client.url}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            variant="outlined"
+                                            size="small"
+                                            sx={{
+                                                borderColor: 'rgba(25,118,210,0.5)',
+                                                color: '#90caf9',
+                                                fontWeight: 600,
+                                                textTransform: 'none',
+                                                borderRadius: 2,
+                                                alignSelf: 'flex-start',
+                                                '&:hover': {
+                                                    borderColor: '#1976d2',
+                                                    bgcolor: 'rgba(25,118,210,0.1)',
+                                                    color: '#fff'
+                                                }
+                                            }}
+                                        >
+                                            🌐 Visit Site
+                                        </Button>
+                                    </CardContent>
+                                </Card>
+                            </Grid>
+                        ))}
+                    </Grid>
+
+                    {/* Statistics or Call to Action */}
+                    <Box sx={{ textAlign: "center", mt: 6 }}>
+                        <Typography variant="h6" sx={{ color: '#b0bec5', mb: 3, fontStyle: 'italic' }}>
+                            Join our growing list of satisfied clients across multiple industries
+                        </Typography>
+                        <Button
+                            component={Link}
+                            to="/contact"
+                            variant="contained"
+                            size="large"
+                            sx={{
+                                fontWeight: 600,
+                                fontSize: "1.1rem",
+                                background: "linear-gradient(90deg, #1976d2 60%, #43a047 100%)",
+                                color: "#fff",
+                                borderRadius: 3,
+                                px: 4,
+                                py: 1.5,
+                                textTransform: "none",
+                                '&:hover': {
+                                    background: "linear-gradient(90deg, #1565c0 60%, #388e3c 100%)",
+                                    transform: "translateY(-2px)"
+                                },
+                                transition: "all 0.3s ease"
+                            }}
+                        >
+                            🚀 Start Your Project
+                        </Button>
+                    </Box>
                 </Container>
             </Box>
 
