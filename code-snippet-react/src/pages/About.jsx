@@ -14,7 +14,7 @@ export default function About() {
                     Innovating with Code, Securing with Intelligence
                 </Typography>
                 <Typography variant="body1" sx={{ maxWidth: 700, mx: 'auto', mb: 4, color: '#e3f2fd', fontSize: '1.18rem' }}>
-                    CODE-SNIPPET began as <b>CODE-SNIPPET ENTERPRISE</b> (RC 3167539), registered on August 24, 2020. In 2025, we upgraded to <b>CODE-SNIPPET LIMITED</b> (RC 8342226), a private company limited by shares, registered on March 17, 2025. Our nature of business is <b>Software Development, Web Design And Intranet Development</b>. We specialize in AI-powered automation, SaaS and open-source solutions, DevOps, cloud engineering, and IT training. Our mission is to empower businesses with innovative technology and secure their digital future.
+                    CODE-SNIPPET began as <b>CODE-SNIPPET ENTERPRISE</b> (RC 3167539), registered on August 24, 2020. In 2025, we upgraded to <b>CODE-SNIPPET LIMITED</b> (RC 8342226), a private company limited by shares, registered on March 17, 2025. Our nature of business is <b>Software Development, Web Design And Intranet Development</b>. Operating as a fully remote organization, we leverage global talent and cutting-edge technology to deliver exceptional results. Our mission is to empower businesses with innovative technology and secure their digital future.
                 </Typography>
             </Box>
             <Box sx={{ py: 6, background: 'linear-gradient(120deg, #232526 0%, #414345 100%)' }}>
@@ -33,7 +33,7 @@ export default function About() {
                                     Founded in 2020, CODE-SNIPPET LIMITED has quickly earned a reputation for delivering cutting-edge software solutions and robust cybersecurity expertise. With a strong commitment to innovation, security, and excellence, we help businesses across the globe embrace technology with confidence.
                                 </Typography>
                                 <Typography variant="body1">
-                                    We provide AI-powered automation, SaaS, open-source solutions, DevOps, and cloud engineering. Our mission is to help organizations optimize operations and drive innovation through technology.
+                                    Operating as a fully remote organization, we leverage global talent and cutting-edge technology to deliver exceptional results for our clients. Our distributed team model enables us to provide 24/7 support, access world-class expertise, and maintain cost-effective operations while delivering enterprise-grade software solutions and cybersecurity services worldwide.
                                 </Typography>
                             </CardContent>
                         </Card>
@@ -52,13 +52,13 @@ export default function About() {
                                 </Typography>
                                 <Divider sx={{ my: 2 }} />
                                 <Typography variant="h5" fontWeight={700} gutterBottom>Milestones</Typography>
-                                <ul style={{ paddingLeft: 18, margin: 0, color: '#fff', fontSize: '1rem', fontWeight: 500, textShadow: '0 1px 6px #232526' }}>
-                                    <li>🔹 <b>2020:</b> Registered as <b>CODE-SNIPPET ENTERPRISE</b> (RC 3167539) on August 24, 2020.</li>
-                                    <li>🔹 <b>2025:</b> Upgraded to <b>CODE-SNIPPET LIMITED</b> (RC 8342226), registered on March 17, 2025.</li>
-                                    <li>🔹 <b>Nature of Business:</b> Software Development, Web Design And Intranet Development.</li>
-                                    <li>🔹 Global Reach – Serving clients across diverse industries worldwide.</li>
-                                    <li>🔹 Industry Recognition – Consistently recognized for excellence in software solutions and cybersecurity.</li>
-                                    <li>🔹 Training Excellence – Delivering cutting-edge training programs to empower organizations to secure their digital assets.</li>
+                                <ul style={{ paddingLeft: 18, margin: 0, color: '#333', fontSize: '1rem', fontWeight: 500, lineHeight: 1.6 }}>
+                                    <li style={{ marginBottom: 8 }}>🔹 <b>2020:</b> Registered as <b>CODE-SNIPPET ENTERPRISE</b> (RC 3167539) on August 24, 2020.</li>
+                                    <li style={{ marginBottom: 8 }}>🔹 <b>2025:</b> Upgraded to <b>CODE-SNIPPET LIMITED</b> (RC 8342226), registered on March 17, 2025.</li>
+                                    <li style={{ marginBottom: 8 }}>🔹 <b>Nature of Business:</b> Software Development, Web Design And Intranet Development.</li>
+                                    <li style={{ marginBottom: 8 }}>🔹 Global Reach – Serving clients across diverse industries worldwide.</li>
+                                    <li style={{ marginBottom: 8 }}>🔹 Industry Recognition – Consistently recognized for excellence in software solutions and cybersecurity.</li>
+                                    <li style={{ marginBottom: 8 }}>🔹 Training Excellence – Delivering cutting-edge training programs to empower organizations to secure their digital assets.</li>
                                 </ul>
                             </CardContent>
                         </Card>

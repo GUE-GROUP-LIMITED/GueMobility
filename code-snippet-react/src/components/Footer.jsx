@@ -38,17 +38,40 @@ export default function Footer() {
                     <div className="col" style={{ flex: "1 1 30%", minWidth: 220, marginBottom: 24 }}>
                         <h5 style={{ color: "var(--accent-color)", fontWeight: 700, fontSize: 16, textTransform: "uppercase", marginBottom: 12 }}>Follow Us</h5>
                         <div style={{ display: "flex", gap: 16 }}>
-                            <a href="https://facebook.com/" target="_blank" rel="noopener noreferrer" style={socialBtnStyle} aria-label="Facebook">
-                                <i className="fab fa-facebook-f" style={iconStyle}></i>
+                            <a href="https://facebook.com/" target="_blank" rel="noopener noreferrer"
+                                style={{ ...socialBtnStyle, background: "#1877f2" }}
+                                aria-label="Facebook"
+                                onMouseOver={(e) => e.target.style.transform = "scale(1.1)"}
+                                onMouseOut={(e) => e.target.style.transform = "scale(1)"}>
+                                <span className="material-icons" style={iconStyle}>facebook</span>
                             </a>
-                            <a href="https://twitter.com/" target="_blank" rel="noopener noreferrer" style={socialBtnStyle} aria-label="Twitter">
-                                <i className="fab fa-twitter" style={iconStyle}></i>
+                            <a href="https://twitter.com/" target="_blank" rel="noopener noreferrer"
+                                style={{ ...socialBtnStyle, background: "#1da1f2" }}
+                                aria-label="Twitter"
+                                onMouseOver={(e) => e.target.style.transform = "scale(1.1)"}
+                                onMouseOut={(e) => e.target.style.transform = "scale(1)"}>
+                                <span className="material-icons" style={iconStyle}>alternate_email</span>
                             </a>
-                            <a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer" style={socialBtnStyle} aria-label="LinkedIn">
-                                <i className="fab fa-linkedin-in" style={iconStyle}></i>
+                            <a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer"
+                                style={{ ...socialBtnStyle, background: "#0077b5" }}
+                                aria-label="LinkedIn"
+                                onMouseOver={(e) => e.target.style.transform = "scale(1.1)"}
+                                onMouseOut={(e) => e.target.style.transform = "scale(1)"}>
+                                <span className="material-icons" style={iconStyle}>business_center</span>
                             </a>
-                            <a href="https://github.com/" target="_blank" rel="noopener noreferrer" style={socialBtnStyle} aria-label="GitHub">
-                                <i className="fab fa-github" style={iconStyle}></i>
+                            <a href="https://github.com/" target="_blank" rel="noopener noreferrer"
+                                style={{ ...socialBtnStyle, background: "#333" }}
+                                aria-label="GitHub"
+                                onMouseOver={(e) => e.target.style.transform = "scale(1.1)"}
+                                onMouseOut={(e) => e.target.style.transform = "scale(1)"}>
+                                <span className="material-icons" style={iconStyle}>code</span>
+                            </a>
+                            <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer"
+                                style={{ ...socialBtnStyle, background: "linear-gradient(45deg, #f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%)" }}
+                                aria-label="Instagram"
+                                onMouseOver={(e) => e.target.style.transform = "scale(1.1)"}
+                                onMouseOut={(e) => e.target.style.transform = "scale(1)"}>
+                                <span className="material-icons" style={iconStyle}>photo_camera</span>
                             </a>
                         </div>
                     </div>
@@ -72,19 +95,22 @@ const footerLinkStyle = {
 
 const socialBtnStyle = {
     background: "var(--primary-color)",
-    width: 44,
-    height: 44,
+    width: 48,
+    height: 48,
     borderRadius: "50%",
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
     fontSize: 20,
-    transition: "background 0.3s, transform 0.3s",
+    transition: "all 0.3s ease",
     color: "#fff",
-    textDecoration: "none"
+    textDecoration: "none",
+    boxShadow: "0 4px 12px rgba(0,0,0,0.15)",
+    border: "2px solid transparent"
 };
 
 const iconStyle = {
     color: "#fff",
-    fontSize: 20
+    fontSize: 22,
+    fontWeight: "400"
 };

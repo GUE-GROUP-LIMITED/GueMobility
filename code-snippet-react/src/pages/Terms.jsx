@@ -1,42 +1,238 @@
+import { Typography, Card, CardContent, Grid, Box, Divider, Chip, Alert } from "@mui/material";
+
 export default function Terms() {
   return (
     <main>
-      <section className="hero">
-        <div className="container hero-content">
-          <h1>Terms<span className="highlight"> of Service</span></h1>
-          <h2>transparency at its core.</h2>
-          <p>At CODE-SNIPPET LIMITED we value transparency and integrity. Our Terms of Service are designed to protect your rights and ensure a positive experience for all users.</p>
+      {/* Hero Section */}
+      <Box sx={{
+        background: 'radial-gradient(ellipse at 60% 40%, #1976d2 0%, #232526 100%)',
+        color: '#fff',
+        py: 8,
+        textAlign: 'center',
+        position: 'relative',
+        overflow: 'hidden'
+      }}>
+        {/* Abstract background shapes */}
+        <div style={{
+          position: "absolute",
+          top: -50,
+          left: -80,
+          width: 300,
+          height: 300,
+          background: "linear-gradient(135deg, #43a047 0%, #1976d2 100%)",
+          opacity: 0.08,
+          borderRadius: "50%",
+          filter: "blur(6px)"
+        }} />
+        <div style={{
+          position: "absolute",
+          bottom: -70,
+          right: -70,
+          width: 250,
+          height: 250,
+          background: "linear-gradient(135deg, #1976d2 0%, #43a047 100%)",
+          opacity: 0.06,
+          borderRadius: "50%",
+          filter: "blur(6px)"
+        }} />
+
+        <div style={{ position: 'relative', zIndex: 2 }}>
+          <Typography variant="h2" fontWeight={800} letterSpacing={2} mb={2} sx={{ fontSize: { xs: '2.2rem', md: '3rem' } }}>
+            Terms <span style={{ color: '#90caf9' }}>of Service</span>
+          </Typography>
+          <Typography variant="h5" fontWeight={500} color="#e3f2fd" mb={3} sx={{ letterSpacing: 0.5 }}>
+            Transparency at Its Core
+          </Typography>
+          <Typography variant="body1" sx={{
+            maxWidth: 750,
+            mx: 'auto',
+            mb: 4,
+            color: '#e3f2fd',
+            fontSize: '1.18rem',
+            lineHeight: 1.7
+          }}>
+            At <b>CODE-SNIPPET LIMITED</b> we value transparency and integrity. Our Terms of Service are designed to protect your rights and ensure a positive experience for all users.
+          </Typography>
+          <Chip
+            label="Fair & Transparent"
+            sx={{
+              bgcolor: '#43a047',
+              color: '#fff',
+              fontWeight: 600,
+              fontSize: '0.9rem',
+              px: 2,
+              py: 1
+            }}
+            icon={<span className="material-icons" style={{ fontSize: '18px', color: '#fff' }}>gavel</span>}
+          />
         </div>
-      </section>
-      <section className="section">
-        <div className="container">
-          <p>Welcome to CODE-SNIPPET! These Terms of Service govern your use of our website and services. By accessing or using our services, you agree to comply with and be bound by these terms. If you do not agree with any part of these terms, you must not use our services.</p>
-          <h5>1. Acceptance of Terms</h5>
-          <p>By using our website, you confirm that you are at least 18 years old or have the consent of a parent or guardian. If you are using the services on behalf of an organization, you represent that you have the authority to bind that organization to these terms.</p>
-          <h5>2. Changes to Terms</h5>
-          <p>We reserve the right to modify these Terms of Service at any time. We will notify you of any changes by posting the new terms on this page. Your continued use of the services after any changes constitutes your acceptance of the new terms.</p>
-          <h5>3. User Accounts</h5>
-          <p>To access certain features of our services, you may be required to create an account. You are responsible for maintaining the confidentiality of your account information and for all activities that occur under your account. You agree to notify us immediately of any unauthorized use of your account.</p>
-          <h5>4. User Obligations</h5>
-          <p>You agree to use our services only for lawful purposes and in accordance with these terms. You agree not to:</p>
-          <ul>
-            <li>Use the services in any way that violates any applicable federal, state, local, or international law or regulation.</li>
-            <li>Engage in any conduct that restricts or inhibits anyone's use or enjoyment of the services.</li>
-            <li>Impersonate or attempt to impersonate CODE-SNIPPET, a CODE-SNIPPET employee, another user, or any other person or entity.</li>
-            <li>Upload or transmit any material that is defamatory, obscene, abusive, or otherwise objectionable.</li>
-          </ul>
-          <h5>5. Intellectual Property</h5>
-          <p>All content, features, and functionality on the services, including but not limited to text, graphics, logos, and software, are the exclusive property of CODE-SNIPPET or its licensors and are protected by copyright, trademark, and other intellectual property laws. You may not reproduce, distribute, modify, or create derivative works of any content without our express written permission.</p>
-          <h5>6. Limitation of Liability</h5>
-          <p>To the fullest extent permitted by applicable law, CODE-SNIPPET shall not be liable for any indirect, incidental, special, consequential, or punitive damages, including without limitation, loss of profits, data, use, goodwill, or other intangible losses, resulting from:</p>
-          <ul>
-            <li>Your access to or use of (or inability to access or use) the services;</li>
-            <li>Any conduct or content of any third party on the services;</li>
-            <li>Any content obtained from the services; and</li>
-            <li>Unauthorized access, use, or alteration of your transmissions or content.</li>
-          </ul>
-        </div>
-      </section>
+      </Box>
+
+      {/* Content Section */}
+      <Box sx={{ py: 6, background: 'linear-gradient(120deg, #232526 0%, #414345 100%)' }}>
+        <Grid container spacing={4} sx={{ maxWidth: 1200, mx: 'auto', px: 3 }}>
+          {/* Introduction Card */}
+          <Grid item xs={12}>
+            <Card sx={{ boxShadow: 3, background: 'linear-gradient(135deg, #fff 0%, #f8f9fa 100%)' }}>
+              <CardContent sx={{ p: 4 }}>
+                <Alert severity="info" sx={{ mb: 3, fontSize: '1rem' }}>
+                  <Typography variant="body1" fontWeight={500}>
+                    Welcome to CODE-SNIPPET! By accessing or using our services, you agree to comply with and be bound by these terms.
+                  </Typography>
+                </Alert>
+                <Typography variant="body1" sx={{ fontSize: '1.1rem', lineHeight: 1.7, color: '#555' }}>
+                  These Terms of Service govern your use of our website and services. If you do not agree with any part of these terms, you must not use our services.
+                </Typography>
+              </CardContent>
+            </Card>
+          </Grid>
+
+          {/* Acceptance & Changes */}
+          <Grid item xs={12} md={6}>
+            <Card sx={{ height: '100%', boxShadow: 3, background: 'linear-gradient(135deg, #fff 0%, #f8f9fa 100%)' }}>
+              <CardContent sx={{ p: 4 }}>
+                <Typography variant="h5" fontWeight={700} gutterBottom color="primary" sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 3 }}>
+                  <span className="material-icons">how_to_reg</span>
+                  Acceptance of Terms
+                </Typography>
+                <Box sx={{ mb: 4, p: 3, bgcolor: '#f8f9fa', borderRadius: 2, borderLeft: 4, borderLeftColor: '#1976d2' }}>
+                  <Typography variant="body1" color="#555" sx={{ lineHeight: 1.7 }}>
+                    By using our website, you confirm that you are at least <b>18 years old</b> or have the consent of a parent or guardian. If you are using the services on behalf of an organization, you represent that you have the authority to bind that organization to these terms.
+                  </Typography>
+                </Box>
+
+                <Divider sx={{ my: 3 }} />
+
+                <Typography variant="h5" fontWeight={700} gutterBottom color="primary" sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 3 }}>
+                  <span className="material-icons">update</span>
+                  Changes to Terms
+                </Typography>
+                <Box sx={{ p: 3, bgcolor: '#f8f9fa', borderRadius: 2, borderLeft: 4, borderLeftColor: '#43a047' }}>
+                  <Typography variant="body1" color="#555" sx={{ lineHeight: 1.7 }}>
+                    We reserve the right to modify these Terms of Service at any time. We will notify you of any changes by posting the new terms on this page. Your continued use of the services after any changes constitutes your acceptance of the new terms.
+                  </Typography>
+                </Box>
+              </CardContent>
+            </Card>
+          </Grid>
+
+          {/* User Accounts & Obligations */}
+          <Grid item xs={12} md={6}>
+            <Card sx={{ height: '100%', boxShadow: 3, background: 'linear-gradient(135deg, #fff 0%, #f8f9fa 100%)' }}>
+              <CardContent sx={{ p: 4 }}>
+                <Typography variant="h5" fontWeight={700} gutterBottom color="primary" sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 3 }}>
+                  <span className="material-icons">account_circle</span>
+                  User Accounts
+                </Typography>
+                <Box sx={{ mb: 4, p: 3, bgcolor: '#f8f9fa', borderRadius: 2, borderLeft: 4, borderLeftColor: '#1976d2' }}>
+                  <Typography variant="body1" color="#555" sx={{ lineHeight: 1.7 }}>
+                    To access certain features, you may need to create an account. You are responsible for maintaining the confidentiality of your account information and for all activities under your account.
+                  </Typography>
+                </Box>
+
+                <Divider sx={{ my: 3 }} />
+
+                <Typography variant="h5" fontWeight={700} gutterBottom color="primary" sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 3 }}>
+                  <span className="material-icons">rule</span>
+                  User Obligations
+                </Typography>
+                <Box sx={{ p: 3, bgcolor: '#f8f9fa', borderRadius: 2, borderLeft: 4, borderLeftColor: '#ff5722' }}>
+                  <Typography variant="body1" color="#555" sx={{ mb: 2, lineHeight: 1.7 }}>
+                    You agree to use our services only for lawful purposes. You agree <b>NOT</b> to:
+                  </Typography>
+                  <Box component="ul" sx={{ m: 0, pl: 2, '& li': { mb: 1, color: '#666', fontSize: '0.95rem' } }}>
+                    <li>Violate any applicable laws or regulations</li>
+                    <li>Restrict others' use or enjoyment of the services</li>
+                    <li>Impersonate CODE-SNIPPET or other users</li>
+                    <li>Upload defamatory or objectionable material</li>
+                  </Box>
+                </Box>
+              </CardContent>
+            </Card>
+          </Grid>
+
+          {/* Intellectual Property */}
+          <Grid item xs={12} md={6}>
+            <Card sx={{ height: '100%', boxShadow: 3, background: 'linear-gradient(135deg, #fff 0%, #f8f9fa 100%)' }}>
+              <CardContent sx={{ p: 4 }}>
+                <Typography variant="h5" fontWeight={700} gutterBottom color="primary" sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 3 }}>
+                  <span className="material-icons">copyright</span>
+                  Intellectual Property
+                </Typography>
+                <Box sx={{ p: 3, bgcolor: '#f8f9fa', borderRadius: 2, borderLeft: 4, borderLeftColor: '#9c27b0' }}>
+                  <Typography variant="body1" color="#555" sx={{ lineHeight: 1.7, mb: 2 }}>
+                    All content, features, and functionality on our services are the exclusive property of <b>CODE-SNIPPET</b> or its licensors and are protected by:
+                  </Typography>
+                  <Grid container spacing={1}>
+                    {['Copyright', 'Trademark', 'Patent', 'Trade Secret'].map((item, index) => (
+                      <Grid item xs={6} key={index}>
+                        <Chip
+                          label={item}
+                          size="small"
+                          sx={{
+                            bgcolor: '#e3f2fd',
+                            color: '#1976d2',
+                            fontWeight: 500
+                          }}
+                        />
+                      </Grid>
+                    ))}
+                  </Grid>
+                  <Typography variant="body2" color="#666" sx={{ mt: 2, fontStyle: 'italic' }}>
+                    You may not reproduce, distribute, modify, or create derivative works without our express written permission.
+                  </Typography>
+                </Box>
+              </CardContent>
+            </Card>
+          </Grid>
+
+          {/* Limitation of Liability */}
+          <Grid item xs={12} md={6}>
+            <Card sx={{ height: '100%', boxShadow: 3, background: 'linear-gradient(135deg, #fff 0%, #f8f9fa 100%)' }}>
+              <CardContent sx={{ p: 4 }}>
+                <Typography variant="h5" fontWeight={700} gutterBottom color="primary" sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 3 }}>
+                  <span className="material-icons">security</span>
+                  Limitation of Liability
+                </Typography>
+                <Alert severity="warning" sx={{ mb: 3 }}>
+                  <Typography variant="body2" fontWeight={500}>
+                    Important Legal Notice - Please Read Carefully
+                  </Typography>
+                </Alert>
+                <Box sx={{ p: 3, bgcolor: '#f8f9fa', borderRadius: 2, borderLeft: 4, borderLeftColor: '#ff9800' }}>
+                  <Typography variant="body1" color="#555" sx={{ lineHeight: 1.7, mb: 2 }}>
+                    To the fullest extent permitted by law, <b>CODE-SNIPPET</b> shall not be liable for indirect, incidental, special, or consequential damages including:
+                  </Typography>
+                  <Box sx={{ '& > div': { mb: 1, p: 1.5, bgcolor: '#fff3e0', borderRadius: 1, fontSize: '0.9rem', color: '#ef6c00' } }}>
+                    <div>• Loss of profits, data, or goodwill</div>
+                    <div>• Service interruption or inability to access</div>
+                    <div>• Third-party conduct on our services</div>
+                    <div>• Unauthorized access to your content</div>
+                  </Box>
+                </Box>
+              </CardContent>
+            </Card>
+          </Grid>
+
+          {/* Contact Information */}
+          <Grid item xs={12}>
+            <Card sx={{ boxShadow: 3, background: 'linear-gradient(135deg, #e8f5e8 0%, #f8f9fa 100%)' }}>
+              <CardContent sx={{ p: 4, textAlign: 'center' }}>
+                <Typography variant="h5" fontWeight={700} gutterBottom color="primary" sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 1, mb: 3 }}>
+                  <span className="material-icons">contact_support</span>
+                  Questions About These Terms?
+                </Typography>
+                <Typography variant="body1" sx={{ color: '#555', fontSize: '1.1rem', mb: 2 }}>
+                  If you have any questions about these Terms of Service, please don't hesitate to contact us.
+                </Typography>
+                <Typography variant="body2" color="#666">
+                  We're here to help clarify any concerns you may have about our terms and policies.
+                </Typography>
+              </CardContent>
+            </Card>
+          </Grid>
+        </Grid>
+      </Box>
     </main>
   );
 }

@@ -1,4 +1,4 @@
-import Card from "../components/Card";
+import { Typography, Card, CardContent, Grid, Box } from "@mui/material";
 import { Link } from "react-router-dom";
 
 const serviceLinkStyle = {
@@ -44,48 +44,150 @@ export default function Services() {
       </section>
 
       {/* Services Cards Section */}
-      <section className="services section" style={{ padding: "3rem 0", background: "#f5f5f5" }}>
-        <div className="container" style={{ maxWidth: 1200, margin: "0 auto" }}>
-          <div className="row" style={{ display: "flex", flexWrap: "wrap", gap: 32, justifyContent: "center" }}>
-            {/* Software Development */}
-            <div className="col" style={{ flex: "1 1 300px", minWidth: 300, maxWidth: 380 }}>
-              <Card className="hoverable" style={{ height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", boxShadow: "0 4px 12px rgba(66,128,236,0.08)" }}>
-                <div className="card-content">
-                  <span className="material-icons" style={{ fontSize: 36, color: "var(--primary-color)", marginBottom: 8 }}>developer_mode</span>
-                  <span className="card-title">Software Development</span>
-                  <p>
-                    We build robust, scalable, and secure software solutions tailored to your business needs. Our expertise covers web and desktop applications, enterprise systems, automation tools, and custom platforms. We use modern technologies and best practices to deliver reliable, high-performance software that drives your business forward.
-                  </p>
-                </div>
-              </Card>
-            </div>
-            {/* Web Design */}
-            <div className="col" style={{ flex: "1 1 300px", minWidth: 300, maxWidth: 380 }}>
-              <Card className="hoverable" style={{ height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", boxShadow: "0 4px 12px rgba(66,128,236,0.08)" }}>
-                <div className="card-content">
-                  <span className="material-icons" style={{ fontSize: 36, color: "var(--primary-color)", marginBottom: 8 }}>web</span>
-                  <span className="card-title">Web Design</span>
-                  <p>
-                    We create visually stunning, user-friendly, and responsive websites that reflect your brand and engage your audience. Our web design services include UI/UX design, landing pages, corporate sites, e-commerce, and web portals. We focus on accessibility, performance, and seamless user experience across all devices.
-                  </p>
-                </div>
-              </Card>
-            </div>
-            {/* Intranet Development */}
-            <div className="col" style={{ flex: "1 1 300px", minWidth: 300, maxWidth: 380 }}>
-              <Card className="hoverable" style={{ height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", boxShadow: "0 4px 12px rgba(66,128,236,0.08)" }}>
-                <div className="card-content">
-                  <span className="material-icons" style={{ fontSize: 36, color: "var(--primary-color)", marginBottom: 8 }}>lan</span>
-                  <span className="card-title">Intranet Development</span>
-                  <p>
-                    We design and implement secure, efficient intranet solutions to streamline your internal communications and workflows. Our intranet development covers document management, employee portals, collaboration tools, and custom integrations—empowering your team to work smarter and stay connected.
-                  </p>
-                </div>
-              </Card>
-            </div>
-          </div>
-        </div>
-      </section>
+      <Box sx={{ py: 6, background: 'linear-gradient(120deg, #f8f9fa 0%, #e9ecef 100%)' }}>
+        <Grid container spacing={4} sx={{ maxWidth: 1200, mx: 'auto', px: 3 }}>
+          {/* Software Development */}
+          <Grid item xs={12} md={4} id="software-development">
+            <Card sx={{
+              height: '100%',
+              display: 'flex',
+              flexDirection: 'column',
+              boxShadow: 3,
+              borderRadius: 3,
+              transition: 'transform 0.3s ease, box-shadow 0.3s ease',
+              '&:hover': {
+                transform: 'translateY(-8px)',
+                boxShadow: 6
+              }
+            }}>
+              <CardContent sx={{ p: 4, flexGrow: 1 }}>
+                <Box sx={{ display: 'flex', alignItems: 'center', mb: 2 }}>
+                  <span className="material-icons" style={{
+                    fontSize: 48,
+                    color: '#1976d2',
+                    marginRight: 12
+                  }}>
+                    developer_mode
+                  </span>
+                  <Typography variant="h4" fontWeight={700} color="primary">
+                    Software Development
+                  </Typography>
+                </Box>
+                <Typography variant="body1" sx={{
+                  fontSize: '1.1rem',
+                  lineHeight: 1.7,
+                  color: '#555',
+                  mb: 2
+                }}>
+                  We build robust, scalable, and secure software solutions tailored to your business needs. Our expertise covers web and desktop applications, enterprise systems, automation tools, and custom platforms.
+                </Typography>
+                <Typography variant="body1" sx={{
+                  fontSize: '1.05rem',
+                  lineHeight: 1.7,
+                  color: '#666',
+                  fontStyle: 'italic'
+                }}>
+                  We use modern technologies and best practices to deliver reliable, high-performance software that drives your business forward.
+                </Typography>
+              </CardContent>
+            </Card>
+          </Grid>
+
+          {/* Web Design */}
+          <Grid item xs={12} md={4} id="web-design">
+            <Card sx={{
+              height: '100%',
+              display: 'flex',
+              flexDirection: 'column',
+              boxShadow: 3,
+              borderRadius: 3,
+              transition: 'transform 0.3s ease, box-shadow 0.3s ease',
+              '&:hover': {
+                transform: 'translateY(-8px)',
+                boxShadow: 6
+              }
+            }}>
+              <CardContent sx={{ p: 4, flexGrow: 1 }}>
+                <Box sx={{ display: 'flex', alignItems: 'center', mb: 2 }}>
+                  <span className="material-icons" style={{
+                    fontSize: 48,
+                    color: '#1976d2',
+                    marginRight: 12
+                  }}>
+                    web
+                  </span>
+                  <Typography variant="h4" fontWeight={700} color="primary">
+                    Web Design
+                  </Typography>
+                </Box>
+                <Typography variant="body1" sx={{
+                  fontSize: '1.1rem',
+                  lineHeight: 1.7,
+                  color: '#555',
+                  mb: 2
+                }}>
+                  We create visually stunning, user-friendly, and responsive websites that reflect your brand and engage your audience. Our web design services include UI/UX design, landing pages, corporate sites, e-commerce, and web portals.
+                </Typography>
+                <Typography variant="body1" sx={{
+                  fontSize: '1.05rem',
+                  lineHeight: 1.7,
+                  color: '#666',
+                  fontStyle: 'italic'
+                }}>
+                  We focus on accessibility, performance, and seamless user experience across all devices.
+                </Typography>
+              </CardContent>
+            </Card>
+          </Grid>
+
+          {/* Intranet Development */}
+          <Grid item xs={12} md={4} id="intranet-development">
+            <Card sx={{
+              height: '100%',
+              display: 'flex',
+              flexDirection: 'column',
+              boxShadow: 3,
+              borderRadius: 3,
+              transition: 'transform 0.3s ease, box-shadow 0.3s ease',
+              '&:hover': {
+                transform: 'translateY(-8px)',
+                boxShadow: 6
+              }
+            }}>
+              <CardContent sx={{ p: 4, flexGrow: 1 }}>
+                <Box sx={{ display: 'flex', alignItems: 'center', mb: 2 }}>
+                  <span className="material-icons" style={{
+                    fontSize: 48,
+                    color: '#1976d2',
+                    marginRight: 12
+                  }}>
+                    lan
+                  </span>
+                  <Typography variant="h4" fontWeight={700} color="primary">
+                    Intranet Development
+                  </Typography>
+                </Box>
+                <Typography variant="body1" sx={{
+                  fontSize: '1.1rem',
+                  lineHeight: 1.7,
+                  color: '#555',
+                  mb: 2
+                }}>
+                  We design and implement secure, efficient intranet solutions to streamline your internal communications and workflows. Our intranet development covers document management, employee portals, and collaboration tools.
+                </Typography>
+                <Typography variant="body1" sx={{
+                  fontSize: '1.05rem',
+                  lineHeight: 1.7,
+                  color: '#666',
+                  fontStyle: 'italic'
+                }}>
+                  Custom integrations empower your team to work smarter and stay connected.
+                </Typography>
+              </CardContent>
+            </Card>
+          </Grid>
+        </Grid>
+      </Box>
     </main>
   );
 }
