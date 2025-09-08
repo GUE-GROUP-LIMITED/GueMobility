@@ -9,17 +9,17 @@ export default function Footer() {
             borderTop: "4px solid var(--primary-color)",
             marginTop: 48
         }}>
-            <div className="container" style={{ maxWidth: 1200, margin: "0 auto", padding: "0 20px" }}>
-                <div className="row" style={{ display: "flex", flexWrap: "wrap", gap: 32, justifyContent: "space-between" }}>
+            <div className="container" style={{ maxWidth: 1200, margin: "0 auto", padding: "0 16px", width: "100%" }}>
+                <div className="row" style={{ display: "flex", flexWrap: "wrap", gap: 24, justifyContent: "space-between", width: "100%" }}>
                     {/* Company Info */}
-                    <div className="col" style={{ flex: "1 1 30%", minWidth: 220, marginBottom: 24 }}>
+                    <div className="col" style={{ flex: "1 1 280px", minWidth: 200, marginBottom: 24, maxWidth: "100%" }}>
                         <h5 style={{ color: "var(--accent-color)", fontWeight: 700, fontSize: 20, textTransform: "uppercase", marginBottom: 16 }}>CODE-SNIPPET LIMITED</h5>
                         <p style={{ color: "var(--secondary-color)", fontSize: 15, marginBottom: 0 }}>
                             Software Development, Web Design And Intranet Development.
                         </p>
                     </div>
                     {/* Quick Links */}
-                    <div className="col quick-links" style={{ flex: "1 1 30%", minWidth: 220, marginBottom: 24 }}>
+                    <div className="col quick-links" style={{ flex: "1 1 280px", minWidth: 200, marginBottom: 24, maxWidth: "100%" }}>
                         <div className="links-column" style={{ marginBottom: 12 }}>
                             <h5 style={{ color: "var(--accent-color)", fontWeight: 700, fontSize: 16, textTransform: "uppercase", marginBottom: 12 }}>Quick Links</h5>
                             <ul style={{ paddingLeft: 0, listStyle: "none", margin: 0 }}>
@@ -35,10 +35,10 @@ export default function Footer() {
                         </div>
                     </div>
                     {/* Social Media */}
-                    <div className="col" style={{ flex: "1 1 30%", minWidth: 220, marginBottom: 24 }}>
+                    <div className="col" style={{ flex: "1 1 280px", minWidth: 200, marginBottom: 24, maxWidth: "100%" }}>
                         <h5 style={{ color: "var(--accent-color)", fontWeight: 700, fontSize: 16, textTransform: "uppercase", marginBottom: 12 }}>Follow Us</h5>
                         <div style={{ display: "flex", gap: 16 }}>
-                            <a href="https://facebook.com/" target="_blank" rel="noopener noreferrer"
+                            <a href="https://www.facebook.com/profile.php?id=61580057049659&sk=about" target="_blank" rel="noopener noreferrer"
                                 style={{ ...socialBtnStyle, background: "#1877f2" }}
                                 aria-label="Facebook"
                                 onMouseOver={(e) => e.target.style.transform = "scale(1.1)"}
@@ -52,7 +52,7 @@ export default function Footer() {
                                 onMouseOut={(e) => e.target.style.transform = "scale(1)"}>
                                 <span className="material-icons" style={iconStyle}>alternate_email</span>
                             </a>
-                            <a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer"
+                            <a href="https://www.linkedin.com/company/codnippet/?viewAsMember=true" target="_blank" rel="noopener noreferrer"
                                 style={{ ...socialBtnStyle, background: "#0077b5" }}
                                 aria-label="LinkedIn"
                                 onMouseOver={(e) => e.target.style.transform = "scale(1.1)"}

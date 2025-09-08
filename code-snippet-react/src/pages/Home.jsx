@@ -8,11 +8,13 @@ export default function Home() {
             <Box sx={{
                 background: "linear-gradient(135deg, #1976d2 0%, #43a047 100%)",
                 color: "#fff",
-                py: { xs: 8, md: 12 },
+                py: { xs: 6, md: 12 },
                 textAlign: "center",
-                minHeight: { xs: 400, md: 500 }
+                minHeight: { xs: 350, md: 500 },
+                width: "100%",
+                overflow: "hidden"
             }}>
-                <Container maxWidth="lg">
+                <Container maxWidth="lg" sx={{ px: { xs: 2, sm: 3 } }}>
                     <Typography variant="h1" sx={{
                         fontSize: { xs: "2.5rem", md: "4rem" },
                         fontWeight: 900,
@@ -40,7 +42,13 @@ export default function Home() {
                         helping global businesses accelerate their digital transformation.
                     </Typography>
 
-                    <Box sx={{ display: "flex", gap: 2, justifyContent: "center", flexWrap: "wrap" }}>
+                    <Box sx={{
+                        display: "flex",
+                        gap: { xs: 1, sm: 2 },
+                        justifyContent: "center",
+                        flexWrap: "wrap",
+                        px: { xs: 1, sm: 0 }
+                    }}>
                         <Button
                             component={Link}
                             to="/services"
@@ -88,8 +96,13 @@ export default function Home() {
             </Box>
 
             {/* Services Section */}
-            <Box sx={{ py: 8, background: '#f8f9fa' }}>
-                <Container maxWidth="lg">
+            <Box sx={{
+                py: { xs: 6, md: 8 },
+                background: '#f8f9fa',
+                width: "100%",
+                overflow: "hidden"
+            }}>
+                <Container maxWidth="lg" sx={{ px: { xs: 2, sm: 3 } }}>
                     <Typography variant="h2" sx={{
                         textAlign: "center",
                         fontWeight: 700,
@@ -100,7 +113,7 @@ export default function Home() {
                         Our Services
                     </Typography>
 
-                    <Grid container spacing={4}>
+                    <Grid container spacing={{ xs: 2, md: 4 }} sx={{ width: "100%", m: 0 }}>
                         {[
                             {
                                 title: "Software Development",
@@ -127,13 +140,16 @@ export default function Home() {
                                     to={service.link}
                                     sx={{
                                         height: '100%',
-                                        p: 3,
+                                        p: { xs: 2, md: 3 },
                                         textAlign: 'center',
                                         textDecoration: 'none',
                                         color: 'inherit',
                                         display: 'block',
                                         transition: 'transform 0.3s ease, box-shadow 0.3s ease',
                                         cursor: 'pointer',
+                                        maxWidth: '100%',
+                                        overflow: 'hidden',
+                                        wordWrap: 'break-word',
                                         '&:hover': {
                                             transform: 'translateY(-6px)',
                                             boxShadow: 4,
@@ -142,7 +158,7 @@ export default function Home() {
                                         }
                                     }}
                                 >
-                                    <CardContent>
+                                    <CardContent sx={{ overflow: 'hidden' }}>
                                         <Box sx={{ fontSize: 48, mb: 2 }}>
                                             {service.icon}
                                         </Box>
@@ -173,8 +189,13 @@ export default function Home() {
             </Box>
 
             {/* Client Portfolio Section */}
-            <Box sx={{ py: 8, background: 'linear-gradient(120deg, #232526 0%, #414345 100%)' }}>
-                <Container maxWidth="lg">
+            <Box sx={{
+                py: { xs: 6, md: 8 },
+                background: 'linear-gradient(120deg, #232526 0%, #414345 100%)',
+                width: "100%",
+                overflow: "hidden"
+            }}>
+                <Container maxWidth="lg" sx={{ px: { xs: 2, sm: 3 } }}>
                     <Typography variant="h2" sx={{
                         textAlign: "center",
                         fontWeight: 800,
@@ -195,7 +216,7 @@ export default function Home() {
                         Trusted by leading organizations worldwide to deliver exceptional digital solutions
                     </Typography>
 
-                    <Grid container spacing={3}>
+                    <Grid container spacing={{ xs: 2, md: 3 }} sx={{ width: "100%", m: 0 }}>
                         {[
                             {
                                 name: "Eloheem Suites",
@@ -255,6 +276,9 @@ export default function Home() {
                                     border: '1px solid rgba(255,255,255,0.1)',
                                     borderRadius: 3,
                                     transition: 'all 0.3s ease',
+                                    maxWidth: '100%',
+                                    overflow: 'hidden',
+                                    wordWrap: 'break-word',
                                     '&:hover': {
                                         transform: 'translateY(-4px)',
                                         background: 'rgba(255,255,255,0.08)',
@@ -262,7 +286,13 @@ export default function Home() {
                                         boxShadow: '0 8px 32px rgba(25,118,210,0.15)'
                                     }
                                 }}>
-                                    <CardContent sx={{ p: 3, height: '100%', display: 'flex', flexDirection: 'column' }}>
+                                    <CardContent sx={{
+                                        p: { xs: 2, md: 3 },
+                                        height: '100%',
+                                        display: 'flex',
+                                        flexDirection: 'column',
+                                        overflow: 'hidden'
+                                    }}>
                                         <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', mb: 2 }}>
                                             <Typography variant="h6" fontWeight={700} sx={{ color: '#fff', flex: 1, fontSize: '1.1rem' }}>
                                                 {client.name}
@@ -366,10 +396,12 @@ export default function Home() {
             <Box sx={{
                 background: "linear-gradient(135deg, #232526 0%, #414345 100%)",
                 color: "#fff",
-                py: 8,
-                textAlign: "center"
+                py: { xs: 6, md: 8 },
+                textAlign: "center",
+                width: "100%",
+                overflow: "hidden"
             }}>
-                <Container maxWidth="md">
+                <Container maxWidth="md" sx={{ px: { xs: 2, sm: 3 } }}>
                     <Typography variant="h3" sx={{
                         fontSize: { xs: "1.8rem", md: "2.5rem" },
                         fontWeight: 700,

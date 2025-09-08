@@ -1,11 +1,21 @@
 
 import logo from "../assets/logo.png";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { NavLink, Link, useLocation } from "react-router-dom";
 
 export default function Header() {
     const [mobileOpen, setMobileOpen] = useState(false);
+    const [isMobile, setIsMobile] = useState(false);
     const location = useLocation();
+
+    useEffect(() => {
+        const handleResize = () => {
+            setIsMobile(window.innerWidth < 768);
+        };
+        handleResize();
+        window.addEventListener('resize', handleResize);
+        return () => window.removeEventListener('resize', handleResize);
+    }, []);
 
     // Close mobile menu on route change
     if (mobileOpen && typeof window !== "undefined") {
@@ -36,18 +46,36 @@ export default function Header() {
                 display: "flex",
                 alignItems: "center",
                 borderBottom: "2px solid var(--primary-color)",
-                padding: "0 0.5rem"
+                padding: "0 1rem"
             }}>
-                <div className="container" style={{ display: "flex", alignItems: "center", width: "100%", padding: 0 }}>
+                <div className="container" style={{
+                    display: "flex",
+                    alignItems: "center",
+                    width: "100%",
+                    maxWidth: "1200px",
+                    margin: "0 auto",
+                    padding: 0
+                }}>
                     {/* Logo aligned far left */}
                     <div style={{ flex: "0 0 auto", display: "flex", alignItems: "center" }}>
                         <Link to="/" className="brand-logo" style={{ display: "flex", alignItems: "center", gap: 12, textDecoration: "none" }}>
-                            <img src={logo} alt="CODE-SNIPPET Logo" style={{ height: 48, width: "auto", borderRadius: 8, boxShadow: "0 1px 4px rgba(66,128,236,0.10)" }} />
+                            <img src={logo} alt="CODE-SNIPPET Logo" style={{
+                                height: isMobile ? 40 : 48,
+                                width: "auto",
+                                borderRadius: 8,
+                                boxShadow: "0 1px 4px rgba(66,128,236,0.10)"
+                            }} />
                         </Link>
                     </div>
                     {/* Nav links centered/right with space */}
                     <div style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "flex-end" }}>
-                        <ul className="nav-links" style={{ display: "flex", gap: 32, alignItems: "center", listStyle: "none", margin: 0 }}>
+                        <ul className="nav-links" style={{
+                            display: isMobile ? "none" : "flex",
+                            gap: 20,
+                            alignItems: "center",
+                            listStyle: "none",
+                            margin: 0
+                        }}>
                             {navLinks.map(link => (
                                 <li key={link.to}>
                                     <NavLink
@@ -56,16 +84,18 @@ export default function Header() {
                                         style={({ isActive }) => ({
                                             color: isActive ? "#fff" : "#fff",
                                             fontWeight: 600,
-                                            fontSize: 16,
+                                            fontSize: 14,
                                             textTransform: "uppercase",
                                             letterSpacing: 0.7,
-                                            padding: "10px 18px",
+                                            padding: "8px 12px",
                                             borderRadius: 8,
                                             background: isActive ? "rgba(66,128,236,0.18)" : "none",
                                             boxShadow: isActive ? "0 2px 8px rgba(66,128,236,0.08)" : "none",
                                             transition: "background 0.2s, color 0.2s, box-shadow 0.2s",
                                             position: "relative",
-                                            outline: isActive ? "2px solid var(--primary-color)" : "none"
+                                            outline: isActive ? "2px solid var(--primary-color)" : "none",
+                                            whiteSpace: "nowrap",
+                                            textDecoration: "none"
                                         })}
                                         tabIndex={0}
                                     >
@@ -82,10 +112,11 @@ export default function Header() {
                                 background: "none",
                                 border: "none",
                                 color: "var(--primary-color)",
-                                fontSize: 32,
-                                display: "block",
+                                fontSize: 28,
+                                display: isMobile ? "block" : "none",
                                 cursor: "pointer",
-                                marginLeft: 24
+                                marginLeft: 16,
+                                padding: "8px"
                             }}
                             onClick={() => setMobileOpen(true)}
                         >
