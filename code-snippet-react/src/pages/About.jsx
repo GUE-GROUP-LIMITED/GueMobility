@@ -30,9 +30,9 @@ export default function About() {
             </Box>
 
             {/* Capabilities */}
-            <Box sx={{ py: { xs: 6, md: 8 }, background: 'var(--section-bg)' }}>
+            <Box sx={{ py: { xs: 6, md: 8 }, background: 'var(--section-bg)', color: 'var(--hero-text)' }}>
                 <Container maxWidth="lg">
-                    <Typography variant="h3" sx={{ textAlign: 'center', fontWeight: 700, mb: 4 }}>What We Do</Typography>
+                    <Typography variant="h3" sx={{ textAlign: 'center', fontWeight: 700, mb: 4, color: 'var(--hero-text)' }}>What We Do</Typography>
 
                     <Grid container spacing={3}>
                         {[{
@@ -49,10 +49,10 @@ export default function About() {
                             body: 'Practical training programs for engineers and technicians that drive measurable performance improvements.'
                         }].map((c, idx) => (
                             <Grid item xs={12} md={6} lg={3} key={idx}>
-                                <Card elevation={1} sx={{ height: '100%', display: 'flex', flexDirection: 'column', p: 2 }}>
+                                <Card elevation={1} sx={{ height: '100%', display: 'flex', flexDirection: 'column', p: 2, background: 'var(--card-bg)' }}>
                                     <CardContent sx={{ p: 0 }}>
-                                        <Typography variant="h6" fontWeight={700} sx={{ mb: 1 }}>{c.title}</Typography>
-                                        <Typography variant="body2" color="text.secondary">{c.body}</Typography>
+                                        <Typography variant="h6" fontWeight={700} sx={{ mb: 1, color: 'var(--hero-text)' }}>{c.title}</Typography>
+                                        <Typography variant="body2" sx={{ color: 'var(--hero-text)' }}>{c.body}</Typography>
                                     </CardContent>
                                 </Card>
                             </Grid>
@@ -66,15 +66,15 @@ export default function About() {
             </Box>
 
             {/* Sectors & ESG */}
-            <Box sx={{ py: { xs: 6, md: 8 }, background: 'var(--section-bg)' }}>
+            <Box sx={{ py: { xs: 6, md: 8 }, background: 'var(--section-bg)', color: 'var(--hero-text)' }}>
                 <Container maxWidth="lg">
                     <Grid container spacing={4} alignItems="center">
                         <Grid item xs={12} md={6}>
-                            <Typography variant="h4" fontWeight={700} sx={{ mb: 2 }}>Sectors We Serve</Typography>
-                            <Typography variant="body1" sx={{ mb: 2 }}>Industrial manufacturing, agro-processing, energy, utilities, pharmaceuticals, and MSME value chains. We design solutions that are practical, maintainable and optimised for local conditions.</Typography>
+                            <Typography variant="h4" fontWeight={700} sx={{ mb: 2, color: 'var(--hero-text)' }}>Sectors We Serve</Typography>
+                            <Typography variant="body1" sx={{ mb: 2, color: 'var(--hero-text)' }}>Industrial manufacturing, agro-processing, energy, utilities, pharmaceuticals, and MSME value chains. We design solutions that are practical, maintainable and optimised for local conditions.</Typography>
 
-                            <Typography variant="h6" fontWeight={700} sx={{ mt: 3 }}>ESG & Quality</Typography>
-                            <Typography variant="body2" color="text.secondary">We embed resource-efficiency, safety and regulatory compliance into every project. Our solutions help clients reduce emissions, minimize waste, and improve worker safety while achieving performance goals.</Typography>
+                            <Typography variant="h6" fontWeight={700} sx={{ mt: 3, color: 'var(--hero-text)' }}>ESG & Quality</Typography>
+                            <Typography variant="body2" sx={{ color: 'var(--hero-text)' }}>We embed resource-efficiency, safety and regulatory compliance into every project. Our solutions help clients reduce emissions, minimize waste, and improve worker safety while achieving performance goals.</Typography>
                         </Grid>
                         <Grid item xs={12} md={6}>
                             <Card sx={{ p: 2 }}>

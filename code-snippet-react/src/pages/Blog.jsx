@@ -38,15 +38,15 @@ export default function Blog() {
         </Container>
       </Box>
       <Container maxWidth="lg" sx={{ py: { xs: 4, md: 6 } }}>
-        <Typography variant="h4" fontWeight={700} mb={4} textAlign="center">Trends, Insights & Case Studies</Typography>
+        <Typography variant="h4" fontWeight={700} mb={4} textAlign="center" sx={{ color: 'var(--hero-text)' }}>Trends, Insights & Case Studies</Typography>
         <Grid container spacing={4}>
           {blogPosts.map((post, idx) => (
             <Grid item xs={12} md={6} key={idx}>
               <Card elevation={2} sx={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
                 <CardContent sx={{ flex: '1 0 auto' }}>
-                  <Typography variant="h5" fontWeight={700} gutterBottom>{post.title}</Typography>
-                  <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mb: 1 }}>{new Date(post.date).toLocaleDateString()}</Typography>
-                  <Typography variant="body1" color="text.secondary">{post.summary}</Typography>
+                  <Typography variant="h5" fontWeight={700} gutterBottom sx={{ color: 'var(--hero-text)' }}>{post.title}</Typography>
+                  <Typography variant="caption" sx={{ display: 'block', mb: 1, color: 'var(--muted-text)' }}>{new Date(post.date).toLocaleDateString()}</Typography>
+                  <Typography variant="body1" sx={{ color: 'var(--hero-text)' }}>{post.summary}</Typography>
                 </CardContent>
                 <CardActions sx={{ mt: 'auto', p: 2 }}>
                   <Box sx={{ display: 'flex', gap: 1, alignItems: 'center', flexWrap: 'wrap' }}>

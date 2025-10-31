@@ -1,13 +1,8 @@
 
-/* Material Design Color Palette */
-:root {
-  --primary-color: var(--accent-1);
-  --secondary-color: var(--accent-2);
-  --accent-color: #DC7287; /* Pinkish Red (unused) */
-  --background-color: var(--page-bg);
-  --surface-color: var(--card-bg);
-  --on-surface-color: var(--hero-text);
-}
+/* App-level styles.
+   NOTE: Theme tokens and CSS variables live in `src/index.css`.
+   Removing duplicate :root variable declarations here avoids conflicts
+   and ensures a single source-of-truth for theme tokens. */
 
 body {
   background: transparent; /* let global index.css control page background */
@@ -18,9 +13,12 @@ body {
 }
 
 #root {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
+  /* Let the global layout (index.css) control width and background.
+     Remove the fixed max-width and large padding so the site can span
+     the full viewport on large monitors. */
+  width: 100%;
+  margin: 0;
+  padding: 0;
 }
 
 /* Card Styles */

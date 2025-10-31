@@ -47,14 +47,14 @@ export default function Contact() {
             <Grid item xs={12} md={7}>
               <Card sx={{ p: 3, height: '100%', background: 'var(--card-bg)' }}>
                 <CardContent>
-                  <Typography variant="h5" fontWeight={700} sx={{ mb: 2 }}>Send Us a Message</Typography>
+                  <Typography variant="h5" fontWeight={700} sx={{ mb: 2, color: 'var(--hero-text)' }}>Send Us a Message</Typography>
                   {submitted ? (
                     <Alert severity="success">Your email client should open with a pre-filled message — if it doesn't, please email <a href="mailto:info@gueengineering.com">info@gueengineering.com</a>.</Alert>
                   ) : (
                     <form onSubmit={handleSubmit}>
-                      <TextField name="name" label="Full name" value={form.name} onChange={handleChange} fullWidth required sx={{ mb: 2 }} />
-                      <TextField name="email" label="Email address" type="email" value={form.email} onChange={handleChange} fullWidth required sx={{ mb: 2 }} />
-                      <TextField name="message" label="Message" value={form.message} onChange={handleChange} fullWidth required multiline rows={6} sx={{ mb: 2 }} />
+                      <TextField name="name" label="Full name" value={form.name} onChange={handleChange} fullWidth required sx={{ mb: 2 }} InputLabelProps={{ sx: { color: 'var(--hero-text)' } }} InputProps={{ sx: { color: 'var(--hero-text)' } }} />
+                      <TextField name="email" label="Email address" type="email" value={form.email} onChange={handleChange} fullWidth required sx={{ mb: 2 }} InputLabelProps={{ sx: { color: 'var(--hero-text)' } }} InputProps={{ sx: { color: 'var(--hero-text)' } }} />
+                      <TextField name="message" label="Message" value={form.message} onChange={handleChange} fullWidth required multiline rows={6} sx={{ mb: 2 }} InputLabelProps={{ sx: { color: 'var(--hero-text)' } }} InputProps={{ sx: { color: 'var(--hero-text)' } }} />
                       <Button type="submit" variant="contained" sx={{ textTransform: 'none' }}>Open Email Client</Button>
                     </form>
                   )}
@@ -65,11 +65,11 @@ export default function Contact() {
             <Grid item xs={12} md={5}>
               <Card sx={{ p: 3, height: '100%', background: 'var(--card-bg)' }}>
                 <CardContent>
-                  <Typography variant="h5" fontWeight={700} sx={{ mb: 2 }}>Contact Information</Typography>
-                  <Typography variant="body1" sx={{ mb: 2 }}>Email: <a href="mailto:info@gueengineering.com">info@gueengineering.com</a></Typography>
-                  <Typography variant="body1" sx={{ mb: 2 }}>WhatsApp: <a href="https://wa.me/2347046952003?text=Hello%20GUE%20Engineering%20Limited" target="_blank" rel="noopener noreferrer">+234 704 695 2003</a></Typography>
-                  <Typography variant="body1" sx={{ mb: 2 }}>Response time: Typically within 24 hours</Typography>
-                  <Typography variant="body1" sx={{ mb: 2 }}>Operating model: Remote-first; on-site services available where required</Typography>
+                  <Typography variant="h5" fontWeight={700} sx={{ mb: 2, color: 'var(--hero-text)' }}>Contact Information</Typography>
+                  <Typography variant="body1" sx={{ mb: 2, color: 'var(--hero-text)' }}>Email: <a href="mailto:info@gueengineering.com">info@gueengineering.com</a></Typography>
+                  <Typography variant="body1" sx={{ mb: 2, color: 'var(--hero-text)' }}>WhatsApp: <a href="https://wa.me/2347046952003?text=Hello%20GUE%20Engineering%20Limited" target="_blank" rel="noopener noreferrer">+234 704 695 2003</a></Typography>
+                  <Typography variant="body1" sx={{ mb: 2, color: 'var(--hero-text)' }}>Response time: Typically within 24 hours</Typography>
+                  <Typography variant="body1" sx={{ mb: 2, color: 'var(--hero-text)' }}>Operating model: Remote-first; on-site services available where required</Typography>
 
                   <Box sx={{ mt: 3 }}>
                     <Button component="a" href="mailto:info@gueengineering.com" variant="outlined" sx={{ textTransform: 'none', mr: 2 }}>Email Us</Button>

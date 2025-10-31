@@ -49,16 +49,16 @@ export default function Careers() {
             </Box>
 
             {/* Why Work With Us */}
-            <Box sx={{ py: { xs: 5, md: 7 }, background: 'var(--section-bg)' }}>
+            <Box sx={{ py: { xs: 5, md: 7 }, background: 'var(--section-bg)', color: 'var(--hero-text)' }}>
                 <Container maxWidth="lg">
-                    <Typography variant="h3" fontWeight={700} textAlign="center" mb={4}>Why Work With Us</Typography>
+                    <Typography variant="h3" fontWeight={700} textAlign="center" mb={4} sx={{ color: 'var(--hero-text)' }}>Why Work With Us</Typography>
                     <Grid container spacing={3}>
                         {[['Global Collaboration', 'Work with experienced professionals across engineering and technology.'], ['Impactful Projects', 'Deliver solutions that improve productivity and environmental performance.'], ['Learning & Growth', 'Structured training programs and mentorship to grow your skills.']].map((b, i) => (
                             <Grid item xs={12} md={4} key={i}>
-                                <Card sx={{ p: 3, height: '100%' }}>
+                                <Card sx={{ p: 3, height: '100%', background: 'var(--card-bg)' }}>
                                     <CardContent sx={{ p: 0 }}>
-                                        <Typography variant="h6" fontWeight={700} sx={{ mb: 1 }}>{b[0]}</Typography>
-                                        <Typography variant="body2" color="text.secondary">{b[1]}</Typography>
+                                        <Typography variant="h6" fontWeight={700} sx={{ mb: 1, color: 'var(--hero-text)' }}>{b[0]}</Typography>
+                                        <Typography variant="body2" sx={{ color: 'var(--hero-text)' }}>{b[1]}</Typography>
                                     </CardContent>
                                 </Card>
                             </Grid>
@@ -68,21 +68,21 @@ export default function Careers() {
             </Box>
 
             {/* Current Openings */}
-            <Box sx={{ py: { xs: 5, md: 7 }, background: 'var(--section-bg)' }}>
+            <Box sx={{ py: { xs: 5, md: 7 }, background: 'var(--section-bg)', color: 'var(--hero-text)' }}>
                 <Container maxWidth="lg">
-                    <Typography variant="h3" fontWeight={700} textAlign="center" mb={2}>Current Opportunities</Typography>
-                    <Typography variant="body1" textAlign="center" mb={4} color="text.secondary">We post openings periodically. If a role above matches your skills, apply via email or use the contact form.</Typography>
+                    <Typography variant="h3" fontWeight={700} textAlign="center" mb={2} sx={{ color: 'var(--hero-text)' }}>Current Opportunities</Typography>
+                    <Typography variant="body1" textAlign="center" mb={4} sx={{ color: 'var(--hero-text)' }}>We post openings periodically. If a role above matches your skills, apply via email or use the contact form.</Typography>
 
                     <Grid container spacing={3}>
                         {openings.map((job, idx) => (
                             <Grid item xs={12} md={6} key={idx}>
-                                <Card sx={{ p: 3, height: '100%' }}>
+                                <Card sx={{ p: 3, height: '100%', background: 'var(--card-bg)' }}>
                                     <CardContent>
                                         <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', mb: 2 }}>
                                             <Typography variant="h5" fontWeight={700} color="primary">{job.title}</Typography>
                                             <Chip label={job.type} size="small" />
                                         </Box>
-                                        <Typography variant="body1" sx={{ mb: 2 }}>{job.description}</Typography>
+                                        <Typography variant="body1" sx={{ mb: 2, color: 'var(--hero-text)' }}>{job.description}</Typography>
                                         <Divider sx={{ my: 2 }} />
                                         <Typography variant="subtitle2" fontWeight={700} mb={1}>Key Skills</Typography>
                                         <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap', mb: 2 }}>

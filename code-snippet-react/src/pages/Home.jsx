@@ -24,7 +24,7 @@ export default function Home() {
             </Box>
 
             {/* Quick Facts / Differentiators */}
-            <Box sx={{ py: { xs: 4, md: 6 }, background: 'var(--section-bg)' }}>
+            <Box sx={{ py: { xs: 4, md: 6 }, background: 'var(--section-bg)', color: 'var(--hero-text)' }}>
                 <Container maxWidth="lg">
                     <Grid container spacing={3} sx={{ textAlign: 'center' }}>
                         {[
@@ -33,8 +33,8 @@ export default function Home() {
                             ['Training Programs', 'Hands-on courses that upskill engineering teams.']
                         ].map((item, i) => (
                             <Grid item xs={12} md={4} key={i}>
-                                <Typography variant="h5" fontWeight={800}>{item[0]}</Typography>
-                                <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>{item[1]}</Typography>
+                                <Typography variant="h5" fontWeight={800} sx={{ color: 'var(--hero-text)' }}>{item[0]}</Typography>
+                                <Typography variant="body2" sx={{ mt: 1, color: 'var(--hero-text)' }}>{item[1]}</Typography>
                             </Grid>
                         ))}
                     </Grid>
@@ -42,7 +42,7 @@ export default function Home() {
             </Box>
 
             {/* Featured Services (compact) */}
-            <Box sx={{ py: { xs: 6, md: 8 }, background: 'var(--section-bg)' }}>
+            <Box sx={{ py: { xs: 6, md: 8 }, background: 'var(--section-bg)', color: 'var(--hero-text)' }}>
                 <Container maxWidth="lg">
                     <Typography variant="h3" sx={{ textAlign: 'center', fontWeight: 700, mb: 4 }}>Featured Services</Typography>
 
@@ -55,8 +55,8 @@ export default function Home() {
                             <Grid item xs={12} md={4} key={idx}>
                                 <Card component={Link} to={s.href} sx={{ p: 2, height: '100%', textDecoration: 'none', color: 'inherit', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', background: 'var(--card-bg)' }}>
                                     <CardContent sx={{ p: 0 }}>
-                                        <Typography variant="h6" fontWeight={700}>{s.title}</Typography>
-                                        <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>{s.desc}</Typography>
+                                        <Typography variant="h6" fontWeight={700} sx={{ color: 'var(--hero-text)' }}>{s.title}</Typography>
+                                        <Typography variant="body2" sx={{ mt: 1, color: 'var(--hero-text)' }}>{s.desc}</Typography>
                                     </CardContent>
                                     <Box sx={{ display: 'flex', justifyContent: 'flex-end', mt: 2 }}>
                                         <Button component={Link} to={s.href} variant="text" sx={{ textTransform: 'none' }}>View</Button>
