@@ -1,6 +1,6 @@
-# React + Vite
+# GUE Engineering Website (React + Vite)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This repository contains a React + Vite website for GUE Engineering Limited — focused on Engineering & Technology, Manufacturing, MSME Support, Systems Integration, Automation, and Professional IT Training. It started from a minimal React + Vite template and has been customised for the company's site.
 
 Currently, two official plugins are available:
 

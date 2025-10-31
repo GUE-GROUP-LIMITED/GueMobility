@@ -3,6 +3,32 @@
   line-height: 1.5;
   font-weight: 400;
 
+  /* Brand color variables for GUE Engineering */
+  --dark-teal: #142f32;
+  --bg-grey: #E3FFCC;
+  --new-brown: #282930;
+  --new-grey: #777C90;
+  /* Accent and utility tokens (added for controlled accents and CTAs) */
+  --accent-1: #90caf9; /* light blue (used previously as an accent) */
+  --accent-2: #43a047; /* green accent (used previously) */
+  --btn-grad-start: #1976d2;
+  --btn-grad-end: #43a047;
+  --btn-grad: linear-gradient(90deg, var(--btn-grad-start) 60%, var(--btn-grad-end) 100%);
+  --btn-grad-hover: linear-gradient(90deg, #1565c0 60%, #388e3c 100%);
+  --chip-bg: rgba(255,255,255,0.12);
+  --chip-text: rgba(255,255,255,0.95);
+  --outline-weak: rgba(255,255,255,0.18);
+  --btn-outline-hover-bg: rgba(255,255,255,0.06);
+  --muted-text: var(--new-grey);
+  /* Section/card backgrounds tuned for dark theme */
+  --page-bg: #242424;
+  --section-bg: #1f2626; /* slightly lighter/different tone for sections */
+  --card-bg: rgba(255,255,255,0.04); /* subtle card background in dark mode */
+  /* Hero background (use across pages for consistency) */
+  --hero-bg: linear-gradient(135deg, var(--dark-teal) 0%, #142f32 60%);
+  /* Hero text color (can be adjusted for contrast) */
+  --hero-text: rgba(255,255,255,0.95);
+
   color-scheme: light dark;
   color: rgba(255, 255, 255, 0.87);
   background-color: #242424;
@@ -42,6 +68,8 @@ body {
   font-family: 'Inter', 'Poppins', 'Roboto', Arial, sans-serif;
   width: 100%;
   position: relative;
+  /* Ensure the document background uses the dark page background variable */
+  background-color: var(--page-bg);
 }
 
 #root {
@@ -49,16 +77,24 @@ body {
   min-height: 100vh;
   overflow-x: hidden;
   position: relative;
+  background-color: var(--page-bg);
+    /* Hero title sizes (xs and md) */
+    --hero-h1-xs: 2rem;
+    --hero-h1-md: 3.2rem;
 }
 
 /* Fix for Material-UI Container overflow */
 .MuiContainer-root {
   overflow-x: hidden !important;
-  width: 100% !important;
+      font-size: var(--hero-h1-xs) !important;
   max-width: 100% !important;
   padding-left: 16px !important;
   padding-right: 16px !important;
 }
+
+/* Ensure hero H1 is uniform across pages (override inline sx where necessary) */
+/* Removed global !important override to allow per-component control via variables.
+   Pages should use `fontSize: { xs: 'var(--hero-h1-xs)', md: 'var(--hero-h1-md)' }` in their sx props. */
 
 @media (min-width: 600px) {
   .MuiContainer-root {
@@ -199,17 +235,6 @@ button:focus-visible {
   outline: 4px auto -webkit-focus-ring-color;
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
-  }
-
-  a:hover {
-    color: #747bff;
-  }
-
-  button {
-    background-color: #f9f9f9;
-  }
-}
+/* Removed automatic light-mode override so the app keeps the chosen site palette.
+   If you want to respect the user's OS preference, reintroduce a controlled
+   set of variable overrides here instead of forcing full background/text colors. */

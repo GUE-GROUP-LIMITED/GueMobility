@@ -6,7 +6,7 @@ export default function Card({ children, style = {}, ...props }) {
 			style={{
 				borderRadius: 16,
 				boxShadow: "0 2px 8px rgba(66,128,236,0.10)",
-				background: "#fff",
+				background: "var(--card-bg)",
 				transition: "box-shadow 0.3s, transform 0.2s",
 				...style
 			}}

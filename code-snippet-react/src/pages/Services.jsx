@@ -1,192 +1,91 @@
-import { Typography, Card, CardContent, Grid, Box } from "@mui/material";
+import { Typography, Card, CardContent, Grid, Box, Container, Button, Divider } from "@mui/material";
 import { Link } from "react-router-dom";
-
-const serviceLinkStyle = {
-  color: "var(--primary-color)",
-  fontWeight: 600,
-  textTransform: "uppercase",
-  textDecoration: "none",
-  display: "inline-flex",
-  alignItems: "center",
-  gap: 6,
-  fontSize: "1rem",
-  transition: "color 0.3s",
-};
 
 export default function Services() {
   return (
     <main>
-      {/* Hero Section */}
-      {/* Professional Hero Section using Material UI */}
-      <section className="hero" style={{ padding: 0, margin: 0 }}>
-        <div style={{
-          background: "radial-gradient(ellipse at 60% 40%, #1976d2 0%, #232526 100%)",
-          color: "#fff",
-          padding: "4.5rem 0 3.5rem 0",
-          textAlign: "center",
-          position: "relative",
-          overflow: "hidden"
-        }}>
-          <div style={{ position: "absolute", top: -80, left: -120, width: 400, height: 400, background: "linear-gradient(135deg, #43a047 0%, #1976d2 100%)", opacity: 0.13, borderRadius: "50%", zIndex: 0, filter: "blur(8px)" }} />
-          <div style={{ position: "absolute", bottom: -100, right: -100, width: 320, height: 320, background: "linear-gradient(135deg, #1976d2 0%, #43a047 100%)", opacity: 0.10, borderRadius: "50%", zIndex: 0, filter: "blur(8px)" }} />
-          <div style={{ maxWidth: 900, margin: "0 auto", zIndex: 2, position: "relative" }}>
-            <h1 style={{ fontSize: "2.7rem", fontWeight: 800, letterSpacing: 1.5, marginBottom: 18, textShadow: "0 2px 16px rgba(25,118,210,0.10)", lineHeight: 1.1 }}>
-              Our Core Services
-            </h1>
-            <h2 style={{ fontSize: "1.4rem", fontWeight: 500, marginBottom: 28, color: "#e3f2fd", letterSpacing: 0.5 }}>
-              Software Development, Web Design And Intranet Development
-            </h2>
-            <p style={{ color: "#e3f2fd", fontSize: "1.15rem", lineHeight: 1.7, maxWidth: 700, margin: "0 auto 36px", fontWeight: 400 }}>
-              We deliver robust software, beautiful and functional websites, and secure intranet solutions to help your business thrive in the digital age. Our team combines technical expertise with creative design and a focus on your business goals.
-            </p>
-          </div>
-        </div>
-      </section>
+      {/* Hero */}
+  <Box sx={{ background: 'var(--hero-bg)', color: 'var(--hero-text)', py: { xs: 6, md: 10 }, textAlign: 'center' }}>
+        <Container maxWidth="lg">
+          <Typography variant="h2" sx={{ fontWeight: 800, mb: 1 }}>Our Core Services</Typography>
+          <Typography variant="h6" sx={{ opacity: 0.95, mb: 2 }}>Engineering, Systems Integration, Automation & Training</Typography>
+          <Typography variant="body1" sx={{ maxWidth: 900, mx: 'auto' }}>GUE Engineering delivers end-to-end engineering and technology services focused on industrial automation, manufacturing support, and capacity building. We design practical systems, integrate controls and software, and train teams to operate and maintain them.</Typography>
+        </Container>
+      </Box>
 
-      {/* Services Cards Section */}
-      <Box sx={{ py: 6, background: 'linear-gradient(120deg, #f8f9fa 0%, #e9ecef 100%)' }}>
-        <Grid container spacing={4} sx={{ maxWidth: 1200, mx: 'auto', px: 3 }}>
-          {/* Software Development */}
-          <Grid item xs={12} md={4} id="software-development">
-            <Card sx={{
-              height: '100%',
-              display: 'flex',
-              flexDirection: 'column',
-              boxShadow: 3,
-              borderRadius: 3,
-              transition: 'transform 0.3s ease, box-shadow 0.3s ease',
-              '&:hover': {
-                transform: 'translateY(-8px)',
-                boxShadow: 6
-              }
-            }}>
-              <CardContent sx={{ p: 4, flexGrow: 1 }}>
-                <Box sx={{ display: 'flex', alignItems: 'center', mb: 2 }}>
-                  <span className="material-icons" style={{
-                    fontSize: 48,
-                    color: '#1976d2',
-                    marginRight: 12
-                  }}>
-                    developer_mode
-                  </span>
-                  <Typography variant="h4" fontWeight={700} color="primary">
-                    Software Development
-                  </Typography>
-                </Box>
-                <Typography variant="body1" sx={{
-                  fontSize: '1.1rem',
-                  lineHeight: 1.7,
-                  color: '#555',
-                  mb: 2
-                }}>
-                  We build robust, scalable, and secure software solutions tailored to your business needs. Our expertise covers web and desktop applications, enterprise systems, automation tools, and custom platforms.
-                </Typography>
-                <Typography variant="body1" sx={{
-                  fontSize: '1.05rem',
-                  lineHeight: 1.7,
-                  color: '#666',
-                  fontStyle: 'italic'
-                }}>
-                  We use modern technologies and best practices to deliver reliable, high-performance software that drives your business forward.
-                </Typography>
-              </CardContent>
-            </Card>
+      {/* Detailed Services */}
+  <Box sx={{ py: { xs: 6, md: 8 }, background: 'var(--section-bg)' }}>
+        <Container maxWidth="lg">
+          <Grid container spacing={4}>
+            <Grid item xs={12} md={6} id="systems-integration">
+              <Card sx={{ p: 3, height: '100%' }}>
+                <CardContent sx={{ p: 0 }}>
+                  <Typography variant="h5" fontWeight={700} sx={{ mb: 1 }}>Systems Integration & Automation</Typography>
+                  <Typography variant="body1" color="text.secondary" sx={{ mb: 2 }}>PLC programming, SCADA design, industrial IoT and control system integration to automate processes, improve safety and increase throughput.</Typography>
+                  <Typography variant="subtitle2" fontWeight={700} sx={{ mt: 2 }}>Deliverables</Typography>
+                  <ul style={{ marginTop: 8, color: '#555' }}>
+                    <li>Control system design & PLC programming</li>
+                    <li>SCADA & HMI development</li>
+                    <li>Sensor networks & IIoT telemetry</li>
+                    <li>Commissioning, FAT/SAT and site support</li>
+                  </ul>
+                </CardContent>
+              </Card>
+            </Grid>
+
+            <Grid item xs={12} md={6} id="manufacturing-support">
+              <Card sx={{ p: 3, height: '100%' }}>
+                <CardContent sx={{ p: 0 }}>
+                  <Typography variant="h5" fontWeight={700} sx={{ mb: 1 }}>Engineering & Manufacturing Support</Typography>
+                  <Typography variant="body1" color="text.secondary" sx={{ mb: 2 }}>Process engineering, prototyping, production optimization and shop-floor improvements focused on quality, yield and cost-efficiency.</Typography>
+                  <Typography variant="subtitle2" fontWeight={700} sx={{ mt: 2 }}>Deliverables</Typography>
+                  <ul style={{ marginTop: 8, color: '#555' }}>
+                    <li>Process audits & root-cause analysis</li>
+                    <li>Prototype development & testing</li>
+                    <li>Production line balancing & OEE improvement</li>
+                    <li>Maintenance strategy & spares planning</li>
+                  </ul>
+                </CardContent>
+              </Card>
+            </Grid>
+
+            <Grid item xs={12} md={6} id="software-systems">
+              <Card sx={{ p: 3, height: '100%' }}>
+                <CardContent sx={{ p: 0 }}>
+                  <Typography variant="h5" fontWeight={700} sx={{ mb: 1 }}>Software & Systems Development</Typography>
+                  <Typography variant="body1" color="text.secondary" sx={{ mb: 2 }}>Custom applications, embedded software and data platforms that connect operational technology (OT) with IT for better visibility and decision-making.</Typography>
+                  <Typography variant="subtitle2" fontWeight={700} sx={{ mt: 2 }}>Deliverables</Typography>
+                  <ul style={{ marginTop: 8, color: '#555' }}>
+                    <li>Custom dashboards & analytics</li>
+                    <li>Embedded firmware and edge compute</li>
+                    <li>APIs, integrations and cloud telemetry</li>
+                    <li>Data pipelines, reporting & ML prototypes</li>
+                  </ul>
+                </CardContent>
+              </Card>
+            </Grid>
+
+            <Grid item xs={12} md={6} id="training">
+              <Card sx={{ p: 3, height: '100%' }}>
+                <CardContent sx={{ p: 0 }}>
+                  <Typography variant="h5" fontWeight={700} sx={{ mb: 1 }}>Technical Training & Capacity Building</Typography>
+                  <Typography variant="body1" color="text.secondary" sx={{ mb: 2 }}>Hands-on instructor-led programs and bespoke workshops to upskill engineers, technicians and operations staff.</Typography>
+                  <Typography variant="subtitle2" fontWeight={700} sx={{ mt: 2 }}>Deliverables</Typography>
+                  <ul style={{ marginTop: 8, color: '#555' }}>
+                    <li>On-site training & train-the-trainer programs</li>
+                    <li>Practical lab exercises and course materials</li>
+                    <li>Certification pathways & competency assessments</li>
+                    <li>Long-term mentoring and support</li>
+                  </ul>
+                </CardContent>
+              </Card>
+            </Grid>
           </Grid>
 
-          {/* Web Design */}
-          <Grid item xs={12} md={4} id="web-design">
-            <Card sx={{
-              height: '100%',
-              display: 'flex',
-              flexDirection: 'column',
-              boxShadow: 3,
-              borderRadius: 3,
-              transition: 'transform 0.3s ease, box-shadow 0.3s ease',
-              '&:hover': {
-                transform: 'translateY(-8px)',
-                boxShadow: 6
-              }
-            }}>
-              <CardContent sx={{ p: 4, flexGrow: 1 }}>
-                <Box sx={{ display: 'flex', alignItems: 'center', mb: 2 }}>
-                  <span className="material-icons" style={{
-                    fontSize: 48,
-                    color: '#1976d2',
-                    marginRight: 12
-                  }}>
-                    web
-                  </span>
-                  <Typography variant="h4" fontWeight={700} color="primary">
-                    Web Design
-                  </Typography>
-                </Box>
-                <Typography variant="body1" sx={{
-                  fontSize: '1.1rem',
-                  lineHeight: 1.7,
-                  color: '#555',
-                  mb: 2
-                }}>
-                  We create visually stunning, user-friendly, and responsive websites that reflect your brand and engage your audience. Our web design services include UI/UX design, landing pages, corporate sites, e-commerce, and web portals.
-                </Typography>
-                <Typography variant="body1" sx={{
-                  fontSize: '1.05rem',
-                  lineHeight: 1.7,
-                  color: '#666',
-                  fontStyle: 'italic'
-                }}>
-                  We focus on accessibility, performance, and seamless user experience across all devices.
-                </Typography>
-              </CardContent>
-            </Card>
-          </Grid>
-
-          {/* Intranet Development */}
-          <Grid item xs={12} md={4} id="intranet-development">
-            <Card sx={{
-              height: '100%',
-              display: 'flex',
-              flexDirection: 'column',
-              boxShadow: 3,
-              borderRadius: 3,
-              transition: 'transform 0.3s ease, box-shadow 0.3s ease',
-              '&:hover': {
-                transform: 'translateY(-8px)',
-                boxShadow: 6
-              }
-            }}>
-              <CardContent sx={{ p: 4, flexGrow: 1 }}>
-                <Box sx={{ display: 'flex', alignItems: 'center', mb: 2 }}>
-                  <span className="material-icons" style={{
-                    fontSize: 48,
-                    color: '#1976d2',
-                    marginRight: 12
-                  }}>
-                    lan
-                  </span>
-                  <Typography variant="h4" fontWeight={700} color="primary">
-                    Intranet Development
-                  </Typography>
-                </Box>
-                <Typography variant="body1" sx={{
-                  fontSize: '1.1rem',
-                  lineHeight: 1.7,
-                  color: '#555',
-                  mb: 2
-                }}>
-                  We design and implement secure, efficient intranet solutions to streamline your internal communications and workflows. Our intranet development covers document management, employee portals, and collaboration tools.
-                </Typography>
-                <Typography variant="body1" sx={{
-                  fontSize: '1.05rem',
-                  lineHeight: 1.7,
-                  color: '#666',
-                  fontStyle: 'italic'
-                }}>
-                  Custom integrations empower your team to work smarter and stay connected.
-                </Typography>
-              </CardContent>
-            </Card>
-          </Grid>
-        </Grid>
+          <Box sx={{ textAlign: 'center', mt: 5 }}>
+            <Button component={Link} to="/contact" variant="contained" sx={{ textTransform: 'none', px: 4, py: 1.5 }}>Talk to an Engineer</Button>
+          </Box>
+        </Container>
       </Box>
     </main>
   );

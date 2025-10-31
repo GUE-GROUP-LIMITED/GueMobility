@@ -19,7 +19,7 @@ import Terms from "./pages/Terms";
 const theme = createTheme({
   palette: {
     primary: {
-      main: '#1976d2',
+      main: '#90caf9',
     },
     secondary: {
       main: '#43a047',

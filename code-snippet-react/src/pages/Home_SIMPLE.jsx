@@ -6,19 +6,18 @@ export default function Home() {
         <main>
             {/* Hero Section */}
             <Box sx={{
-                background: "linear-gradient(135deg, #1976d2 0%, #43a047 100%)",
-                color: "#fff",
+                background: 'var(--hero-bg)',
+                color: 'var(--hero-text)',
                 py: { xs: 8, md: 12 },
                 textAlign: "center",
                 minHeight: { xs: 400, md: 500 }
             }}>
                 <Container maxWidth="lg">
-                    <Typography variant="h1" sx={{
-                        fontSize: { xs: "2.5rem", md: "4rem" },
-                        fontWeight: 900,
-                        mb: 3
-                    }}>
-                        CODE-SNIPPET LIMITED
+                    <Typography
+                        variant="h1"
+                        sx={{ fontSize: { xs: 'var(--hero-h1-xs)', md: 'var(--hero-h1-md)' }, fontWeight: 900, mb: 3 }}
+                    >
+                        GUE ENGINEERING LIMITED
                     </Typography>
 
                     <Typography variant="h4" sx={{
@@ -27,7 +26,7 @@ export default function Home() {
                         mb: 4,
                         opacity: 0.9
                     }}>
-                        Transforming Businesses Through Innovation
+                        Engineering Solutions for Industry and Technology
                     </Typography>
 
                     <Typography variant="body1" sx={{
@@ -36,8 +35,7 @@ export default function Home() {
                         maxWidth: 600,
                         mx: "auto"
                     }}>
-                        We specialize in Software Development, Web Design, and Intranet Development -
-                        helping global businesses accelerate their digital transformation.
+                        We deliver engineering, systems integration, automation, manufacturing support, and professional IT training to help businesses grow sustainably.
                     </Typography>
 
                     <Box sx={{ display: "flex", gap: 2, justifyContent: "center", flexWrap: "wrap" }}>
@@ -49,13 +47,13 @@ export default function Home() {
                             sx={{
                                 fontWeight: 600,
                                 fontSize: "1.1rem",
-                                background: "#fff",
-                                color: "#1976d2",
+                                background: "var(--card-bg)",
+                                color: 'var(--accent-1)',
                                 px: 4,
                                 py: 1.5,
                                 textTransform: "none",
                                 '&:hover': {
-                                    background: "#f5f5f5"
+                                    background: 'var(--btn-outline-hover-bg)'
                                 }
                             }}
                         >
@@ -70,14 +68,14 @@ export default function Home() {
                             sx={{
                                 fontWeight: 600,
                                 fontSize: "1.1rem",
-                                color: "#fff",
-                                borderColor: "rgba(255,255,255,0.5)",
+                                color: 'var(--chip-text)',
+                                borderColor: 'var(--outline-weak)',
                                 px: 4,
                                 py: 1.5,
                                 textTransform: "none",
                                 '&:hover': {
-                                    borderColor: "#fff",
-                                    bgcolor: "rgba(255,255,255,0.1)"
+                                    borderColor: 'var(--chip-text)',
+                                    bgcolor: 'var(--btn-outline-hover-bg)'
                                 }
                             }}
                         >
@@ -88,16 +86,16 @@ export default function Home() {
             </Box>
 
             {/* Services Section */}
-            <Box sx={{ py: 8, background: '#f8f9fa' }}>
+                    <Box sx={{ py: 8, background: 'var(--section-bg)' }}>
                 <Container maxWidth="lg">
                     <Typography variant="h2" sx={{
                         textAlign: "center",
                         fontWeight: 700,
-                        color: "#1976d2",
+                                color: 'var(--accent-1)',
                         mb: 6,
                         fontSize: { xs: "2rem", md: "2.5rem" }
                     }}>
-                        Our Services
+                            Our Services
                     </Typography>
 
                     <Grid container spacing={4}>
@@ -149,17 +147,13 @@ export default function Home() {
 
             {/* CTA Section */}
             <Box sx={{
-                background: "linear-gradient(135deg, #232526 0%, #414345 100%)",
-                color: "#fff",
+                background: 'var(--section-bg)',
+                color: 'var(--hero-text)',
                 py: 8,
                 textAlign: "center"
             }}>
                 <Container maxWidth="md">
-                    <Typography variant="h3" sx={{
-                        fontSize: { xs: "1.8rem", md: "2.5rem" },
-                        fontWeight: 700,
-                        mb: 3
-                    }}>
+                    <Typography variant="h3" sx={{ fontSize: { xs: "1.8rem", md: "2.5rem" }, mb: 3 }}>
                         Ready to Transform Your Business?
                     </Typography>
 
@@ -178,13 +172,13 @@ export default function Home() {
                         sx={{
                             fontWeight: 600,
                             fontSize: "1.2rem",
-                            background: "linear-gradient(90deg, #1976d2 60%, #43a047 100%)",
-                            color: "#fff",
+                            background: 'var(--btn-grad)',
+                            color: 'var(--chip-text)',
                             px: 5,
                             py: 2,
                             textTransform: "none",
                             '&:hover': {
-                                background: "linear-gradient(90deg, #1565c0 60%, #388e3c 100%)"
+                                background: 'var(--btn-grad-hover)'
                             }
                         }}
                     >

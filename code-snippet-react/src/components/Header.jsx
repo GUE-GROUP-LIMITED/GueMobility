@@ -1,12 +1,11 @@
 
 import logo from "../assets/logo.png";
 import { useState, useEffect } from "react";
-import { NavLink, Link, useLocation } from "react-router-dom";
+import { NavLink, Link } from "react-router-dom";
 
 export default function Header() {
     const [mobileOpen, setMobileOpen] = useState(false);
     const [isMobile, setIsMobile] = useState(false);
-    const location = useLocation();
 
     useEffect(() => {
         const handleResize = () => {
@@ -36,8 +35,8 @@ export default function Header() {
     return (
         <header>
             <nav className="nav-wrapper" style={{
-                background: "linear-gradient(120deg, #232526 0%, #414345 100%)",
-                color: "#fff",
+                background: "linear-gradient(120deg, var(--new-brown) 0%, var(--dark-teal) 100%)",
+                color: "var(--bg-grey)",
                 boxShadow: "0 2px 8px rgba(66,128,236,0.10)",
                 position: "sticky",
                 top: 0,
@@ -45,7 +44,7 @@ export default function Header() {
                 minHeight: 72,
                 display: "flex",
                 alignItems: "center",
-                borderBottom: "2px solid var(--primary-color)",
+                borderBottom: "2px solid var(--new-grey)",
                 padding: "0 1rem"
             }}>
                 <div className="container" style={{
@@ -59,12 +58,15 @@ export default function Header() {
                     {/* Logo aligned far left */}
                     <div style={{ flex: "0 0 auto", display: "flex", alignItems: "center" }}>
                         <Link to="/" className="brand-logo" style={{ display: "flex", alignItems: "center", gap: 12, textDecoration: "none" }}>
-                            <img src={logo} alt="CODE-SNIPPET Logo" style={{
+                            <img src={logo} alt="GUE Engineering Logo" style={{
                                 height: isMobile ? 40 : 48,
                                 width: "auto",
                                 borderRadius: 8,
                                 boxShadow: "0 1px 4px rgba(66,128,236,0.10)"
                             }} />
+                            <div style={{ color: 'var(--bg-grey)', fontWeight: 800, letterSpacing: 1, fontSize: isMobile ? 14 : 16 }}>
+                                GUE ENGINEERING
+                            </div>
                         </Link>
                     </div>
                     {/* Nav links centered/right with space */}
@@ -82,18 +84,18 @@ export default function Header() {
                                         to={link.to}
                                         className="nav-link"
                                         style={({ isActive }) => ({
-                                            color: isActive ? "#fff" : "#fff",
+                                            color: isActive ? "var(--bg-grey)" : "var(--bg-grey)",
                                             fontWeight: 600,
                                             fontSize: 14,
                                             textTransform: "uppercase",
                                             letterSpacing: 0.7,
                                             padding: "8px 12px",
                                             borderRadius: 8,
-                                            background: isActive ? "rgba(66,128,236,0.18)" : "none",
-                                            boxShadow: isActive ? "0 2px 8px rgba(66,128,236,0.08)" : "none",
+                                            background: isActive ? 'var(--btn-outline-hover-bg)' : 'none',
+                                            boxShadow: isActive ? "0 2px 8px rgba(0,0,0,0.12)" : "none",
                                             transition: "background 0.2s, color 0.2s, box-shadow 0.2s",
                                             position: "relative",
-                                            outline: isActive ? "2px solid var(--primary-color)" : "none",
+                                            outline: isActive ? "2px solid var(--bg-grey)" : "none",
                                             whiteSpace: "nowrap",
                                             textDecoration: "none"
                                         })}
@@ -152,7 +154,7 @@ export default function Header() {
                                 right: 24,
                                 background: "none",
                                 border: "none",
-                                color: "#fff",
+                                        color: 'var(--chip-text)',
                                 fontSize: 32,
                                 cursor: "pointer"
                             }}
@@ -166,14 +168,14 @@ export default function Header() {
                                     <NavLink
                                         to={link.to}
                                         style={({ isActive }) => ({
-                                            color: "#fff",
+                                            color: 'var(--chip-text)',
                                             fontWeight: 600,
                                             fontSize: 22,
                                             textTransform: "uppercase",
                                             letterSpacing: 1,
                                             padding: "12px 24px",
                                             borderRadius: 8,
-                                            background: isActive ? "rgba(255,255,255,0.12)" : "none",
+                                            background: isActive ? 'var(--chip-bg)' : 'none',
                                             transition: "background 0.2s, color 0.2s"
                                         })}
                                         onClick={e => { e.stopPropagation(); setMobileOpen(false); }}

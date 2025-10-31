@@ -1,101 +1,123 @@
 import { Link } from "react-router-dom";
-
-import { Typography, Card, CardContent, CardMedia, Grid, Box, Button, Divider } from "@mui/material";
+import { Typography, Card, CardContent, Grid, Box, Button, Container, Divider } from "@mui/material";
 import logo from "../assets/logo.png";
 
 export default function About() {
     return (
         <main>
-            <Box sx={{ background: 'radial-gradient(ellipse at 60% 40%, #1976d2 0%, #232526 100%)', color: '#fff', py: 8, textAlign: 'center' }}>
-                <Typography variant="h2" fontWeight={800} letterSpacing={2} mb={2} sx={{ fontSize: { xs: '2.2rem', md: '3rem' } }}>
-                    About CODE-SNIPPET LIMITED
-                </Typography>
-                <Typography variant="h5" fontWeight={500} color="#e3f2fd" mb={3}>
-                    Innovating with Code, Securing with Intelligence
-                </Typography>
-                <Typography variant="body1" sx={{ maxWidth: 700, mx: 'auto', mb: 4, color: '#e3f2fd', fontSize: '1.18rem' }}>
-                    CODE-SNIPPET began as <b>CODE-SNIPPET ENTERPRISE</b> (RC 3167539), registered on August 24, 2020. In 2025, we upgraded to <b>CODE-SNIPPET LIMITED</b> (RC 8342226), a private company limited by shares, registered on March 17, 2025. Our nature of business is <b>Software Development, Web Design And Intranet Development</b>. Operating as a fully remote organization, we leverage global talent and cutting-edge technology to deliver exceptional results. Our mission is to empower businesses with innovative technology and secure their digital future.
-                </Typography>
+            {/* Hero */}
+            <Box sx={{ background: 'var(--hero-bg)', color: 'var(--hero-text)', py: { xs: 6, md: 12 }, textAlign: 'center' }}>
+                <Container maxWidth="lg">
+                    <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 3, flexDirection: { xs: 'column', sm: 'row' } }}>
+                        <Box component="img" src={logo} alt="GUE Engineering logo" sx={{ width: { xs: 120, md: 140 }, height: 'auto', background: 'transparent', p: 1, borderRadius: 1 }} />
+                        <Box>
+                            <Typography variant="h2" sx={{ fontSize: { xs: '1.8rem', md: '2.6rem' }, fontWeight: 800, letterSpacing: 1.2 }}>
+                                GUE Engineering Limited
+                            </Typography>
+                            <Typography variant="h6" sx={{ opacity: 0.95, mt: 1 }}>
+                                Engineering & Technology | Manufacturing Support | Systems Integration | Automation | Technical Training
+                            </Typography>
+                        </Box>
+                    </Box>
+
+                    <Typography variant="body1" sx={{ mt: 4, maxWidth: 900, mx: 'auto', color: 'var(--hero-text)', fontSize: '1.05rem' }}>
+                        We combine engineering expertise, practical manufacturing experience and software-driven systems to help MSMEs and enterprises modernize, scale and comply with ESG best practices. Our multidisciplinary teams design, implement and support solutions that improve productivity, reduce waste, and build resilient operations.
+                    </Typography>
+                </Container>
             </Box>
-            <Box sx={{ py: 6, background: 'linear-gradient(120deg, #232526 0%, #414345 100%)' }}>
-                <Grid container spacing={4} justifyContent="center" alignItems="stretch" sx={{ maxWidth: 1200, mx: 'auto' }}>
-                    <Grid item xs={12} md={6}>
-                        <Card sx={{ height: '100%', display: 'flex', flexDirection: 'column', boxShadow: 3 }}>
-                            <CardMedia
-                                component="img"
-                                image={logo}
-                                alt="About Us"
-                                sx={{ objectFit: 'contain', maxHeight: 180, p: 3, background: '#fff' }}
-                            />
-                            <CardContent>
-                                <Typography variant="h5" fontWeight={700} gutterBottom>Who We Are</Typography>
-                                <Typography variant="body1" sx={{ mb: 2 }}>
-                                    Founded in 2020, CODE-SNIPPET LIMITED has quickly earned a reputation for delivering cutting-edge software solutions and robust cybersecurity expertise. With a strong commitment to innovation, security, and excellence, we help businesses across the globe embrace technology with confidence.
-                                </Typography>
-                                <Typography variant="body1">
-                                    Operating as a fully remote organization, we leverage global talent and cutting-edge technology to deliver exceptional results for our clients. Our distributed team model enables us to provide 24/7 support, access world-class expertise, and maintain cost-effective operations while delivering enterprise-grade software solutions and cybersecurity services worldwide.
-                                </Typography>
-                            </CardContent>
-                        </Card>
+
+            {/* Capabilities */}
+            <Box sx={{ py: { xs: 6, md: 8 }, background: 'var(--section-bg)' }}>
+                <Container maxWidth="lg">
+                    <Typography variant="h3" sx={{ textAlign: 'center', fontWeight: 700, mb: 4 }}>What We Do</Typography>
+
+                    <Grid container spacing={3}>
+                        {[{
+                            title: 'Systems Integration & Automation',
+                            body: 'PLC/SCADA, industrial IoT and control systems integration to automate processes and improve operational reliability.'
+                        }, {
+                            title: 'Engineering & Manufacturing Support',
+                            body: 'Process engineering, prototyping, production optimization and hands-on shop-floor support for MSMEs and manufacturers.'
+                        }, {
+                            title: 'Software & Systems Development',
+                            body: 'Custom software, embedded systems and enterprise tooling that connects OT and IT for better decision-making.'
+                        }, {
+                            title: 'Technical Training & Capacity Building',
+                            body: 'Practical training programs for engineers and technicians that drive measurable performance improvements.'
+                        }].map((c, idx) => (
+                            <Grid item xs={12} md={6} lg={3} key={idx}>
+                                <Card elevation={1} sx={{ height: '100%', display: 'flex', flexDirection: 'column', p: 2 }}>
+                                    <CardContent sx={{ p: 0 }}>
+                                        <Typography variant="h6" fontWeight={700} sx={{ mb: 1 }}>{c.title}</Typography>
+                                        <Typography variant="body2" color="text.secondary">{c.body}</Typography>
+                                    </CardContent>
+                                </Card>
+                            </Grid>
+                        ))}
                     </Grid>
-                    <Grid item xs={12} md={6}>
-                        <Card sx={{ height: '100%', display: 'flex', flexDirection: 'column', boxShadow: 3 }}>
-                            <CardContent>
-                                <Typography variant="h5" fontWeight={700} gutterBottom>Our Mission</Typography>
-                                <Typography variant="body1" sx={{ mb: 2 }}>
-                                    To empower businesses with innovative, scalable technology solutions and ensure their digital security through comprehensive cybersecurity strategies. We work hand-in-hand with clients to ensure their digital infrastructure is secure, resilient, and future-proof.
-                                </Typography>
-                                <Divider sx={{ my: 2 }} />
-                                <Typography variant="h5" fontWeight={700} gutterBottom>Our Vision</Typography>
-                                <Typography variant="body1" sx={{ mb: 2 }}>
-                                    To be recognized as a global leader in software and cybersecurity, driving technological advancement while fostering a secure, interconnected world.
-                                </Typography>
-                                <Divider sx={{ my: 2 }} />
-                                <Typography variant="h5" fontWeight={700} gutterBottom>Milestones</Typography>
-                                <ul style={{ paddingLeft: 18, margin: 0, color: '#333', fontSize: '1rem', fontWeight: 500, lineHeight: 1.6 }}>
-                                    <li style={{ marginBottom: 8 }}>🔹 <b>2020:</b> Registered as <b>CODE-SNIPPET ENTERPRISE</b> (RC 3167539) on August 24, 2020.</li>
-                                    <li style={{ marginBottom: 8 }}>🔹 <b>2025:</b> Upgraded to <b>CODE-SNIPPET LIMITED</b> (RC 8342226), registered on March 17, 2025.</li>
-                                    <li style={{ marginBottom: 8 }}>🔹 <b>Nature of Business:</b> Software Development, Web Design And Intranet Development.</li>
-                                    <li style={{ marginBottom: 8 }}>🔹 Global Reach – Serving clients across diverse industries worldwide.</li>
-                                    <li style={{ marginBottom: 8 }}>🔹 Industry Recognition – Consistently recognized for excellence in software solutions and cybersecurity.</li>
-                                    <li style={{ marginBottom: 8 }}>🔹 Training Excellence – Delivering cutting-edge training programs to empower organizations to secure their digital assets.</li>
-                                </ul>
-                            </CardContent>
-                        </Card>
-                    </Grid>
-                </Grid>
+
+                    <Box sx={{ textAlign: 'center', mt: 5 }}>
+                        <Button component={Link} to="/services" variant="contained" sx={{ textTransform: 'none', px: 4, py: 1.5 }}>Explore Services</Button>
+                    </Box>
+                </Container>
             </Box>
-            <Box sx={{ py: 5, background: 'radial-gradient(ellipse at 60% 40%, #1976d2 0%, #232526 100%)', color: '#fff', textAlign: 'center' }}>
-                <Typography variant="h4" fontWeight={700} mb={2}>Join Us in Shaping the Future</Typography>
-                <Typography variant="body1" sx={{ mb: 3, fontSize: '1.15rem', color: '#e3f2fd' }}>
-                    Partner with CODE-SNIPPET to innovate, secure, and grow your business. Let’s achieve your goals together.
-                </Typography>
-                <Button
-                    component={Link}
-                    to="/contact"
-                    variant="contained"
-                    size="large"
-                    sx={{
-                        fontWeight: 600,
-                        fontSize: "1.1rem",
-                        background: "linear-gradient(90deg, #1976d2 60%, #43a047 100%)",
-                        color: "#fff",
-                        borderRadius: 2,
-                        boxShadow: "0 2px 12px rgba(25,118,210,0.10)",
-                        px: 4,
-                        py: 1.5,
-                        letterSpacing: 1.1,
-                        textTransform: "none",
-                        '&:hover': {
-                            background: "linear-gradient(90deg, #1565c0 60%, #388e3c 100%)"
-                        }
-                    }}
-                    endIcon={<span className="material-icons">contact_mail</span>}
-                >
-                    Contact Us
-                </Button>
+
+            {/* Sectors & ESG */}
+            <Box sx={{ py: { xs: 6, md: 8 }, background: 'var(--section-bg)' }}>
+                <Container maxWidth="lg">
+                    <Grid container spacing={4} alignItems="center">
+                        <Grid item xs={12} md={6}>
+                            <Typography variant="h4" fontWeight={700} sx={{ mb: 2 }}>Sectors We Serve</Typography>
+                            <Typography variant="body1" sx={{ mb: 2 }}>Industrial manufacturing, agro-processing, energy, utilities, pharmaceuticals, and MSME value chains. We design solutions that are practical, maintainable and optimised for local conditions.</Typography>
+
+                            <Typography variant="h6" fontWeight={700} sx={{ mt: 3 }}>ESG & Quality</Typography>
+                            <Typography variant="body2" color="text.secondary">We embed resource-efficiency, safety and regulatory compliance into every project. Our solutions help clients reduce emissions, minimize waste, and improve worker safety while achieving performance goals.</Typography>
+                        </Grid>
+                        <Grid item xs={12} md={6}>
+                            <Card sx={{ p: 2 }}>
+                                <CardContent>
+                                    <Typography variant="h6" fontWeight={700}>Our Approach</Typography>
+                                    <Divider sx={{ my: 2 }} />
+                                    <Grid container spacing={1}>
+                                        {[
+                                            ['Assess', 'Site surveys, data collection and stakeholder alignment.'],
+                                            ['Design', 'Practical engineering, controls and software design.'],
+                                            ['Implement', 'Commissioning, integration and on-site delivery.'],
+                                            ['Train & Support', 'Hands-on training, documentation and long-term support.']
+                                        ].map((row, i) => (
+                                            <Grid item xs={12} key={i}>
+                                                <Typography variant="subtitle1" fontWeight={700}>{row[0]}</Typography>
+                                                <Typography variant="body2" color="text.secondary">{row[1]}</Typography>
+                                            </Grid>
+                                        ))}
+                                    </Grid>
+                                </CardContent>
+                            </Card>
+                        </Grid>
+                    </Grid>
+                </Container>
+            </Box>
+
+            {/* Milestones + CTA */}
+            <Box sx={{ py: { xs: 6, md: 8 }, background: 'var(--section-bg)', color: 'var(--hero-text)' }}>
+                <Container maxWidth="lg" sx={{ textAlign: 'center' }}>
+                    <Typography variant="h4" fontWeight={700} sx={{ mb: 2 }}>Milestones</Typography>
+                    <Typography variant="body2" sx={{ maxWidth: 900, mx: 'auto', mb: 3 }}>Started as a small engineering practice, we expanded into manufacturing and systems integration and today support MSMEs and larger enterprises with end-to-end engineering solutions and training.</Typography>
+
+                    <Grid container spacing={2} justifyContent="center" sx={{ mb: 4 }}>
+                        {[['2020', 'Company founded with focus on engineering & software'], ['2022', 'Expanded into manufacturing support & integration'], ['2024', 'Launched technical training programs']].map((m, i) => (
+                            <Grid item xs={12} md={4} key={i}>
+                                <Card sx={{ p: 2, textAlign: 'left' }}>
+                                    <Typography variant="h6" fontWeight={800}>{m[0]}</Typography>
+                                    <Typography variant="body2" color="text.secondary">{m[1]}</Typography>
+                                </Card>
+                            </Grid>
+                        ))}
+                    </Grid>
+
+                    <Button component={Link} to="/contact" variant="contained" sx={{ textTransform: 'none', px: 5, py: 1.5 }}>Contact Our Team</Button>
+                </Container>
             </Box>
         </main>
-
     );
 }

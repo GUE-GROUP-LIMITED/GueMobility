@@ -1,341 +1,87 @@
-import React, { useState } from "react";
-import { Box, Typography, Container, TextField, Button, Grid, Card, CardContent, Alert, Divider, Chip } from "@mui/material";
-import FAQ from "../components/FAQ";
+import React, { useState } from 'react';
+import { Box, Typography, Container, TextField, Button, Grid, Card, CardContent, Alert, Chip } from '@mui/material';
+import FAQ from '../components/FAQ';
 
 export default function Contact() {
-    const [form, setForm] = useState({ name: "", email: "", message: "" });
-    const [submitted, setSubmitted] = useState(false);
+  const [form, setForm] = useState({ name: '', email: '', message: '' });
+  const [submitted, setSubmitted] = useState(false);
 
-    const handleChange = (e) => {
-        setForm({ ...form, [e.target.name]: e.target.value });
-    };
+  const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
-    const handleSubmit = (e) => {
-        e.preventDefault();
-        setSubmitted(true);
-        // Here you would handle sending the form data
-    };
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    // Build a mailto fallback so users can open their email client with the message pre-filled.
+    const subject = `Inquiry from ${form.name || 'Website Visitor'}`;
+    const body = `Name: ${form.name}%0D%0AEmail: ${form.email}%0D%0A%0D%0A${form.message}`;
+    const mailto = `mailto:info@gueengineering.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    // Open user's mail client; this is a graceful fallback when no backend is configured.
+    window.location.href = mailto;
+    setSubmitted(true);
+  };
 
-    return (
-        <main>
-            {/* Hero Section */}
-            <Box sx={{
-                background: 'radial-gradient(ellipse at 60% 40%, #1976d2 0%, #232526 100%)',
-                color: '#fff',
-                py: 8,
-                textAlign: 'center',
-                position: 'relative',
-                overflow: 'hidden'
-            }}>
-                {/* Abstract background shapes */}
-                <div style={{
-                    position: "absolute",
-                    top: -50,
-                    left: -80,
-                    width: 300,
-                    height: 300,
-                    background: "linear-gradient(135deg, #43a047 0%, #1976d2 100%)",
-                    opacity: 0.08,
-                    borderRadius: "50%",
-                    filter: "blur(6px)"
-                }} />
-                <div style={{
-                    position: "absolute",
-                    bottom: -70,
-                    right: -70,
-                    width: 250,
-                    height: 250,
-                    background: "linear-gradient(135deg, #1976d2 0%, #43a047 100%)",
-                    opacity: 0.06,
-                    borderRadius: "50%",
-                    filter: "blur(6px)"
-                }} />
+  return (
+    <main>
+      {/* Hero */}
+  <Box sx={{ background: 'var(--hero-bg)', color: 'var(--hero-text)', py: { xs: 6, md: 10 }, textAlign: 'center' }}>
+        <Container maxWidth="md">
+          <Typography variant="h2" fontWeight={800} sx={{ mb: 1 }}>Get in Touch</Typography>
+          <Typography variant="h6" sx={{ opacity: 0.95, mb: 2 }}>Let's build something practical and lasting</Typography>
+          <Typography variant="body1" sx={{ maxWidth: 760, mx: 'auto' }}>Tell us about your project, automation need or training requirement and our engineering team will respond with next steps.</Typography>
+          <Box sx={{ display: 'flex', gap: 2, justifyContent: 'center', mt: 3 }}>
+            <Chip label="Fast response" sx={{ bgcolor: 'primary.main', color: 'var(--chip-text)', fontWeight: 700 }} />
+            <Chip label="On-site & Remote" sx={{ bgcolor: 'secondary.main', color: 'var(--chip-text)', fontWeight: 700 }} />
+          </Box>
+        </Container>
+      </Box>
 
-                <Container maxWidth="md" sx={{ position: 'relative', zIndex: 2 }}>
-                    <Typography variant="h2" fontWeight={800} letterSpacing={2} mb={2} sx={{ fontSize: { xs: '2.2rem', md: '3rem' } }}>
-                        Get in <span style={{ color: '#90caf9' }}>Touch</span>
-                    </Typography>
-                    <Typography variant="h5" fontWeight={500} color="#e3f2fd" mb={3} sx={{ letterSpacing: 0.5 }}>
-                        Let's Build Something Amazing Together
-                    </Typography>
-                    <Typography variant="body1" sx={{
-                        maxWidth: 750,
-                        mx: 'auto',
-                        mb: 4,
-                        color: '#e3f2fd',
-                        fontSize: '1.18rem',
-                        lineHeight: 1.7
-                    }}>
-                        Ready to start your next project or have questions about our services? Our global team is here to help you achieve your business goals with innovative software solutions.
-                    </Typography>
-                    <Box sx={{ display: 'flex', justifyContent: 'center', gap: 2, flexWrap: 'wrap' }}>
-                        <Chip
-                            label="24/7 Global Support"
-                            sx={{
-                                bgcolor: '#43a047',
-                                color: '#fff',
-                                fontWeight: 600
-                            }}
-                            icon={<span className="material-icons" style={{ fontSize: '18px', color: '#fff' }}>support</span>}
-                        />
-                        <Chip
-                            label="Fast Response"
-                            sx={{
-                                bgcolor: '#1976d2',
-                                color: '#fff',
-                                fontWeight: 600
-                            }}
-                            icon={<span className="material-icons" style={{ fontSize: '18px', color: '#fff' }}>bolt</span>}
-                        />
-                    </Box>
-                </Container>
-            </Box>
+      {/* Form & Contact Details */}
+  <Box sx={{ py: { xs: 5, md: 8 }, background: 'var(--section-bg)' }}>
+        <Container maxWidth="lg">
+          <Grid container spacing={4}>
+            <Grid item xs={12} md={7}>
+              <Card sx={{ p: 3, height: '100%', background: 'var(--card-bg)' }}>
+                <CardContent>
+                  <Typography variant="h5" fontWeight={700} sx={{ mb: 2 }}>Send Us a Message</Typography>
+                  {submitted ? (
+                    <Alert severity="success">Your email client should open with a pre-filled message — if it doesn't, please email <a href="mailto:info@gueengineering.com">info@gueengineering.com</a>.</Alert>
+                  ) : (
+                    <form onSubmit={handleSubmit}>
+                      <TextField name="name" label="Full name" value={form.name} onChange={handleChange} fullWidth required sx={{ mb: 2 }} />
+                      <TextField name="email" label="Email address" type="email" value={form.email} onChange={handleChange} fullWidth required sx={{ mb: 2 }} />
+                      <TextField name="message" label="Message" value={form.message} onChange={handleChange} fullWidth required multiline rows={6} sx={{ mb: 2 }} />
+                      <Button type="submit" variant="contained" sx={{ textTransform: 'none' }}>Open Email Client</Button>
+                    </form>
+                  )}
+                </CardContent>
+              </Card>
+            </Grid>
 
-            {/* Contact Form & Details Section */}
-            <Box sx={{ py: 6, background: 'linear-gradient(120deg, #232526 0%, #414345 100%)' }}>
-                <Container maxWidth="lg">
-                    <Grid container spacing={4}>
-                        {/* Contact Form */}
-                        <Grid item xs={12} md={7}>
-                            <Card sx={{
-                                boxShadow: 3,
-                                background: 'linear-gradient(135deg, #fff 0%, #f8f9fa 100%)',
-                                height: '100%'
-                            }}>
-                                <CardContent sx={{ p: 5 }}>
-                                    <Typography variant="h4" fontWeight={700} gutterBottom color="primary" sx={{
-                                        display: 'flex',
-                                        alignItems: 'center',
-                                        gap: 1,
-                                        mb: 3
-                                    }}>
-                                        <span className="material-icons">mail</span>
-                                        Send Us a Message
-                                    </Typography>
-                                    {submitted ? (
-                                        <Alert severity="success" sx={{ p: 3, fontSize: '1.1rem' }}>
-                                            <Typography variant="h6" fontWeight={600} gutterBottom>
-                                                Thank You!
-                                            </Typography>
-                                            <Typography variant="body1">
-                                                Your message has been sent successfully. We'll get back to you within 24 hours.
-                                            </Typography>
-                                        </Alert>
-                                    ) : (
-                                        <form onSubmit={handleSubmit}>
-                                            <TextField
-                                                label="Full Name"
-                                                name="name"
-                                                value={form.name}
-                                                onChange={handleChange}
-                                                fullWidth
-                                                required
-                                                margin="normal"
-                                                sx={{ mb: 3 }}
-                                                variant="outlined"
-                                            />
-                                            <TextField
-                                                label="Email Address"
-                                                name="email"
-                                                type="email"
-                                                value={form.email}
-                                                onChange={handleChange}
-                                                fullWidth
-                                                required
-                                                margin="normal"
-                                                sx={{ mb: 3 }}
-                                                variant="outlined"
-                                            />
-                                            <TextField
-                                                label="Your Message"
-                                                name="message"
-                                                value={form.message}
-                                                onChange={handleChange}
-                                                fullWidth
-                                                required
-                                                margin="normal"
-                                                multiline
-                                                rows={5}
-                                                sx={{ mb: 4 }}
-                                                variant="outlined"
-                                                placeholder="Tell us about your project, questions, or how we can help you..."
-                                            />
-                                            <Button
-                                                type="submit"
-                                                variant="contained"
-                                                size="large"
-                                                fullWidth
-                                                sx={{
-                                                    fontWeight: 600,
-                                                    fontSize: "1.1rem",
-                                                    background: "linear-gradient(90deg, #1976d2 60%, #43a047 100%)",
-                                                    color: "#fff",
-                                                    borderRadius: 2,
-                                                    py: 1.5,
-                                                    textTransform: "none",
-                                                    '&:hover': {
-                                                        background: "linear-gradient(90deg, #1565c0 60%, #388e3c 100%)"
-                                                    }
-                                                }}
-                                                endIcon={<span className="material-icons">send</span>}
-                                            >
-                                                Send Message
-                                            </Button>
-                                        </form>
-                                    )}
-                                </CardContent>
-                            </Card>
-                        </Grid>
+            <Grid item xs={12} md={5}>
+              <Card sx={{ p: 3, height: '100%', background: 'var(--card-bg)' }}>
+                <CardContent>
+                  <Typography variant="h5" fontWeight={700} sx={{ mb: 2 }}>Contact Information</Typography>
+                  <Typography variant="body1" sx={{ mb: 2 }}>Email: <a href="mailto:info@gueengineering.com">info@gueengineering.com</a></Typography>
+                  <Typography variant="body1" sx={{ mb: 2 }}>WhatsApp: <a href="https://wa.me/2347046952003?text=Hello%20GUE%20Engineering%20Limited" target="_blank" rel="noopener noreferrer">+234 704 695 2003</a></Typography>
+                  <Typography variant="body1" sx={{ mb: 2 }}>Response time: Typically within 24 hours</Typography>
+                  <Typography variant="body1" sx={{ mb: 2 }}>Operating model: Remote-first; on-site services available where required</Typography>
 
-                        {/* Contact Information */}
-                        <Grid item xs={12} md={5}>
-                            <Card sx={{
-                                boxShadow: 3,
-                                background: 'linear-gradient(135deg, #fff 0%, #f8f9fa 100%)',
-                                height: '100%'
-                            }}>
-                                <CardContent sx={{ p: 5 }}>
-                                    <Typography variant="h4" fontWeight={700} gutterBottom color="primary" sx={{
-                                        display: 'flex',
-                                        alignItems: 'center',
-                                        gap: 1,
-                                        mb: 3
-                                    }}>
-                                        <span className="material-icons">contact_support</span>
-                                        Contact Information
-                                    </Typography>
+                  <Box sx={{ mt: 3 }}>
+                    <Button component="a" href="mailto:info@gueengineering.com" variant="outlined" sx={{ textTransform: 'none', mr: 2 }}>Email Us</Button>
+                    <Button component="a" href="https://wa.me/2347046952003" target="_blank" rel="noopener noreferrer" variant="contained" sx={{ textTransform: 'none' }}>WhatsApp</Button>
+                  </Box>
+                </CardContent>
+              </Card>
+            </Grid>
+          </Grid>
+        </Container>
+      </Box>
 
-                                    <Typography variant="body1" sx={{ mb: 4, color: '#555', fontSize: '1.05rem', lineHeight: 1.7 }}>
-                                        Founded in 2020, <b>CODE-SNIPPET LIMITED</b> operates as a remote-first, globally distributed company. Our team spans multiple time zones, ensuring seamless support and collaboration for clients worldwide.
-                                    </Typography>
-
-                                    {/* Email */}
-                                    <Box sx={{
-                                        p: 3,
-                                        bgcolor: '#f8f9fa',
-                                        borderRadius: 2,
-                                        borderLeft: 4,
-                                        borderLeftColor: '#1976d2',
-                                        mb: 3,
-                                        display: 'flex',
-                                        alignItems: 'center',
-                                        gap: 2
-                                    }}>
-                                        <span className="material-icons" style={{ color: '#1976d2', fontSize: '28px' }}>
-                                            email
-                                        </span>
-                                        <Box>
-                                            <Typography variant="h6" fontWeight={600} color="primary" gutterBottom>
-                                                Email Us
-                                            </Typography>
-                                            <Typography variant="body1" color="#666">
-                                                <a href="mailto:info@codesnippet.com" style={{
-                                                    color: '#1976d2',
-                                                    textDecoration: 'none',
-                                                    fontWeight: 600
-                                                }}>
-                                                    info@codesnippet.com
-                                                </a>
-                                            </Typography>
-                                        </Box>
-                                    </Box>
-
-                                    {/* WhatsApp */}
-                                    <Box sx={{
-                                        p: 3,
-                                        bgcolor: '#f8f9fa',
-                                        borderRadius: 2,
-                                        borderLeft: 4,
-                                        borderLeftColor: '#25d366',
-                                        mb: 3,
-                                        display: 'flex',
-                                        alignItems: 'center',
-                                        gap: 2
-                                    }}>
-                                        <span className="material-icons" style={{ color: '#25d366', fontSize: '28px' }}>
-                                            chat
-                                        </span>
-                                        <Box>
-                                            <Typography variant="h6" fontWeight={600} color="primary" gutterBottom>
-                                                WhatsApp
-                                            </Typography>
-                                            <Typography variant="body1" color="#666">
-                                                <a href="https://wa.me/2347046952003?text=Hello%20CODE-SNIPPET%20LIMITED,%20I%20would%20like%20to%20discuss%20a%20project%20with%20you." target="_blank" rel="noopener noreferrer" style={{
-                                                    color: '#25d366',
-                                                    textDecoration: 'none',
-                                                    fontWeight: 600,
-                                                    display: 'flex',
-                                                    alignItems: 'center',
-                                                    gap: '8px'
-                                                }}>
-                                                    <span className="material-icons" style={{ fontSize: '18px' }}>call</span>
-                                                    Chat on WhatsApp
-                                                </a>
-                                            </Typography>
-                                        </Box>
-                                    </Box>
-
-                                    {/* Global Presence */}
-                                    <Box sx={{
-                                        p: 3,
-                                        bgcolor: '#f8f9fa',
-                                        borderRadius: 2,
-                                        borderLeft: 4,
-                                        borderLeftColor: '#43a047',
-                                        mb: 3,
-                                        display: 'flex',
-                                        alignItems: 'center',
-                                        gap: 2
-                                    }}>
-                                        <span className="material-icons" style={{ color: '#43a047', fontSize: '28px' }}>
-                                            public
-                                        </span>
-                                        <Box>
-                                            <Typography variant="h6" fontWeight={600} color="primary" gutterBottom>
-                                                Global Presence
-                                            </Typography>
-                                            <Typography variant="body2" color="#666">
-                                                Remote-first company serving clients worldwide
-                                            </Typography>
-                                        </Box>
-                                    </Box>
-
-                                    {/* Response Time */}
-                                    <Box sx={{
-                                        p: 3,
-                                        bgcolor: '#f8f9fa',
-                                        borderRadius: 2,
-                                        borderLeft: 4,
-                                        borderLeftColor: '#ff9800',
-                                        display: 'flex',
-                                        alignItems: 'center',
-                                        gap: 2
-                                    }}>
-                                        <span className="material-icons" style={{ color: '#ff9800', fontSize: '28px' }}>
-                                            schedule
-                                        </span>
-                                        <Box>
-                                            <Typography variant="h6" fontWeight={600} color="primary" gutterBottom>
-                                                Response Time
-                                            </Typography>
-                                            <Typography variant="body2" color="#666">
-                                                We typically respond within 24 hours
-                                            </Typography>
-                                        </Box>
-                                    </Box>
-                                </CardContent>
-                            </Card>
-                        </Grid>
-                    </Grid>
-                </Container>
-            </Box>
-
-            {/* FAQ Section */}
-            <Box sx={{ py: 6, background: 'linear-gradient(120deg, #f8f9fa 0%, #e9ecef 100%)' }}>
-                <Container maxWidth="md">
-                    <FAQ />
-                </Container>
-            </Box>
-        </main>
-    );
+      {/* FAQ */}
+      <Box sx={{ py: { xs: 4, md: 6 }, background: 'var(--section-bg)' }}>
+        <Container maxWidth="md">
+          <FAQ />
+        </Container>
+      </Box>
+    </main>
+  );
 }

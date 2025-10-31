@@ -1,17 +1,16 @@
 
 /* Material Design Color Palette */
 :root {
-  --primary-color: #4280EC; /* Blue */
-  --secondary-color: #62BAF9; /* Light Blue */
-  --accent-color: #DC7287; /* Pinkish Red */
-  --background-color: #29283F; /* Dark Blue */
-  --surface-color: #ffffff; /* White */
-  --on-surface-color: rgba(0, 0, 0, 0.87); /* Dark Text for Surface */
+  --primary-color: var(--accent-1);
+  --secondary-color: var(--accent-2);
+  --accent-color: #DC7287; /* Pinkish Red (unused) */
+  --background-color: var(--page-bg);
+  --surface-color: var(--card-bg);
+  --on-surface-color: var(--hero-text);
 }
 
 body {
-  background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
-  background-size: cover;
+  background: transparent; /* let global index.css control page background */
   color: var(--on-surface-color);
   font-family: 'Roboto', 'Poppins', Arial, sans-serif;
   margin: 0;
@@ -27,7 +26,7 @@ body {
 /* Card Styles */
 .card {
   background-color: var(--surface-color);
-  border: 1px solid #D3D3D3;
+  border: 1px solid rgba(255,255,255,0.04);
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
   border-radius: 8px;
   padding: 2em;
