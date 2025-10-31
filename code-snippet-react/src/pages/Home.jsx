@@ -5,7 +5,7 @@ export default function Home() {
     return (
         <main>
             {/* Hero */}
-            <Box sx={{ background: 'var(--hero-bg)', color: 'var(--hero-text)', py: { xs: 6, md: 12 }, textAlign: 'center' }}>
+            <Box sx={{ background: 'var(--hero-bg)', color: 'var(--hero-text)', py: { xs: 6, md: 12 }, textAlign: 'center', minHeight: { xs: 420, md: 520 } }}>
                 <Container maxWidth="lg">
                     <Typography
                         variant="h1"

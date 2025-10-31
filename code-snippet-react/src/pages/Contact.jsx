@@ -22,10 +22,16 @@ export default function Contact() {
   return (
     <main>
       {/* Hero */}
-  <Box sx={{ background: 'var(--hero-bg)', color: 'var(--hero-text)', py: { xs: 6, md: 10 }, textAlign: 'center' }}>
+  <Box sx={{ background: 'var(--hero-bg)', color: 'var(--hero-text)', py: { xs: 6, md: 12 }, textAlign: 'center', minHeight: { xs: 420, md: 520 } }}>
         <Container maxWidth="md">
-          <Typography variant="h2" fontWeight={800} sx={{ mb: 1 }}>Get in Touch</Typography>
-          <Typography variant="h6" sx={{ opacity: 0.95, mb: 2 }}>Let's build something practical and lasting</Typography>
+          <Typography
+                        variant="h1"
+                        sx={{ fontSize: { xs: 'var(--hero-h1-xs)', md: 'var(--hero-h1-md)' }, fontWeight: 900, mb: 2 }}
+                    >
+                        GET IN TOUCH - GUE ENGINEERING LIMITED
+                    </Typography>
+           
+          <Typography variant="h5" sx={{ fontWeight: 500, opacity: 0.95, mb: 2 }}>Let's build something practical and lasting</Typography>
           <Typography variant="body1" sx={{ maxWidth: 760, mx: 'auto' }}>Tell us about your project, automation need or training requirement and our engineering team will respond with next steps.</Typography>
           <Box sx={{ display: 'flex', gap: 2, justifyContent: 'center', mt: 3 }}>
             <Chip label="Fast response" sx={{ bgcolor: 'primary.main', color: 'var(--chip-text)', fontWeight: 700 }} />

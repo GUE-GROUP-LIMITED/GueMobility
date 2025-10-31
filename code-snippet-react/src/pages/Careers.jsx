@@ -30,14 +30,20 @@ export default function Careers() {
     return (
         <main>
             {/* Hero */}
-            <Box sx={{ background: 'var(--hero-bg)', color: 'var(--hero-text)', py: { xs: 6, md: 10 }, textAlign: 'center' }}>
+            <Box sx={{ background: 'var(--hero-bg)', color: 'var(--hero-text)', py: { xs: 6, md: 12 }, textAlign: 'center', minHeight: { xs: 420, md: 520 } }}>
                 <Container maxWidth="md">
-                    <Typography variant="h2" fontWeight={800} sx={{ mb: 1 }}>Careers at GUE Engineering</Typography>
-                    <Typography variant="h6" sx={{ opacity: 0.95, mb: 2 }}>Join our distributed engineering team</Typography>
+                    <Typography
+                        variant="h1"
+                        sx={{ fontSize: { xs: 'var(--hero-h1-xs)', md: 'var(--hero-h1-md)' }, fontWeight: 900, mb: 2 }}
+                    >
+                       CAREERS AT GUE ENGINEERING LIMITED
+                    </Typography>
+                
+                    <Typography variant="h5" sx={{ fontWeight: 500, opacity: 0.95, mb: 2 }}>Join our distributed engineering team</Typography>
                     <Typography variant="body1" sx={{ maxWidth: 760, mx: 'auto' }}>Work on practical engineering projects, automation systems and training programs with a team that values learning, safety and measurable impact.</Typography>
 
                     <Box sx={{ mt: 3 }}>
-                        <Button component={Link} to="/contact" variant="contained" sx={{ textTransform: 'none', px: 4 }}>Get Notified About Openings</Button>
+                        <Button component={Link} to="/contact" variant="contained" sx={{ textTransform: 'none', px: 4, background: 'var(--btn-grad)', color: 'var(--chip-text)' }}>Get Notified About Openings</Button>
                     </Box>
                 </Container>
             </Box>

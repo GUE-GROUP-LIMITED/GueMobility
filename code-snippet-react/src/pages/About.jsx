@@ -6,15 +6,18 @@ export default function About() {
     return (
         <main>
             {/* Hero */}
-            <Box sx={{ background: 'var(--hero-bg)', color: 'var(--hero-text)', py: { xs: 6, md: 12 }, textAlign: 'center' }}>
+            <Box sx={{ background: 'var(--hero-bg)', color: 'var(--hero-text)', py: { xs: 6, md: 12 }, textAlign: 'center', minHeight: { xs: 420, md: 520 } }}>
                 <Container maxWidth="lg">
                     <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 3, flexDirection: { xs: 'column', sm: 'row' } }}>
-                        <Box component="img" src={logo} alt="GUE Engineering logo" sx={{ width: { xs: 120, md: 140 }, height: 'auto', background: 'transparent', p: 1, borderRadius: 1 }} />
+                        <Box component="img" src={logo} alt="GUE Engineering logo" sx={{ width: { xs: 100, md: 120 }, height: 'auto', background: 'transparent', p: 1, borderRadius: 1 }} />
                         <Box>
-                            <Typography variant="h2" sx={{ fontSize: { xs: '1.8rem', md: '2.6rem' }, fontWeight: 800, letterSpacing: 1.2 }}>
-                                GUE Engineering Limited
-                            </Typography>
-                            <Typography variant="h6" sx={{ opacity: 0.95, mt: 1 }}>
+                            <Typography
+                        variant="h1"
+                        sx={{ fontSize: { xs: 'var(--hero-h1-xs)', md: 'var(--hero-h1-md)' }, fontWeight: 900, mb: 2 }}
+                    >
+                        GUE ENGINEERING LIMITED
+                    </Typography>
+                            <Typography variant="h5" sx={{ fontWeight: 500, opacity: 0.95, mt: 1 }}>
                                 Engineering & Technology | Manufacturing Support | Systems Integration | Automation | Technical Training
                             </Typography>
                         </Box>

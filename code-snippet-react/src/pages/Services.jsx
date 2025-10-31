@@ -5,10 +5,16 @@ export default function Services() {
   return (
     <main>
       {/* Hero */}
-  <Box sx={{ background: 'var(--hero-bg)', color: 'var(--hero-text)', py: { xs: 6, md: 10 }, textAlign: 'center' }}>
+  <Box sx={{ background: 'var(--hero-bg)', color: 'var(--hero-text)', py: { xs: 6, md: 12 }, textAlign: 'center', minHeight: { xs: 420, md: 520 } }}>
         <Container maxWidth="lg">
-          <Typography variant="h2" sx={{ fontWeight: 800, mb: 1 }}>Our Core Services</Typography>
-          <Typography variant="h6" sx={{ opacity: 0.95, mb: 2 }}>Engineering, Systems Integration, Automation & Training</Typography>
+          <Typography
+                        variant="h1"
+                        sx={{ fontSize: { xs: 'var(--hero-h1-xs)', md: 'var(--hero-h1-md)' }, fontWeight: 900, mb: 2 }}
+                    >
+                        OUR CORE SERVICES
+                    </Typography>
+         
+          <Typography variant="h5" sx={{ fontWeight: 500, mb: 2, opacity: 0.95 }}>Engineering, Systems Integration, Automation & Training</Typography>
           <Typography variant="body1" sx={{ maxWidth: 900, mx: 'auto' }}>GUE Engineering delivers end-to-end engineering and technology services focused on industrial automation, manufacturing support, and capacity building. We design practical systems, integrate controls and software, and train teams to operate and maintain them.</Typography>
         </Container>
       </Box>

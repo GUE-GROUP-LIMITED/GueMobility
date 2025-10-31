@@ -21,18 +21,22 @@ const blogPosts = [
 export default function Blog() {
   return (
     <main>
-  <Box sx={{ background: 'var(--hero-bg)', color: 'var(--hero-text)', py: { xs: 6, md: 10 }, textAlign: 'center' }}>
-        <Container maxWidth="md">
-          <Typography variant="h2" fontWeight={800} sx={{ mb: 1 }}>Latest Insights & Innovations</Typography>
-          <Typography variant="h6" sx={{ opacity: 0.95 }}>Practical thinking for engineering teams</Typography>
-          <Typography variant="body1" sx={{ maxWidth: 760, mx: 'auto', mt: 2 }}>Our blog shares practical guides, case studies and technical insights about systems integration, manufacturing optimisation and software for engineering operations.</Typography>
+      <Box sx={{ background: 'var(--hero-bg)', color: 'var(--hero-text)', py: { xs: 6, md: 12 }, textAlign: 'center', minHeight: { xs: 420, md: 520 } }}>
+        <Container maxWidth="lg">
+          <Typography
+                        variant="h1"
+                        sx={{ fontSize: { xs: 'var(--hero-h1-xs)', md: 'var(--hero-h1-md)' }, fontWeight: 900, mb: 2 }}
+                    >
+                       INSIGHTS & ARTICLES FROM GUE ENGINEERING LIMITED
+                    </Typography>
+          
+          <Typography variant="h5" sx={{ fontWeight: 500, opacity: 0.95, mb: 2 }}>Thought leadership on engineering, manufacturing and technology</Typography>
+          <Typography variant="body1" sx={{ maxWidth: 900, mx: 'auto' }}>Our team publishes practical articles, case studies and guides to help practitioners and managers apply engineering and technology effectively.</Typography>
           <Box sx={{ mt: 3 }}>
-            <Button href="/contact" variant="contained" sx={{ textTransform: 'none', mr: 2 }}>Work With Us</Button>
             <Button href="mailto:info@gueengineering.com?subject=Subscribe%20to%20GUE%20Engineering%20updates" variant="outlined" sx={{ textTransform: 'none' }}>Subscribe</Button>
           </Box>
         </Container>
       </Box>
-
       <Container maxWidth="lg" sx={{ py: { xs: 4, md: 6 } }}>
         <Typography variant="h4" fontWeight={700} mb={4} textAlign="center">Trends, Insights & Case Studies</Typography>
         <Grid container spacing={4}>
