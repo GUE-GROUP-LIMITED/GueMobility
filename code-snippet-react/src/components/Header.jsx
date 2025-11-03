@@ -58,7 +58,7 @@ export default function Header() {
                         <Link to="/" className="brand-logo" style={{ display: "flex", alignItems: "center", gap: 12, textDecoration: "none" }}>
                             <img src={logo} alt="GUE Engineering Logo" style={{
                                 height: isMobile ? 36 : 48,
-                                maxWidth: isMobile ? 140 : 240,
+                                maxWidth: isMobile ? 100 : 240,
                                 width: "auto",
                                 objectFit: "contain",
                                 borderRadius: 8,
@@ -111,7 +111,7 @@ export default function Header() {
                         <IconButton
                             aria-label="Open navigation menu"
                             aria-expanded={mobileOpen}
-                            sx={{ display: isMobile ? 'inline-flex' : 'none', color: 'var(--bg-grey)', zIndex: 1201 }}
+                            sx={{ display: isMobile ? 'inline-flex' : 'none', color: 'var(--bg-grey)', position: 'relative', zIndex: 1400 }}
                             onClick={() => setMobileOpen(true)}
                         >
                             <MenuIcon />
