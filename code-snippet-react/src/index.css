@@ -1,5 +1,23 @@
+:root {
+  --bg-grey: #F5F7FA;
+  --new-brown: #7A4B2A;
+  --dark-teal: #0E6B6B;
+  --new-grey: rgba(255,255,255,0.06);
+  --hero-bg: linear-gradient(180deg,#0b1220,#10232b);
+  --hero-text: #ffffff;
+  --chip-text: #e6eef8;
+  --btn-outline-hover-bg: rgba(255,255,255,0.04);
+  --card-bg: rgba(255,255,255,0.03);
+  --muted-text: rgba(255,255,255,0.8);
+  --accent-2: #2ea6a6;
+  --hero-h1-xs: 1.75rem;
+  --hero-h1-md: 3rem;
+  --outline-weak: rgba(255,255,255,0.14);
+  --btn-grad: linear-gradient(90deg,#4e8cff,#42a1c8);
+}
+
 .MuiTypography-h4 {
-    font-size: 1.25rem !important;
+  font-size: 1.25rem !important;
 }
 
 /* Prevent horizontal scroll from any element */
@@ -50,8 +68,6 @@ footer {
     max-width: 100% !important;
     height: auto !important;
   }
-
-  /* Box components */
 
   /* Ensure brand logo doesn't overflow and header children can stack */
   .brand-logo img {
