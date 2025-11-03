@@ -157,6 +157,15 @@ footer {
 /* Additional mobile fixes */
 @media (max-width: 768px) {
 
+  .brand-logo img {
+    max-width: 100px !important;
+    height: auto !important;
+  }
+
+  header, .nav-wrapper, .container {
+    position: relative;
+  }
+
   /* Header navigation */
   .nav-links {
     display: none !important;
