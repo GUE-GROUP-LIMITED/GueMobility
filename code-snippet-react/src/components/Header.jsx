@@ -1,4 +1,3 @@
-
 import logo from "../assets/logo.png";
 import { useState, useEffect } from "react";
 import { NavLink, Link } from "react-router-dom";
@@ -18,8 +17,6 @@ export default function Header() {
         window.addEventListener('resize', handleResize);
         return () => window.removeEventListener('resize', handleResize);
     }, []);
-
-    // keep body scroll behavior simple; Drawer handles focus trapping/accessibility
 
     const navLinks = [
         { to: "/", label: "Home" },
@@ -53,24 +50,21 @@ export default function Header() {
                     margin: "0 auto",
                     padding: 0
                 }}>
-                    {/* Logo aligned far left */}
                     <div style={{ flex: "0 0 auto", display: "flex", alignItems: "center", minWidth: 0 }}>
                         <Link to="/" className="brand-logo" style={{ display: "flex", alignItems: "center", gap: 12, textDecoration: "none" }}>
                             <img src={logo} alt="GUE Engineering Logo" style={{
                                 height: isMobile ? 36 : 48,
-                                maxWidth: isMobile ? 140 : 240,
+                                maxWidth: isMobile ? 100 : 240,
                                 width: "auto",
                                 objectFit: "contain",
                                 borderRadius: 8,
                                 boxShadow: "0 1px 4px rgba(66,128,236,0.10)"
                             }} />
-                            {/* hide the text on small screens so logo doesn't overflow */}
                             <div style={{ display: isMobile ? 'none' : 'block', color: 'var(--bg-grey)', fontWeight: 800, letterSpacing: 1, fontSize: isMobile ? 14 : 16 }}>
                                 GUE ENGINEERING
                             </div>
                         </Link>
                     </div>
-                    {/* Nav links centered/right with space */}
                     <div style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "flex-end", minWidth: 0 }}>
                         <ul className="nav-links" style={{
                             display: isMobile ? "none" : "flex",
@@ -107,18 +101,21 @@ export default function Header() {
                                 </li>
                             ))}
                         </ul>
-                        {/* Hamburger Menu for Mobile (MUI Drawer) */}
                         <IconButton
                             aria-label="Open navigation menu"
                             aria-expanded={mobileOpen}
-                            sx={{ display: isMobile ? 'inline-flex' : 'none', color: 'var(--bg-grey)', zIndex: 1201 }}
+                            sx={{
+                                display: isMobile ? 'inline-flex' : 'none',
+                                color: 'var(--bg-grey)',
+                                position: 'relative',
+                                zIndex: 1400
+                            }}
                             onClick={() => setMobileOpen(true)}
                         >
                             <MenuIcon />
                         </IconButton>
                     </div>
                 </div>
-                {/* Mobile Drawer provided by MUI */}
                 <Drawer
                     anchor="right"
                     open={mobileOpen}
