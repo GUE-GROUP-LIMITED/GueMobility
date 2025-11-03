@@ -26,15 +26,17 @@ export default function Home() {
             {/* Quick Facts / Differentiators */}
             <Box sx={{ py: { xs: 4, md: 6 }, background: 'var(--section-bg)', color: 'var(--hero-text)' }}>
                 <Container maxWidth="lg">
-                    <Grid container spacing={3} sx={{ textAlign: 'center' }}>
+                    <Grid container spacing={3} sx={{ textAlign: 'center', justifyContent: 'center' }}>
                         {[
                             ['20+ Projects', 'Delivered across manufacturing, energy and MSME sectors.'],
                             ['Certified Engineers', 'Cross-disciplinary teams with practical industrial experience.'],
                             ['Training Programs', 'Hands-on courses that upskill engineering teams.']
                         ].map((item, i) => (
                             <Grid item xs={12} md={4} key={i}>
-                                <Typography variant="h5" fontWeight={800} sx={{ color: 'var(--hero-text)' }}>{item[0]}</Typography>
-                                <Typography variant="body2" sx={{ mt: 1, color: 'var(--hero-text)' }}>{item[1]}</Typography>
+                                <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', height: '100%', textAlign: 'center' }}>
+                                    <Typography variant="h5" fontWeight={800} sx={{ color: 'var(--link-color)', mb: 0.5 }}>{item[0]}</Typography>
+                                    <Typography variant="body2" sx={{ mt: 1, color: 'var(--hero-text)', maxWidth: 360 }}>{item[1]}</Typography>
+                                </Box>
                             </Grid>
                         ))}
                     </Grid>

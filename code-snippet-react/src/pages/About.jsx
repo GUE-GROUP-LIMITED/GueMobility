@@ -34,7 +34,7 @@ export default function About() {
                 <Container maxWidth="lg">
                     <Typography variant="h3" sx={{ textAlign: 'center', fontWeight: 700, mb: 4, color: 'var(--hero-text)' }}>What We Do</Typography>
 
-                    <Grid container spacing={3}>
+                    <Grid container spacing={3} justifyContent="center">
                         {[{
                             title: 'Systems Integration & Automation',
                             body: 'PLC/SCADA, industrial IoT and control systems integration to automate processes and improve operational reliability.'
@@ -49,12 +49,14 @@ export default function About() {
                             body: 'Practical training programs for engineers and technicians that drive measurable performance improvements.'
                         }].map((c, idx) => (
                             <Grid item xs={12} md={6} lg={3} key={idx}>
-                                <Card elevation={1} sx={{ height: '100%', display: 'flex', flexDirection: 'column', p: 2, background: 'var(--card-bg)' }}>
-                                    <CardContent sx={{ p: 0 }}>
-                                        <Typography variant="h6" fontWeight={700} sx={{ mb: 1, color: 'var(--hero-text)' }}>{c.title}</Typography>
-                                        <Typography variant="body2" sx={{ color: 'var(--hero-text)' }}>{c.body}</Typography>
-                                    </CardContent>
-                                </Card>
+                                <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100%' }}>
+                                    <Card elevation={1} sx={{ width: '100%', maxWidth: 340, display: 'flex', flexDirection: 'column', p: 2, background: 'var(--card-bg)', textAlign: 'center' }}>
+                                        <CardContent sx={{ p: 0 }}>
+                                            <Typography variant="h6" fontWeight={700} sx={{ mb: 1, color: 'var(--hero-text)' }}>{c.title}</Typography>
+                                            <Typography variant="body2" sx={{ color: 'var(--hero-text)' }}>{c.body}</Typography>
+                                        </CardContent>
+                                    </Card>
+                                </Box>
                             </Grid>
                         ))}
                     </Grid>
@@ -68,34 +70,38 @@ export default function About() {
             {/* Sectors & ESG */}
             <Box sx={{ py: { xs: 6, md: 8 }, background: 'var(--section-bg)', color: 'var(--hero-text)' }}>
                 <Container maxWidth="lg">
-                    <Grid container spacing={4} alignItems="center">
+                    <Grid container spacing={4} alignItems="center" justifyContent="center">
                         <Grid item xs={12} md={6}>
-                            <Typography variant="h4" fontWeight={700} sx={{ mb: 2, color: 'var(--hero-text)' }}>Sectors We Serve</Typography>
-                            <Typography variant="body1" sx={{ mb: 2, color: 'var(--hero-text)' }}>Industrial manufacturing, agro-processing, energy, utilities, pharmaceuticals, and MSME value chains. We design solutions that are practical, maintainable and optimised for local conditions.</Typography>
+                            <Box sx={{ textAlign: 'center', mx: 'auto' }}>
+                                <Typography variant="h4" fontWeight={700} sx={{ mb: 2, color: 'var(--hero-text)' }}>Sectors We Serve</Typography>
+                                <Typography variant="body1" sx={{ mb: 2, color: 'var(--hero-text)', maxWidth: 560, mx: 'auto' }}>Industrial manufacturing, agro-processing, energy, utilities, pharmaceuticals, and MSME value chains. We design solutions that are practical, maintainable and optimised for local conditions.</Typography>
 
-                            <Typography variant="h6" fontWeight={700} sx={{ mt: 3, color: 'var(--hero-text)' }}>ESG & Quality</Typography>
-                            <Typography variant="body2" sx={{ color: 'var(--hero-text)' }}>We embed resource-efficiency, safety and regulatory compliance into every project. Our solutions help clients reduce emissions, minimize waste, and improve worker safety while achieving performance goals.</Typography>
+                                <Typography variant="h6" fontWeight={700} sx={{ mt: 3, color: 'var(--hero-text)' }}>ESG & Quality</Typography>
+                                <Typography variant="body2" sx={{ color: 'var(--hero-text)', maxWidth: 560, mx: 'auto' }}>We embed resource-efficiency, safety and regulatory compliance into every project. Our solutions help clients reduce emissions, minimize waste, and improve worker safety while achieving performance goals.</Typography>
+                            </Box>
                         </Grid>
                         <Grid item xs={12} md={6}>
-                            <Card sx={{ p: 2 }}>
-                                <CardContent>
-                                    <Typography variant="h6" fontWeight={700}>Our Approach</Typography>
-                                    <Divider sx={{ my: 2 }} />
-                                    <Grid container spacing={1}>
-                                        {[
-                                            ['Assess', 'Site surveys, data collection and stakeholder alignment.'],
-                                            ['Design', 'Practical engineering, controls and software design.'],
-                                            ['Implement', 'Commissioning, integration and on-site delivery.'],
-                                            ['Train & Support', 'Hands-on training, documentation and long-term support.']
-                                        ].map((row, i) => (
-                                            <Grid item xs={12} key={i}>
-                                                <Typography variant="subtitle1" fontWeight={700}>{row[0]}</Typography>
-                                                <Typography variant="body2" color="text.secondary">{row[1]}</Typography>
-                                            </Grid>
-                                        ))}
-                                    </Grid>
-                                </CardContent>
-                            </Card>
+                            <Box sx={{ display: 'flex', justifyContent: 'center' }}>
+                                <Card sx={{ p: 2, maxWidth: 420, width: '100%' }}>
+                                    <CardContent>
+                                        <Typography variant="h6" fontWeight={700}>Our Approach</Typography>
+                                        <Divider sx={{ my: 2 }} />
+                                        <Grid container spacing={1}>
+                                            {[
+                                                ['Assess', 'Site surveys, data collection and stakeholder alignment.'],
+                                                ['Design', 'Practical engineering, controls and software design.'],
+                                                ['Implement', 'Commissioning, integration and on-site delivery.'],
+                                                ['Train & Support', 'Hands-on training, documentation and long-term support.']
+                                            ].map((row, i) => (
+                                                <Grid item xs={12} key={i}>
+                                                    <Typography variant="subtitle1" fontWeight={700}>{row[0]}</Typography>
+                                                    <Typography variant="body2" color="text.secondary">{row[1]}</Typography>
+                                                </Grid>
+                                            ))}
+                                        </Grid>
+                                    </CardContent>
+                                </Card>
+                            </Box>
                         </Grid>
                     </Grid>
                 </Container>

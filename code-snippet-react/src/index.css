@@ -11,6 +11,9 @@
   /* Accent and utility tokens (added for controlled accents and CTAs) */
   --accent-1: #90caf9; /* light blue (used previously as an accent) */
   --accent-2: #43a047; /* green accent (used previously) */
+  /* Link colors used by nav and inline anchors */
+  --link-color: #646cff;
+  --link-hover: #535bf2;
   --btn-grad-start: #1976d2;
   --btn-grad-end: #43a047;
   --btn-grad: linear-gradient(90deg, var(--btn-grad-start) 60%, var(--btn-grad-end) 100%);

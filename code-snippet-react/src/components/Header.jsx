@@ -2,6 +2,9 @@
 import logo from "../assets/logo.png";
 import { useState, useEffect } from "react";
 import { NavLink, Link } from "react-router-dom";
+import { IconButton, Drawer, List, ListItemButton, ListItemText, Box, Divider } from "@mui/material";
+import MenuIcon from '@mui/icons-material/Menu';
+import CloseIcon from '@mui/icons-material/Close';
 
 export default function Header() {
     const [mobileOpen, setMobileOpen] = useState(false);
@@ -16,12 +19,7 @@ export default function Header() {
         return () => window.removeEventListener('resize', handleResize);
     }, []);
 
-    // Close mobile menu on route change
-    if (mobileOpen && typeof window !== "undefined") {
-        window.document.body.style.overflow = "hidden";
-    } else if (typeof window !== "undefined") {
-        window.document.body.style.overflow = "auto";
-    }
+    // keep body scroll behavior simple; Drawer handles focus trapping/accessibility
 
     const navLinks = [
         { to: "/", label: "Home" },
@@ -106,88 +104,45 @@ export default function Header() {
                                 </li>
                             ))}
                         </ul>
-                        {/* Hamburger Menu for Mobile */}
-                        <button
-                            className="sidenav-trigger"
+                        {/* Hamburger Menu for Mobile (MUI Drawer) */}
+                        <IconButton
                             aria-label="Open navigation menu"
-                            style={{
-                                background: "none",
-                                border: "none",
-                                color: "var(--primary-color)",
-                                fontSize: 28,
-                                display: isMobile ? "block" : "none",
-                                cursor: "pointer",
-                                marginLeft: 16,
-                                padding: "8px"
-                            }}
+                            aria-expanded={mobileOpen}
+                            sx={{ display: isMobile ? 'inline-flex' : 'none', color: 'var(--bg-grey)' }}
                             onClick={() => setMobileOpen(true)}
                         >
-                            <span className="material-icons">menu</span>
-                        </button>
+                            <MenuIcon />
+                        </IconButton>
                     </div>
                 </div>
-                {/* Mobile Sidenav Overlay */}
-                {mobileOpen && (
-                    <div
-                        className="mobile-nav-overlay"
-                        style={{
-                            position: "fixed",
-                            top: 0,
-                            left: 0,
-                            width: "100vw",
-                            height: "100vh",
-                            background: "rgba(41,40,63,0.96)",
-                            zIndex: 2000,
-                            display: "flex",
-                            flexDirection: "column",
-                            alignItems: "center",
-                            justifyContent: "center",
-                            transition: "opacity 0.3s"
-                        }}
-                        onClick={() => setMobileOpen(false)}
-                    >
-                        <button
-                            aria-label="Close navigation menu"
-                            style={{
-                                position: "absolute",
-                                top: 24,
-                                right: 24,
-                                background: "none",
-                                border: "none",
-                                        color: 'var(--chip-text)',
-                                fontSize: 32,
-                                cursor: "pointer"
-                            }}
-                            onClick={e => { e.stopPropagation(); setMobileOpen(false); }}
-                        >
-                            <span className="material-icons">close</span>
-                        </button>
-                        <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: 32, alignItems: "center" }}>
-                            {navLinks.map(link => (
-                                <li key={link.to}>
-                                    <NavLink
-                                        to={link.to}
-                                        style={({ isActive }) => ({
-                                            color: 'var(--chip-text)',
-                                            fontWeight: 600,
-                                            fontSize: 22,
-                                            textTransform: "uppercase",
-                                            letterSpacing: 1,
-                                            padding: "12px 24px",
-                                            borderRadius: 8,
-                                            background: isActive ? 'var(--chip-bg)' : 'none',
-                                            transition: "background 0.2s, color 0.2s"
-                                        })}
-                                        onClick={e => { e.stopPropagation(); setMobileOpen(false); }}
-                                        tabIndex={0}
-                                    >
-                                        {link.label}
-                                    </NavLink>
-                                </li>
-                            ))}
-                        </ul>
-                    </div>
-                )}
+                {/* Mobile Drawer provided by MUI */}
+                <Drawer
+                    anchor="right"
+                    open={mobileOpen}
+                    onClose={() => setMobileOpen(false)}
+                    ModalProps={{ keepMounted: true }}
+                    PaperProps={{ sx: { background: 'rgba(18,20,20,0.96)', width: { xs: '80vw', sm: 360 }, p: 2 } }}
+                >
+                    <Box sx={{ display: 'flex', justifyContent: 'flex-end' }}>
+                        <IconButton aria-label="Close navigation" onClick={() => setMobileOpen(false)} sx={{ color: 'var(--chip-text)' }}>
+                            <CloseIcon />
+                        </IconButton>
+                    </Box>
+                    <Divider sx={{ my: 1, borderColor: 'rgba(255,255,255,0.06)' }} />
+                    <List>
+                        {navLinks.map((link) => (
+                            <ListItemButton
+                                key={link.to}
+                                component={NavLink}
+                                to={link.to}
+                                onClick={() => setMobileOpen(false)}
+                                sx={{ py: 1.5, textTransform: 'uppercase', color: 'var(--chip-text)' }}
+                            >
+                                <ListItemText primary={link.label} sx={{ '& .MuiListItemText-primary': { fontWeight: 700, letterSpacing: 0.8 } }} />
+                            </ListItemButton>
+                        ))}
+                    </List>
+                </Drawer>
             </nav>
         </header>
     );

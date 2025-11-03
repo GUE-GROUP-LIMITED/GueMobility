@@ -42,18 +42,18 @@ export default function Blog() {
         <Grid container spacing={4}>
           {blogPosts.map((post, idx) => (
             <Grid item xs={12} md={6} key={idx}>
-              <Card elevation={2} sx={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
-                <CardContent sx={{ flex: '1 0 auto' }}>
-                  <Typography variant="h5" fontWeight={700} gutterBottom sx={{ color: 'var(--hero-text)' }}>{post.title}</Typography>
+              <Card elevation={2} sx={{ height: '100%', display: 'flex', flexDirection: 'column', background: 'var(--card-bg)' }}>
+                <CardContent sx={{ flex: '1 0 auto', textAlign: 'center', color: 'var(--hero-text)' }}>
+                  <Typography variant="h5" fontWeight={700} gutterBottom sx={{ color: 'var(--link-color)' }}>{post.title}</Typography>
                   <Typography variant="caption" sx={{ display: 'block', mb: 1, color: 'var(--muted-text)' }}>{new Date(post.date).toLocaleDateString()}</Typography>
-                  <Typography variant="body1" sx={{ color: 'var(--hero-text)' }}>{post.summary}</Typography>
+                  <Typography variant="body1" sx={{ color: 'var(--hero-text)', mx: 'auto', maxWidth: 600 }}>{post.summary}</Typography>
                 </CardContent>
-                <CardActions sx={{ mt: 'auto', p: 2 }}>
+                <CardActions sx={{ mt: 'auto', p: 2, justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap' }}>
                   <Box sx={{ display: 'flex', gap: 1, alignItems: 'center', flexWrap: 'wrap' }}>
-                    {post.tags.map((t) => <Chip key={t} label={t} size="small" />)}
+                    {post.tags.map((t) => <Chip key={t} label={t} size="small" sx={{ bgcolor: 'var(--link-color)', color: 'var(--chip-text)' }} />)}
                   </Box>
                   <Box sx={{ flex: 1 }} />
-                  <Button size="small" href={post.link} variant="outlined">Read More</Button>
+                  <Button size="small" href={post.link} variant="outlined" sx={{ ml: 'auto' }}>Read More</Button>
                 </CardActions>
               </Card>
             </Grid>
