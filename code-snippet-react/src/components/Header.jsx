@@ -54,21 +54,24 @@ export default function Header() {
                     padding: 0
                 }}>
                     {/* Logo aligned far left */}
-                    <div style={{ flex: "0 0 auto", display: "flex", alignItems: "center" }}>
+                    <div style={{ flex: "0 0 auto", display: "flex", alignItems: "center", minWidth: 0 }}>
                         <Link to="/" className="brand-logo" style={{ display: "flex", alignItems: "center", gap: 12, textDecoration: "none" }}>
                             <img src={logo} alt="GUE Engineering Logo" style={{
-                                height: isMobile ? 40 : 48,
+                                height: isMobile ? 36 : 48,
+                                maxWidth: isMobile ? 140 : 240,
                                 width: "auto",
+                                objectFit: "contain",
                                 borderRadius: 8,
                                 boxShadow: "0 1px 4px rgba(66,128,236,0.10)"
                             }} />
-                            <div style={{ color: 'var(--bg-grey)', fontWeight: 800, letterSpacing: 1, fontSize: isMobile ? 14 : 16 }}>
+                            {/* hide the text on small screens so logo doesn't overflow */}
+                            <div style={{ display: isMobile ? 'none' : 'block', color: 'var(--bg-grey)', fontWeight: 800, letterSpacing: 1, fontSize: isMobile ? 14 : 16 }}>
                                 GUE ENGINEERING
                             </div>
                         </Link>
                     </div>
                     {/* Nav links centered/right with space */}
-                    <div style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "flex-end" }}>
+                    <div style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "flex-end", minWidth: 0 }}>
                         <ul className="nav-links" style={{
                             display: isMobile ? "none" : "flex",
                             gap: 20,
@@ -108,7 +111,7 @@ export default function Header() {
                         <IconButton
                             aria-label="Open navigation menu"
                             aria-expanded={mobileOpen}
-                            sx={{ display: isMobile ? 'inline-flex' : 'none', color: 'var(--bg-grey)' }}
+                            sx={{ display: isMobile ? 'inline-flex' : 'none', color: 'var(--bg-grey)', zIndex: 1201 }}
                             onClick={() => setMobileOpen(true)}
                         >
                             <MenuIcon />
