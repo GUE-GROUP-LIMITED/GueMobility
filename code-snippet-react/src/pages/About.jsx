@@ -1,6 +1,21 @@
 import { Link } from "react-router-dom";
 import { Typography, Card, CardContent, Grid, Box, Button, Container, Divider } from "@mui/material";
 import logo from "../assets/logo.png";
+import aboutCityImage from '../assets/hero/about-city.jpg';
+import aboutTerrainImage from '../assets/hero/about-terrain.jpg';
+
+const aboutHeroImages = [
+    {
+        src: aboutCityImage,
+        alt: 'Nairobi skyline with green landscape',
+        label: 'Urban Mobility Context',
+    },
+    {
+        src: aboutTerrainImage,
+        alt: 'Blyde River Canyon landscape in South Africa',
+        label: 'African Operations Terrain',
+    },
+];
 
 export default function About() {
     return (
@@ -18,14 +33,27 @@ export default function About() {
                         GUE ENGINEERING LIMITED
                     </Typography>
                             <Typography variant="h5" sx={{ fontWeight: 500, opacity: 0.95, mt: 1 }}>
-                                Engineering & Technology | Manufacturing Support | Systems Integration | Automation | Technical Training
+                                Engineering, Mobility and Industrial Technical Services
                             </Typography>
                         </Box>
                     </Box>
 
                     <Typography variant="body1" sx={{ mt: 4, maxWidth: 900, mx: 'auto', color: 'var(--hero-text)', fontSize: '1.05rem' }}>
-                        We combine engineering expertise, practical manufacturing experience and software-driven systems to help MSMEs and enterprises modernize, scale and comply with ESG best practices. Our multidisciplinary teams design, implement and support solutions that improve productivity, reduce waste, and build resilient operations.
+                        We combine engineering expertise with practical mobility and industrial experience to help clients improve reliability, modernize transport assets, and strengthen production operations. Our teams deliver solutions that reduce downtime, improve safety, and extend equipment life.
                     </Typography>
+
+                    <Grid container spacing={2} sx={{ mt: 2 }}>
+                        {aboutHeroImages.map((image) => (
+                            <Grid item xs={12} md={6} key={image.label}>
+                                <Box sx={{ position: 'relative', borderRadius: 3, overflow: 'hidden', minHeight: { xs: 170, md: 220 }, border: '1px solid rgba(47,111,159,0.25)' }}>
+                                    <Box component="img" src={image.src} alt={image.alt} sx={{ width: '100%', height: '100%', objectFit: 'cover', minHeight: { xs: 170, md: 220 } }} />
+                                    <Box sx={{ position: 'absolute', left: 0, right: 0, bottom: 0, p: 1.2, background: 'linear-gradient(to top, rgba(12,25,32,0.68), rgba(12,25,32,0))' }}>
+                                        <Typography variant="subtitle2" sx={{ color: '#f4fbff', fontWeight: 700 }}>{image.label}</Typography>
+                                    </Box>
+                                </Box>
+                            </Grid>
+                        ))}
+                    </Grid>
                 </Container>
             </Box>
 
@@ -36,17 +64,17 @@ export default function About() {
 
                     <Grid container spacing={3} justifyContent="center">
                         {[{
-                            title: 'Systems Integration & Automation',
-                            body: 'PLC/SCADA, industrial IoT and control systems integration to automate processes and improve operational reliability.'
+                            title: 'Automotive Engineering',
+                            body: 'Vehicle diagnostics, systems engineering, performance improvement and reliability services for transport and fleet assets.'
                         }, {
-                            title: 'Engineering & Manufacturing Support',
-                            body: 'Process engineering, prototyping, production optimization and hands-on shop-floor support for MSMEs and manufacturers.'
+                            title: 'Vehicle Refurbishment & Upgrading',
+                            body: 'Refurbishment and modernization programs that restore transport assets and improve operational readiness.'
                         }, {
-                            title: 'Software & Systems Development',
-                            body: 'Custom software, embedded systems and enterprise tooling that connects OT and IT for better decision-making.'
+                            title: 'Industrial Engineering Services',
+                            body: 'Technical production support, reliability improvement and maintenance-focused engineering for industrial operations.'
                         }, {
-                            title: 'Technical Training & Capacity Building',
-                            body: 'Practical training programs for engineers and technicians that drive measurable performance improvements.'
+                            title: 'Equipment & Technical Procurement',
+                            body: 'Specification, sourcing and technical procurement support for equipment, spares and operational tools.'
                         }].map((c, idx) => (
                             <Grid item xs={12} md={6} lg={3} key={idx}>
                                 <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100%' }}>
@@ -74,7 +102,7 @@ export default function About() {
                         <Grid item xs={12} md={6}>
                             <Box sx={{ textAlign: 'center', mx: 'auto' }}>
                                 <Typography variant="h4" fontWeight={700} sx={{ mb: 2, color: 'var(--hero-text)' }}>Sectors We Serve</Typography>
-                                <Typography variant="body1" sx={{ mb: 2, color: 'var(--hero-text)', maxWidth: 560, mx: 'auto' }}>Industrial manufacturing, agro-processing, energy, utilities, pharmaceuticals, and MSME value chains. We design solutions that are practical, maintainable and optimised for local conditions.</Typography>
+                                <Typography variant="body1" sx={{ mb: 2, color: 'var(--hero-text)', maxWidth: 560, mx: 'auto' }}>Industrial manufacturing, transport fleets, logistics operations, utilities and production environments. We design practical and maintainable solutions optimized for local operating conditions.</Typography>
 
                                 <Typography variant="h6" fontWeight={700} sx={{ mt: 3, color: 'var(--hero-text)' }}>ESG & Quality</Typography>
                                 <Typography variant="body2" sx={{ color: 'var(--hero-text)', maxWidth: 560, mx: 'auto' }}>We embed resource-efficiency, safety and regulatory compliance into every project. Our solutions help clients reduce emissions, minimize waste, and improve worker safety while achieving performance goals.</Typography>
@@ -89,9 +117,9 @@ export default function About() {
                                         <Grid container spacing={1}>
                                             {[
                                                 ['Assess', 'Site surveys, data collection and stakeholder alignment.'],
-                                                ['Design', 'Practical engineering, controls and software design.'],
-                                                ['Implement', 'Commissioning, integration and on-site delivery.'],
-                                                ['Train & Support', 'Hands-on training, documentation and long-term support.']
+                                                ['Design', 'Practical engineering and refurbishment planning.'],
+                                                ['Implement', 'On-site execution, upgrades and commissioning.'],
+                                                ['Support', 'Maintenance guidance, operations support and procurement continuity.']
                                             ].map((row, i) => (
                                                 <Grid item xs={12} key={i}>
                                                     <Typography variant="subtitle1" fontWeight={700}>{row[0]}</Typography>
@@ -111,10 +139,10 @@ export default function About() {
             <Box sx={{ py: { xs: 6, md: 8 }, background: 'var(--section-bg)', color: 'var(--hero-text)' }}>
                 <Container maxWidth="lg" sx={{ textAlign: 'center' }}>
                     <Typography variant="h4" fontWeight={700} sx={{ mb: 2 }}>Milestones</Typography>
-                    <Typography variant="body2" sx={{ maxWidth: 900, mx: 'auto', mb: 3 }}>Started as a small engineering practice, we expanded into manufacturing and systems integration and today support MSMEs and larger enterprises with end-to-end engineering solutions and training.</Typography>
+                    <Typography variant="body2" sx={{ maxWidth: 900, mx: 'auto', mb: 3 }}>Started as a small engineering practice, we expanded into mobility and industrial technical services and now support clients with asset modernization, reliability improvement and procurement support.</Typography>
 
                     <Grid container spacing={2} justifyContent="center" sx={{ mb: 4 }}>
-                        {[['2020', 'Company founded with focus on engineering & software'], ['2022', 'Expanded into manufacturing support & integration'], ['2024', 'Launched technical training programs']].map((m, i) => (
+                        {[['2020', 'Company founded with focus on practical engineering services'], ['2022', 'Expanded into transport asset refurbishment and upgrades'], ['2024', 'Scaled industrial engineering and technical procurement support']].map((m, i) => (
                             <Grid item xs={12} md={4} key={i}>
                                 <Card sx={{ p: 2, textAlign: 'left' }}>
                                     <Typography variant="h6" fontWeight={800}>{m[0]}</Typography>

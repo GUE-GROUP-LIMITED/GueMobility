@@ -1,6 +1,6 @@
 # GUE Engineering Website (React + Vite)
 
-This repository contains a React + Vite website for GUE Engineering Limited — focused on Engineering & Technology, Manufacturing, MSME Support, Systems Integration, Automation, and Professional IT Training. It started from a minimal React + Vite template and has been customised for the company's site.
+This repository contains a React + Vite website for GUE Engineering Limited — focused on Engineering, Mobility and Industrial Technical Services. The company supports industrial reliability, transport asset modernization, and technical operations.
 
 Currently, two official plugins are available:
 

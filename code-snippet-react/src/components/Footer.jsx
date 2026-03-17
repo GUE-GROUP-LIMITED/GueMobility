@@ -12,7 +12,7 @@ export default function Footer() {
                         <Box component="img" src={logo} alt="GUE Engineering logo" sx={{ width: 48, height: 'auto', borderRadius: 1, boxShadow: '0 1px 4px rgba(0,0,0,0.2)' }} />
                         <Box>
                             <Typography variant="h6" sx={{ fontWeight: 800, color: 'var(--bg-grey)', letterSpacing: 1 }}>GUE ENGINEERING LIMITED</Typography>
-                            <Typography variant="caption" sx={{ color: 'var(--hero-text)', display: 'block' }}>Engineering • Systems Integration • Manufacturing Support</Typography>
+                            <Typography variant="caption" sx={{ color: 'rgba(246,251,255,0.9)', display: 'block' }}>Engineering • Mobility • Industrial Technical Services</Typography>
                         </Box>
                     </Box>
 
@@ -42,7 +42,8 @@ export default function Footer() {
 
             <Box sx={{ bgcolor: 'rgba(0,0,0,0.06)', py: 1 }}>
                 <Container maxWidth="lg" sx={{ textAlign: 'center' }}>
-                    <Typography variant="caption" sx={{ color: 'var(--hero-text)' }}>&copy; {new Date().getFullYear()} GUE ENGINEERING LIMITED — All rights reserved.</Typography>
+                    <Typography variant="caption" sx={{ color: 'rgba(246,251,255,0.86)' }}>&copy; {new Date().getFullYear()} GUE ENGINEERING LIMITED — All rights reserved.</Typography>
+                    <Typography variant="caption" sx={{ display: 'block', color: 'rgba(246,251,255,0.72)' }}>Selected site imagery sourced from Pexels (free license).</Typography>
                 </Container>
             </Box>
         </Box>

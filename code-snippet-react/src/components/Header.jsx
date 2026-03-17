@@ -121,14 +121,14 @@ export default function Header() {
                     open={mobileOpen}
                     onClose={() => setMobileOpen(false)}
                     ModalProps={{ keepMounted: true }}
-                    PaperProps={{ sx: { background: 'rgba(18,20,20,0.96)', width: { xs: '80vw', sm: 360 }, p: 2 } }}
+                    PaperProps={{ sx: { background: 'rgba(247,250,252,0.98)', width: { xs: '80vw', sm: 360 }, p: 2, borderLeft: '1px solid rgba(47,111,159,0.2)' } }}
                 >
                     <Box sx={{ display: 'flex', justifyContent: 'flex-end' }}>
-                        <IconButton aria-label="Close navigation" onClick={() => setMobileOpen(false)} sx={{ color: 'var(--chip-text)' }}>
+                        <IconButton aria-label="Close navigation" onClick={() => setMobileOpen(false)} sx={{ color: 'var(--text-primary)' }}>
                             <CloseIcon />
                         </IconButton>
                     </Box>
-                    <Divider sx={{ my: 1, borderColor: 'rgba(255,255,255,0.06)' }} />
+                    <Divider sx={{ my: 1, borderColor: 'rgba(47,111,159,0.2)' }} />
                     <List>
                         {navLinks.map((link) => (
                             <ListItemButton
@@ -136,7 +136,19 @@ export default function Header() {
                                 component={NavLink}
                                 to={link.to}
                                 onClick={() => setMobileOpen(false)}
-                                sx={{ py: 1.5, textTransform: 'uppercase', color: 'var(--chip-text)' }}
+                                sx={{
+                                    py: 1.5,
+                                    textTransform: 'uppercase',
+                                    color: 'var(--text-primary)',
+                                    borderRadius: 2,
+                                    '&:hover': {
+                                        bgcolor: 'rgba(47,111,159,0.12)',
+                                    },
+                                    '&.active': {
+                                        bgcolor: 'rgba(47,111,159,0.18)',
+                                        color: 'var(--link-color)',
+                                    },
+                                }}
                             >
                                 <ListItemText primary={link.label} sx={{ '& .MuiListItemText-primary': { fontWeight: 700, letterSpacing: 0.8 } }} />
                             </ListItemButton>

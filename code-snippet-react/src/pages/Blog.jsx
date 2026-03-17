@@ -1,20 +1,23 @@
 import React from 'react';
 import { Box, Typography, Container, Grid, Card, CardContent, CardActions, Button, Chip } from '@mui/material';
+import blogNairobiImage from '../assets/hero/blog-nairobi.jpg';
+
+const blogHeroImage = blogNairobiImage;
 
 const blogPosts = [
   {
-    title: 'How AI is Transforming Engineering Workflows',
-    summary: 'AI is enabling smarter predictive maintenance, automated inspection and faster design iteration. We explore practical use-cases for manufacturers and engineering teams.',
+    title: 'Fleet Reliability Playbook: Reducing Vehicle Downtime',
+    summary: 'A practical guide to diagnostics, preventive maintenance and refurbishment planning that helps fleets reduce breakdowns and increase operational availability.',
     link: '#',
     date: '2025-08-10',
-    tags: ['AI', 'Manufacturing']
+    tags: ['Automotive Engineering', 'Reliability']
   },
   {
-    title: 'Practical Steps to Industrial Automation for MSMEs',
-    summary: 'A hands-on guide for small and medium manufacturers looking to introduce PLCs, sensors and SCADA on a budget and with measurable ROI.',
+    title: 'How to Scope a Vehicle Refurbishment and Upgrade Project',
+    summary: 'Learn how to assess asset condition, define upgrade priorities, and execute refurbishment programs that extend service life and improve safety.',
     link: '#',
     date: '2025-03-22',
-    tags: ['Automation', 'MSME']
+    tags: ['Refurbishment', 'Mobility']
   }
 ];
 
@@ -30,15 +33,18 @@ export default function Blog() {
                        INSIGHTS & ARTICLES FROM GUE ENGINEERING LIMITED
                     </Typography>
           
-          <Typography variant="h5" sx={{ fontWeight: 500, opacity: 0.95, mb: 2 }}>Thought leadership on engineering, manufacturing and technology</Typography>
-          <Typography variant="body1" sx={{ maxWidth: 900, mx: 'auto' }}>Our team publishes practical articles, case studies and guides to help practitioners and managers apply engineering and technology effectively.</Typography>
+               <Typography variant="h5" sx={{ fontWeight: 500, opacity: 0.95, mb: 2 }}>Insights on automotive engineering, mobility assets and industrial operations</Typography>
+               <Typography variant="body1" sx={{ maxWidth: 900, mx: 'auto' }}>Our team publishes practical articles, case studies and field guides to help operators improve reliability, modernize assets and strengthen technical delivery.</Typography>
           <Box sx={{ mt: 3 }}>
             <Button href="mailto:info@gueengineering.com?subject=Subscribe%20to%20GUE%20Engineering%20updates" variant="outlined" sx={{ textTransform: 'none' }}>Subscribe</Button>
+          </Box>
+          <Box sx={{ mt: 3, borderRadius: 3, overflow: 'hidden', maxWidth: 980, mx: 'auto', border: '1px solid rgba(47,111,159,0.25)' }}>
+            <Box component="img" src={blogHeroImage} alt="Nairobi city view from Uhuru Park" sx={{ width: '100%', height: { xs: 170, md: 250 }, objectFit: 'cover' }} />
           </Box>
         </Container>
       </Box>
       <Container maxWidth="lg" sx={{ py: { xs: 4, md: 6 } }}>
-        <Typography variant="h4" fontWeight={700} mb={4} textAlign="center" sx={{ color: 'var(--hero-text)' }}>Trends, Insights & Case Studies</Typography>
+        <Typography variant="h4" fontWeight={700} mb={4} textAlign="center" sx={{ color: 'var(--hero-text)' }}>Field Insights & Case Studies</Typography>
         <Grid container spacing={4}>
           {blogPosts.map((post, idx) => (
             <Grid item xs={12} md={6} key={idx}>

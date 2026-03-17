@@ -6,7 +6,7 @@ const faqs = [
   {
     question: "What services does GUE Engineering offer?",
     answer:
-      "GUE Engineering provides Engineering & Technology services, Manufacturing and MSME support, Systems Integration and Automation, Software development, and Professional technical training. We deliver practical, ESG-aligned solutions for industry and IT.",
+      "GUE Engineering provides Automotive Engineering, Vehicle Refurbishment and Upgrading, Industrial Engineering Services, and Equipment and Technical Procurement. We are also developing future platforms under GUE Mobility (transportation and fleet solutions) and GUE Energy (energy technologies).",
     icon: "engineering"
   },
   {
@@ -16,10 +16,10 @@ const faqs = [
     icon: "request_quote"
   },
   {
-    question: "Does GUE Engineering offer training programs?",
+    question: "Can you support both fleets and industrial facilities?",
     answer:
-      "Yes, we offer instructor-led and hands-on technical training in systems engineering, automation, software development, and operational best practices. Programs are tailored for professionals and MSMEs to build internal capability.",
-    icon: "school"
+      "Yes. We support transport fleets and industrial operations with technical services tailored to each environment, from diagnostics and refurbishment to reliability engineering and equipment procurement.",
+    icon: "directions_car"
   },
   {
     question: "Is GUE Engineering a remote-first company?",
@@ -28,15 +28,15 @@ const faqs = [
     icon: "public"
   },
   {
-    question: "How does GUE Engineering ensure data security?",
+    question: "How does GUE Engineering ensure technical and operational quality?",
     answer:
-      "We prioritize data and operational security by implementing industry-leading practices, secure access controls, regular audits, and compliance with applicable standards. Our engineering and cybersecurity practices are designed to protect both digital and operational assets.",
+      "We prioritize quality through clear specifications, inspection checkpoints, documented procedures, and compliance with relevant standards. Our project controls are designed to protect asset integrity and safe operations.",
     icon: "security"
   },
   {
     question: "What makes GUE Engineering different from other firms?",
     answer:
-      "Our multidisciplinary approach — combining engineering, automation, software, and professional training — plus a strong focus on MSME support and ESG alignment sets us apart. We deliver practical, measurable outcomes for industry and IT.",
+      "Our multidisciplinary approach across automotive engineering, mobility asset upgrades, industrial technical support and procurement sets us apart. We focus on practical outcomes that improve uptime, safety and service life.",
     icon: "star"
   }
 ];

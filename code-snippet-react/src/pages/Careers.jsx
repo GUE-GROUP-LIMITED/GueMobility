@@ -1,28 +1,31 @@
 import React from "react";
 import { Box, Typography, Container, Grid, Card, CardContent, Button, Chip, Divider } from "@mui/material";
 import { Link } from "react-router-dom";
+import careersSiteImage from '../assets/hero/careers-site.jpg';
+
+const careersHeroImage = careersSiteImage;
 
 const openings = [
     {
-        title: "Software Engineer - Full Stack",
-        type: "Remote",
+        title: "Automotive Systems Engineer",
+        type: "Field/Hybrid",
         level: "Mid to Senior",
-        description: "Build scalable web applications and enterprise solutions using modern technologies.",
-        skills: ["React", "Node.js", "Python", "PostgreSQL", "AWS"]
+        description: "Lead diagnostics and systems engineering projects that improve fleet reliability and asset performance.",
+        skills: ["Vehicle Diagnostics", "Reliability Engineering", "Root Cause Analysis", "Maintenance Planning"]
     },
     {
-        title: "Cybersecurity Analyst",
-        type: "Remote",
-        level: "Senior",
-        description: "Protect our clients' digital infrastructure with advanced security strategies.",
-        skills: ["Security Frameworks", "Risk Assessment", "Penetration Testing", "SIEM"]
+        title: "Refurbishment Project Engineer",
+        type: "On-site",
+        level: "Mid to Senior",
+        description: "Plan and execute vehicle refurbishment and upgrade programs from assessment through handover.",
+        skills: ["Mechanical Systems", "Electrical Upgrades", "Project Execution", "Quality Assurance"]
     },
     {
-        title: "Technical Consultant - Cloud Solutions",
-        type: "Global",
+        title: "Industrial Technical Procurement Specialist",
+        type: "Hybrid",
         level: "Expert",
-        description: "Guide enterprise clients through digital transformation and cloud migration.",
-        skills: ["AWS", "Azure", "DevOps", "Architecture Design", "Client Relations"]
+        description: "Coordinate technical sourcing and vendor engagement for critical industrial equipment and spares.",
+        skills: ["Technical Specifications", "Vendor Management", "Procurement Planning", "Supply Coordination"]
     }
 ];
 
@@ -39,8 +42,12 @@ export default function Careers() {
                        CAREERS AT GUE ENGINEERING LIMITED
                     </Typography>
                 
-                    <Typography variant="h5" sx={{ fontWeight: 500, opacity: 0.95, mb: 2 }}>Join our distributed engineering team</Typography>
-                    <Typography variant="body1" sx={{ maxWidth: 760, mx: 'auto' }}>Work on practical engineering projects, automation systems and training programs with a team that values learning, safety and measurable impact.</Typography>
+                          <Typography variant="h5" sx={{ fontWeight: 500, opacity: 0.95, mb: 2 }}>Join our engineering and mobility team</Typography>
+                          <Typography variant="body1" sx={{ maxWidth: 760, mx: 'auto' }}>Work on automotive engineering, refurbishment, industrial operations and technical procurement projects with a team that values safety and measurable impact.</Typography>
+
+                    <Box sx={{ mt: 3, borderRadius: 3, overflow: 'hidden', maxWidth: 900, mx: 'auto', border: '1px solid rgba(47,111,159,0.25)' }}>
+                        <Box component="img" src={careersHeroImage} alt="Construction and engineering site professional in Guinea" sx={{ width: '100%', height: { xs: 170, md: 240 }, objectFit: 'cover' }} />
+                    </Box>
 
                     <Box sx={{ mt: 3 }}>
                         <Button component={Link} to="/contact" variant="contained" sx={{ textTransform: 'none', px: 4, background: 'var(--btn-grad)', color: 'var(--chip-text)' }}>Get Notified About Openings</Button>
@@ -53,7 +60,7 @@ export default function Careers() {
                 <Container maxWidth="lg">
                     <Typography variant="h3" fontWeight={700} textAlign="center" mb={4} sx={{ color: 'var(--hero-text)' }}>Why Work With Us</Typography>
                     <Grid container spacing={3} justifyContent="center">
-                        {[['Global Collaboration', 'Work with experienced professionals across engineering and technology.'], ['Impactful Projects', 'Deliver solutions that improve productivity and environmental performance.'], ['Learning & Growth', 'Structured training programs and mentorship to grow your skills.']].map((b, i) => (
+                        {[['Field Impact', 'Work on engineering projects that directly improve uptime and reliability.'], ['Asset Modernization', 'Help extend transport asset life through structured upgrades and refurbishment.'], ['Hands-on Growth', 'Develop practical skills through real operations and technical delivery.']].map((b, i) => (
                             <Grid item xs={12} md={4} key={i}>
                                 <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100%' }}>
                                     <Card sx={{ p: 3, height: '100%', background: 'var(--card-bg)', textAlign: 'center', width: '100%', maxWidth: 360 }}>

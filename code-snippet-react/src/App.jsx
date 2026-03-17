@@ -18,15 +18,76 @@ import Terms from "./pages/Terms";
 // Create a theme instance
 const theme = createTheme({
   palette: {
+    mode: 'light',
     primary: {
-      main: '#90caf9',
+      main: '#2f6f9f',
     },
     secondary: {
-      main: '#43a047',
+      main: '#e39d3e',
+    },
+    background: {
+      default: '#eef3f7',
+      paper: '#ffffff',
+    },
+    text: {
+      primary: '#1f3440',
+      secondary: '#5f7381',
     },
   },
   typography: {
-    fontFamily: '"Inter", "Roboto", "Arial", sans-serif',
+    fontFamily: '"Manrope", "Segoe UI", sans-serif',
+    body1: {
+      fontSize: '1rem',
+      lineHeight: 1.75,
+      color: '#1f3440',
+    },
+    body2: {
+      fontSize: '0.95rem',
+      lineHeight: 1.65,
+      color: '#4f6270',
+    },
+    subtitle1: {
+      lineHeight: 1.5,
+    },
+    h1: {
+      fontFamily: '"Space Grotesk", "Manrope", sans-serif',
+      fontWeight: 700,
+      letterSpacing: '-0.02em',
+    },
+    h2: {
+      fontFamily: '"Space Grotesk", "Manrope", sans-serif',
+      fontWeight: 700,
+      letterSpacing: '-0.02em',
+    },
+    h3: {
+      fontFamily: '"Space Grotesk", "Manrope", sans-serif',
+      fontWeight: 700,
+    },
+    h5: {
+      fontWeight: 600,
+      lineHeight: 1.35,
+    },
+  },
+  shape: {
+    borderRadius: 16,
+  },
+  components: {
+    MuiButton: {
+      styleOverrides: {
+        root: {
+          borderRadius: 999,
+          textTransform: 'none',
+          fontWeight: 700,
+        },
+      },
+    },
+    MuiCard: {
+      styleOverrides: {
+        root: {
+          borderRadius: 20,
+        },
+      },
+    },
   },
 });
 
