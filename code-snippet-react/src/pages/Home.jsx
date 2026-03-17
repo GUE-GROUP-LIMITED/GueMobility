@@ -1,4 +1,5 @@
-import { Typography, Card, CardContent, Grid, Box, Button, Container, Stack, Chip } from "@mui/material";
+import { lazy, Suspense } from 'react';
+import { Typography, Card, CardContent, Grid, Box, Button, Container, Stack, Chip, CircularProgress } from "@mui/material";
 import ElectricBoltIcon from '@mui/icons-material/ElectricBolt';
 import RouteIcon from '@mui/icons-material/Route';
 import PrecisionManufacturingIcon from '@mui/icons-material/PrecisionManufacturing';
@@ -7,16 +8,8 @@ import { motion } from 'framer-motion';
 import homeEngineeringImage from '../assets/hero/home-engineering.jpg';
 import homeMobilityImage from '../assets/hero/home-mobility.jpg';
 import homeEnergyImage from '../assets/hero/home-energy.jpg';
-import {
-    ResponsiveContainer,
-    AreaChart,
-    Area,
-    XAxis,
-    YAxis,
-    CartesianGrid,
-    Tooltip,
-    Legend,
-} from 'recharts';
+
+const PlatformRoadmapChart = lazy(() => import('../components/PlatformRoadmapChart'));
 
 const roadmapData = [
     { phase: 'Q2', mobility: 32, energy: 18 },
@@ -198,23 +191,15 @@ export default function Home() {
                         <Grid item xs={12} md={8}>
                             <Card className="glass-card" sx={{ p: { xs: 2, md: 3 }, background: 'var(--card-bg)', border: '1px solid rgba(255,255,255,0.12)', height: '100%' }}>
                                 <Box sx={{ width: '100%', height: { xs: 260, md: 320 } }}>
-                                    <ResponsiveContainer width="100%" height="100%">
-                                        <AreaChart data={roadmapData} margin={{ top: 10, right: 20, left: 0, bottom: 0 }}>
-                                            <CartesianGrid strokeDasharray="4 4" stroke="rgba(32,57,74,0.16)" />
-                                            <XAxis dataKey="phase" stroke="rgba(31,52,64,0.8)" />
-                                            <YAxis stroke="rgba(31,52,64,0.8)" />
-                                            <Tooltip
-                                                contentStyle={{
-                                                    background: '#ffffff',
-                                                    border: '1px solid rgba(47,111,159,0.25)',
-                                                    color: '#1f3440',
-                                                }}
-                                            />
-                                            <Legend />
-                                            <Area type="monotone" dataKey="mobility" stroke="#2f6f9f" fill="rgba(47,111,159,0.24)" strokeWidth={2.5} name="Mobility Track" />
-                                            <Area type="monotone" dataKey="energy" stroke="#e39d3e" fill="rgba(227,157,62,0.24)" strokeWidth={2.5} name="Energy Track" />
-                                        </AreaChart>
-                                    </ResponsiveContainer>
+                                    <Suspense
+                                        fallback={
+                                            <Box sx={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                                                <CircularProgress color="primary" />
+                                            </Box>
+                                        }
+                                    >
+                                        <PlatformRoadmapChart data={roadmapData} />
+                                    </Suspense>
                                 </Box>
                             </Card>
                         </Grid>
