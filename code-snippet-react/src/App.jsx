@@ -4,6 +4,7 @@ import { ThemeProvider, createTheme } from '@mui/material/styles';
 import CssBaseline from '@mui/material/CssBaseline';
 import Box from '@mui/material/Box';
 import CircularProgress from '@mui/material/CircularProgress';
+import { Analytics } from '@vercel/analytics/react';
 
 import Header from "./components/Header";
 import Footer from "./components/Footer";
@@ -127,6 +128,7 @@ function App() {
           </Suspense>
           <Footer />
         </Router>
+        <Analytics />
       </div>
     </ThemeProvider>
   );
