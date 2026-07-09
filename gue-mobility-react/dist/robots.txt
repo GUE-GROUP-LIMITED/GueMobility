@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+
+# Allow key assets
+Allow: /assets/
+Allow: /og-image.png
+
+# Disallow irrelevant internal endpoints (none currently)
+
+Sitemap: https://www.guemobility.com/sitemap.xml

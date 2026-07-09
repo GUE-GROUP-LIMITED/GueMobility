@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Page Not Found | GUE Mobility Limited</title>
+  <meta name="robots" content="noindex, follow" />
+  <meta name="description" content="The page you are looking for does not exist. Return to the official GUE Mobility Limited website." />
+  <style>
+    :root {
+      --bg: #07111D;
+      --panel: #0F1A3A;
+      --accent: #0EA5E9;
+      --accent-light: #22D3EE;
+      --text: #E3EEF9;
+      --muted: #A8BCCE;
+      --line: rgba(14, 165, 233, 0.24);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      font-family: Inter, Segoe UI, sans-serif;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(14, 165, 233, 0.18), transparent 34%),
+        radial-gradient(circle at 88% 15%, rgba(34, 211, 238, 0.10), transparent 28%),
+        var(--bg);
+      color: var(--text);
+    }
+
+    .card {
+      width: min(760px, 100%);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: linear-gradient(160deg, rgba(15, 26, 58, 0.95), rgba(7, 17, 29, 0.98));
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      padding: 34px;
+    }
+
+    .kicker {
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-light);
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+
+    p {
+      color: var(--muted);
+      line-height: 1.75;
+      max-width: 62ch;
+      margin-bottom: 28px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    a {
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+      border-radius: 8px;
+      padding: 12px 18px;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    a:hover {
+      transform: translateY(-1px);
+      opacity: 0.92;
+    }
+
+    .home {
+      background: var(--accent);
+      color: white;
+    }
+
+    .contact {
+      border: 1px solid var(--line);
+      color: var(--text);
+      background: rgba(14, 165, 233, 0.08);
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="kicker">Error 404</div>
+    <h1>Page Not Found</h1>
+    <p>
+      The page you requested could not be found. You can return to the main GUE Mobility website,
+      browse our services, or contact us directly.
+    </p>
+    <div class="actions">
+      <a class="home" href="/">Go to Homepage</a>
+      <a class="contact" href="/#contact">Contact GUE Mobility</a>
+    </div>
+  </main>
+</body>
+</html>
