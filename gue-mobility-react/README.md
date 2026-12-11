@@ -4,12 +4,12 @@ This repository contains a React + Vite website for GUE Mobility Limited, a Gue 
 
 ## SEO and Indexing
 
-- Canonical URL is set to `https://www.guemobility.com/` in `index.html`.
+- Canonical URL is set to `https://mobility.guegroup.com/` in `index.html`.
 - Open Graph and Twitter meta tags are configured in `index.html`.
 - Structured data (Organization and WebSite) is included via JSON-LD in `index.html`.
 - `public/robots.txt` and `public/sitemap.xml` are configured for crawler discovery.
 - `public/og-image.png` is provided for social previews.
-- `vercel.json` enforces redirect from `www.guemobility.com` to `guemobility.com`.
+- `vercel.json` redirects the legacy `guemobility.com` and `www.guemobility.com` hosts to `mobility.guegroup.com` when those hosts are attached to the deployment.
 
 ### Bing Webmaster Verification
 

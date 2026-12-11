@@ -7,4 +7,4 @@ Allow: /og-image.png
 
 # Disallow irrelevant internal endpoints (none currently)
 
-Sitemap: https://www.guemobility.com/sitemap.xml
+Sitemap: https://mobility.guegroup.com/sitemap.xml

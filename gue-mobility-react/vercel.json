@@ -16,7 +16,18 @@
           "value": "guemobility.com"
         }
       ],
-      "destination": "https://www.guemobility.com/$1",
+      "destination": "https://mobility.guegroup.com/$1",
+      "permanent": true
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.guemobility.com"
+        }
+      ],
+      "destination": "https://mobility.guegroup.com/$1",
       "permanent": true
     }
   ],
