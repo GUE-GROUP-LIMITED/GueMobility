@@ -1,5 +1,21 @@
 import { useState } from 'react';
 import { Analytics } from '@vercel/analytics/react';
+import engineeringImage from './assets/hero/home-engineering.jpg';
+import mobilityImage from './assets/hero/home-mobility.jpg';
+import partsImage from './assets/hero/services-industrial.jpg';
+
+const serviceIcons = [
+  <><path d="M5 19 18 6M14 5l5 5M4 20l2-4 2 2-4 2Z" /><circle cx="18" cy="6" r="2" /></>,
+  <><path d="M3 16h18l-2-6H6l-3 6Zm2 0v3m14-3v3M7 10l2-3h6l2 3" /><circle cx="7" cy="16" r="1" /><circle cx="17" cy="16" r="1" /></>,
+  <><path d="M3 20V9l6 3V9l6 3V5h5v15H3ZM7 17h1m4 0h1m4 0h1" /></>,
+  <><path d="m12 3 7 4v10l-7 4-7-4V7l7-4ZM5 7l7 4 7-4m-7 4v10" /></>,
+  <><path d="M3 7h11v10H3V7Zm11 4h4l3 3v3h-7v-6Z" /><circle cx="7" cy="18" r="2" /><circle cx="18" cy="18" r="2" /></>,
+  <><path d="M12 20v-6m-4 6h8M8 11a5 5 0 0 1 8 0M5 8a9 9 0 0 1 14 0" /><circle cx="12" cy="13" r="1" /></>,
+];
+
+function ServiceIcon({ index }) {
+  return <div className="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{serviceIcons[index]}</svg></div>;
+}
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -22,6 +38,7 @@ function App() {
           <span aria-hidden="true">{menuOpen ? '×' : '☰'}</span>
         </button>
         <ul id="primary-links" className={`nav-links${menuOpen ? ' is-open' : ''}`}>
+          <li><a href="#" onClick={() => setMenuOpen(false)}>Home</a></li>
           <li><a href="#about" onClick={() => setMenuOpen(false)}>About</a></li>
           <li><a href="#services" onClick={() => setMenuOpen(false)}>Services</a></li>
           <li><a href="#history" onClick={() => setMenuOpen(false)}>History</a></li>
@@ -57,11 +74,13 @@ function App() {
             <span className="pill">Smart Mobility</span>
           </div>
         </div>
-        <div className="hero-brand" aria-hidden="true">
-          <div className="hero-brand-logo"><img src="/logo.png" alt="" /></div>
-          <div className="hero-brand-caption"><span>GUE MOBILITY</span><span>NIGERIA</span></div>
-          <div className="hero-brand-line"></div>
-          <p>Moving forward,<br />together.</p>
+        <div className="hero-images">
+          <img className="hero-main-image" src={engineeringImage} alt="Engineers working on vehicle technology" />
+          <div className="hero-thumb-row">
+            <img src={mobilityImage} alt="Freight vehicles on the road" />
+            <img src={partsImage} alt="Mechanical gears and components" />
+            <img src={engineeringImage} alt="Automotive engineering work" />
+          </div>
         </div>
       </section>
 
@@ -72,38 +91,44 @@ function App() {
         <span>Tax ID: 2620725088929</span>
       </div>
 
+      <div className="capabilities" aria-label="Mobility capabilities">
+        <span>Automobile Repairs</span><span>Vehicle Refurbishment</span><span>Fleet Management</span><span>Smart Mobility</span><span>Parts &amp; Accessories</span>
+      </div>
+
       <section id="services" aria-labelledby="services-title">
-        <div className="mono">What We Do</div>
-        <h2 className="sh" id="services-title">Our Services</h2>
-        <p className="sp">Practical, delivery-focused services rooted in our MEMART objects - built to create real value for clients and communities across Nigeria.</p>
+        <div className="services-heading">
+          <div className="mono">What We Do</div>
+          <h2 className="sh" id="services-title">Our Services</h2>
+          <p className="sp">Practical, delivery-focused services rooted in our MEMART objects - built to create real value for clients and communities across Nigeria.</p>
+        </div>
         <div className="svc-grid">
           <div className="svc-card">
-            <div className="svc-icon" aria-hidden="true">01</div>
+            <ServiceIcon index={0} />
             <h3 className="svc-title">Automobile Repairs &amp; Services</h3>
             <p className="svc-desc">Mechanical and electrical servicing, repairs, and maintenance for all vehicle types - individual and fleet.</p>
           </div>
           <div className="svc-card">
-            <div className="svc-icon" aria-hidden="true">02</div>
+            <ServiceIcon index={1} />
             <h3 className="svc-title">Vehicle Refurbishment</h3>
             <p className="svc-desc">Restoration, reconditioning, upgrading, and modification of vehicles to factory and custom standards.</p>
           </div>
           <div className="svc-card">
-            <div className="svc-icon" aria-hidden="true">03</div>
+            <ServiceIcon index={2} />
             <h3 className="svc-title">Assembly &amp; Manufacturing</h3>
             <p className="svc-desc">Design, development, assembly, and deployment of automotive and mobility systems including commercial vehicle solutions.</p>
           </div>
           <div className="svc-card">
-            <div className="svc-icon" aria-hidden="true">04</div>
+            <ServiceIcon index={3} />
             <h3 className="svc-title">Parts Procurement</h3>
             <p className="svc-desc">Procurement, importation, exportation, and supply of automobiles and spare parts locally and internationally.</p>
           </div>
           <div className="svc-card">
-            <div className="svc-icon" aria-hidden="true">05</div>
+            <ServiceIcon index={4} />
             <h3 className="svc-title">Fleet Management &amp; Leasing</h3>
             <p className="svc-desc">Fleet management, vehicle leasing and rental services, and transportation logistics solutions.</p>
           </div>
           <div className="svc-card">
-            <div className="svc-icon" aria-hidden="true">06</div>
+            <ServiceIcon index={5} />
             <h3 className="svc-title">Smart Mobility Systems</h3>
             <p className="svc-desc">Vehicle tracking technologies, integrated mobility solutions, and transport infrastructure support services.</p>
           </div>
@@ -111,20 +136,23 @@ function App() {
       </section>
 
       <section id="about" className="alt" aria-labelledby="about-title">
-        <div className="mono">About</div>
-        <h2 className="sh" id="about-title">GUE Mobility Limited</h2>
-        <p className="sp">GUE Mobility Limited (RC 9449993) is a privately incorporated Nigerian company registered under the Companies and Allied Matters Act 2020, as a subsidiary of Gue Group Limited (RC 7501599). Registered on 29 March 2026 with Tax ID 2620725088929. Our objects are defined in our Memorandum of Association and cover the full range of services shown on this page.</p>
-        <div className="timeline" id="history">
-          <div className="tl">
-            <div className="tl-year">2026</div>
-            <div className="tl-body">
-              <div className="tl-dot"></div>
-              <div className="tl-co">GUE Mobility Limited</div>
-              <div className="tl-role">RC 9449993 · MARCH 2026</div>
-              <div className="tl-desc">Incorporated as a private limited company under CAMA 2020, as a subsidiary of Gue Group Limited (RC 7501599). Objects: automobile repairs, refurbishment, assembly, parts supply, fleet management, vehicle leasing, transportation logistics, and smart mobility systems.</div>
+        <div className="about-content">
+          <div className="mono">About</div>
+          <h2 className="sh" id="about-title">GUE Mobility Limited</h2>
+          <p className="sp">GUE Mobility Limited (RC 9449993) is a privately incorporated Nigerian company registered under the Companies and Allied Matters Act 2020, as a subsidiary of Gue Group Limited (RC 7501599). Registered on 29 March 2026 with Tax ID 2620725088929. Our objects are defined in our Memorandum of Association and cover the full range of services shown on this page.</p>
+          <div className="timeline" id="history">
+            <div className="tl">
+              <div className="tl-year">2026</div>
+              <div className="tl-body">
+                <div className="tl-dot"></div>
+                <div className="tl-co">GUE Mobility Limited</div>
+                <div className="tl-role">RC 9449993 · MARCH 2026</div>
+                <div className="tl-desc">Incorporated as a private limited company under CAMA 2020, as a subsidiary of Gue Group Limited (RC 7501599). Objects: automobile repairs, refurbishment, assembly, parts supply, fleet management, vehicle leasing, transportation logistics, and smart mobility systems.</div>
+              </div>
             </div>
           </div>
         </div>
+        <img className="about-image" src={mobilityImage} alt="Freight vehicles travelling on a road" loading="lazy" />
       </section>
 
       <div className="group-strip">
@@ -141,12 +169,17 @@ function App() {
       </div>
 
       <section id="contact" className="cta-section" aria-labelledby="contact-title">
-        <div className="mono cta-mono">Get in Touch</div>
-        <h2 className="sh cta-sh" id="contact-title">Ready to Work With Us?</h2>
-        <p className="sp cta-sp">Contact us to discuss your requirements - we will tell you honestly whether we are the right fit.</p>
-        <div className="cta-actions">
-          <a href="mailto:mobility@guegroup.com" className="btn-p">mobility@guegroup.com</a>
-          <a href="https://www.guegroup.com" target="_blank" rel="noreferrer" className="btn-g">Visit Gue Group -&gt;</a>
+        <div className="cta-banner">
+          <div className="cta-content">
+            <div className="mono cta-mono">Get in Touch</div>
+            <h2 className="sh cta-sh" id="contact-title">Ready to Work With Us?</h2>
+            <p className="sp cta-sp">Contact us to discuss your requirements - we will tell you honestly whether we are the right fit.</p>
+            <div className="cta-actions">
+              <a href="mailto:mobility@guegroup.com" className="btn-p">mobility@guegroup.com</a>
+              <a href="https://www.guegroup.com" target="_blank" rel="noreferrer" className="btn-g">Visit Gue Group -&gt;</a>
+            </div>
+          </div>
+          <img className="cta-image" src={engineeringImage} alt="Engineers working on vehicle technology" loading="lazy" />
         </div>
       </section>
       </main>
